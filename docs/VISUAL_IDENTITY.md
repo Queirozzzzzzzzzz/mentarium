@@ -48,7 +48,7 @@ A humanist sans serif in the spirit of the era. Candidates: Selawik and Open San
 
 ## Screens
 
-- **Home:** one central glass card with the topic, estimated duration, progress and main button. Four small corner icons: Histórico, Progresso, Mundo, Configurações.
+- **Home:** one central glass card with the topic, estimated duration, progress and main button. Four small corner icons: Histórico, Progresso, Mundo, Configurações. Language is chosen in settings.
 - **Study:** the same place, softened. Lower background contrast, still scenery, one activity.
 - **Summary, history, progress, world:** the same materials and light.
 
@@ -69,6 +69,7 @@ The same world on a clear night: moonlight, stars, soft bioluminescent aqua. Nev
 - Everything works by keyboard, with a visible aqua focus ring.
 - Colour is never the only signal.
 - Works from 360 px wide, at 200% zoom.
+- Layouts fit both languages, with room for text 30% longer. Labels are never part of an image.
 
 ## Avoid
 

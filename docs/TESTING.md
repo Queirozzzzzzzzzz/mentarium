@@ -19,6 +19,7 @@ Fast layers run on every push. Independent suites run in parallel.
 - The same log, content, config and seed give the same result.
 - Replaying the log equals the live state.
 - Export followed by import changes nothing, and merging the same events twice equals merging once.
+- Changing language at any point leaves the plan, progress and XP identical.
 - Actions in one profile never change another.
 - A failed migration leaves the original data intact.
 - XP never decreases, and repeated items never add any.
@@ -58,6 +59,8 @@ Simulations validate the logic, not the teaching. Only real delayed-recall data 
 | Persistence, recovery, migrations, profiles, updates, offline | Unit, property, end-to-end |
 | Answer validation and curriculum integrity | Content validators |
 | Progress accuracy, XP integrity, world persistence | Property |
+| Translation completeness | Type checking, content validators |
+| Language detection, number entry and switching | Unit, end-to-end in both languages |
 | Responsive design and accessibility | End-to-end, axe |
 
 ## Visual review

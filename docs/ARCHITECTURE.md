@@ -12,6 +12,7 @@ A static, single-package TypeScript web app. No backend.
 | Spaced repetition | `ts-fsrs` behind our own interface | Maintained, MIT, replaceable |
 | Maths | KaTeX; small custom SVG plotter | Avoids a heavy graphing library |
 | Content | YAML compiled to JSON, validated with Zod | In JSON, an unescaped `\frac` silently becomes a form feed |
+| Languages | Small typed `src/i18n` module and the browser's `Intl` | Two languages need no library; missing messages become type errors |
 | Tests | Vitest, fast-check, Playwright, axe | Unit, property, end-to-end, accessibility |
 
 Pin exact versions when installing in Phase 1. There is no state library or router: the app has few screens, and React's built-ins are enough.
@@ -29,6 +30,7 @@ src/exams         blueprints, assessments, simulations
 src/persistence   storage, migrations, backup
 src/progress      history and metrics
 src/world         XP, achievements, world state
+src/i18n          message catalogs, language detection, formatting
 src/ui            screens and Aero components
 ```
 
@@ -37,6 +39,7 @@ Dependency rules, enforced by lint from Phase 1:
 - `core` imports nothing from other modules.
 - `engine`, `knowledge`, `exercises`, `exams`, `progress` and `world` are pure. They never import React, the DOM or `persistence`.
 - Only `ui` imports React.
+- Only `ui` imports `i18n`. Other modules return ids and values, never display text.
 - `world` reads engine results. The engine never reads `world`, so gamification can be switched off safely.
 
 ## Event log
@@ -96,6 +99,34 @@ Known limit: two devices used offline on the same day can exceed 60 minutes toge
 - Migrations run in one transaction per profile. If one fails, the old data stays intact and the app offers an export.
 - An older app version refuses to open newer data instead of damaging it.
 
+## Internationalization
+
+Languages: `pt-BR` and `en-US`.
+
+**Choosing the language**
+
+1. The profile's saved preference, if set.
+2. Otherwise, the first supported entry in the browser's language list. Any `pt` maps to `pt-BR`, and any `en` to `en-US`.
+3. Otherwise, `en-US`.
+
+The preference lives in each profile's settings, changed by a discreet selector. Switching applies immediately, even mid-session, and keeps the current activity and typed answer.
+
+**Interface text**
+
+- One typed catalog per language. Both must have the same keys and placeholders, or the build fails.
+- Plurals, dates and numbers use `Intl`. Sentences are never assembled from fragments.
+- Lint rejects literal text in components. The page's `lang` attribute follows the active language.
+
+**Educational text** is stored apart from educational logic, as described in [CONTENT_FORMAT](CONTENT_FORMAT.md#languages).
+
+**Progress is language-independent**
+
+- Events store ids and canonical values. The language is recorded only as context.
+- An item is the same item in both languages, so translation never creates new mastery evidence or XP.
+- The engine never receives the language, so it cannot change the plan.
+
+**Number entry:** `1,500` means 1.5 in Portuguese and 1500 in English. Input is read using the active language, the interpreted value is shown before submission, and the canonical number is stored.
+
 ## Privacy
 
 - Study data never leaves the device unless the student exports it.
@@ -120,5 +151,6 @@ Known limit: two devices used offline on the same day can exceed 60 minutes toge
 | On some systems, an installed app may not share data with the browser | Suggest installing before the first session; export and import move progress |
 | Live blur is slow on weak phones | Pre-rendered blur (see [VISUAL_IDENTITY](VISUAL_IDENTITY.md)) |
 | Replaying years of events is slow | Snapshots; measured in Phase 9 |
+| Studying in English does not train reading exams in Portuguese | Official items and simulations stay in Portuguese; settings explain this |
 | Exam rules change | Exams are versioned data, not code |
 | Incorrect educational content | Validation pipeline (see [CONTENT_FORMAT](CONTENT_FORMAT.md)) |

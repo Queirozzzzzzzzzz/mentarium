@@ -2,19 +2,19 @@
 
 Each phase needs the owner's approval to begin, and ends with passing checks, a commit, a push and an updated [PROGRESS](PROGRESS.md).
 
-Token figures are rough estimates of model output. Content estimates are recalculated from the measured cost of the Phase 2 seed.
+Content figures include both languages, with translation adding about 30%. Token figures are rough estimates of model output. Content estimates are recalculated from the measured cost of the Phase 2 seed.
 
 | Phase | Result | Output tokens |
 |---|---|---|
 | 0 | Documentation | 25k |
-| 1 | Foundation and visual identity | 90k |
-| 2 | Content pipeline and seed curriculum | 360k |
+| 1 | Foundation, visual identity and languages | 100k |
+| 2 | Content pipeline and seed curriculum | 470k |
 | 3 | Adaptive engine and reviews | 150k |
 | 4 | Guided daily session: **first usable release** | 150k |
 | 5 | History and progress | 80k |
 | 6 | Gamification and world | 80k |
-| 7 | ENEM content, essays, simulations | ~5M |
-| 8 | Fuvest and ITA completion | ~3M |
+| 7 | ENEM content, essays, simulations | ~6.5M |
+| 8 | Fuvest and ITA completion | ~4M |
 | 9 | Hardening | 70k |
 
 Studying starts after Phase 4. Content batches then continue alongside Phases 5 and 6.
@@ -26,19 +26,24 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [x] Exam and licensing facts cite sources.
 - [x] Pushed to GitHub.
 
-## Phase 1: Foundation and visual identity
+## Phase 1: Foundation, visual identity and languages
 
 - [ ] The app installs, and opens offline after the first visit.
 - [ ] CI runs type checking, lint, tests and build.
 - [ ] Module dependency rules are enforced by lint.
 - [ ] Home and study screens work from 360 px to desktop, by keyboard, in light, dark and reduced motion, with no axe violations.
+- [ ] Both screens work fully in pt-BR and en-US, with a language selector in settings.
+- [ ] Browser detection follows the documented order, and unsupported languages get English.
+- [ ] The build fails on a missing message or placeholder, and lint fails on literal interface text.
+- [ ] CI checks that both READMEs have matching structure and links.
+- [ ] The language is saved through an interface that Phase 4 connects to student profiles.
 - [ ] **The owner approves both screens before any other screen is built.**
 
 ## Phase 2: Content pipeline and seed
 
 - [ ] Content format 1.0 with schema, compiler and all [automated checks](CONTENT_FORMAT.md#automated-checks).
 - [ ] Deliberately broken fixtures fail each check.
-- [ ] About 25 seed concepts across all areas, at `cross_checked`.
+- [ ] About 25 seed concepts across all areas, in both languages, at `cross_checked`.
 - [ ] Mathematics seeds reach Fuvest or ITA level where natural.
 - [ ] Cost per concept is measured, and content estimates are updated.
 
@@ -59,10 +64,11 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [ ] Two profiles on one device share no data: mastery, history, schedule, reviews, XP, settings or world.
 - [ ] A profile exported on one device imports completely on another. Importing twice changes nothing.
 - [ ] Storage is used only through the `ProfileStore` interface, shown by an in-memory version passing the same tests.
+- [ ] Each profile keeps its own language. Switching mid-session keeps the activity, the typed answer and all progress.
 - [ ] Updating from the previous build preserves all progress.
 - [ ] A complete session works offline.
 - [ ] Publicly deployed to GitHub Pages, and installed successfully on Windows, Android and iOS.
-- [ ] An illustrated user guide in Portuguese covers installing, profiles, daily use, backup and moving devices. A non-technical person can follow it unaided.
+- [ ] An illustrated user guide in both languages covers installing, profiles, daily use, backup and moving devices. A non-technical person can follow it unaided.
 
 ## Phase 5: History and progress
 
@@ -80,7 +86,7 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 ## Phase 7: ENEM content, essays and simulations
 
 - [ ] Every ENEM knowledge object is mapped, and coverage is shown per area.
-- [ ] Every published item is `cross_checked` or better.
+- [ ] Every published item is `cross_checked` or better, in both languages.
 - [ ] Essay training covers all five competencies, with full 60-minute essay sessions.
 - [ ] Essay feedback is labelled as unofficial.
 - [ ] Full-length simulations are optional and only started by the student.
@@ -89,7 +95,7 @@ Fuvest and ITA levels are added to concepts here whenever they fit naturally.
 
 ## Phase 8: Fuvest and ITA completion
 
-- [ ] Remaining syllabus items are mapped and written.
+- [ ] Remaining syllabus items are mapped and written, in both languages.
 - [ ] Blueprints match the then-current editais.
 
 This phase fills gaps in coverage. It is **not** a gate: advanced material is available from Phase 2 onward.

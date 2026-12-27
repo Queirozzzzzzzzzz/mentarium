@@ -11,8 +11,9 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 
 1. Scaffold Vite, React and TypeScript 6.0.x. Pin exact versions.
 2. Add lint with module boundaries, Vitest, Playwright, axe and CI.
-3. Build the scene, glass card and main button, then the study screen.
-4. Show both screens to the owner and wait for approval.
+3. Add `src/i18n`: typed catalogs, detection, formatting, completeness checks.
+4. Build the scene, glass card and main button, then the study screen and language setting.
+5. Show both screens to the owner and wait for approval.
 
 ## Decisions
 
@@ -27,6 +28,7 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 | 2026-12-27 | MIT for code, CC BY-SA 4.0 for original content, third-party material excluded. |
 | 2026-12-27 | Content pipeline moved before the engine. Mastery and reviews built together. |
 | 2026-12-27 | Independent local profiles, one database each. Profile export and import by event merge. Sync possible later, not planned. |
+| 2026-12-27 | Interface and content in pt-BR and en-US. English is the fallback. Content logic is written once, with text per language. |
 
 ## Open questions
 

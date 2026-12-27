@@ -31,6 +31,7 @@ None yet. Phase 1 creates the npm scripts and must list them here.
 - Engine code is pure and deterministic: clock and random seed are passed in; no DOM, React or storage imports.
 - The event log is the source of truth. Everything else must be rebuildable from it.
 - Every stored item belongs to one student profile. Profiles never share data.
+- Changing language never affects progress or what is studied.
 - App updates must preserve all student progress.
 - Engine numbers live in one config file and are hypotheses to test, not constants.
 - Never fabricate official questions, answer keys, citations or statistics.
@@ -39,7 +40,9 @@ None yet. Phase 1 creates the npm scripts and must list them here.
 
 ## Conventions
 
-- UI and educational content in Brazilian Portuguese. Code and docs in English.
+- UI and educational content exist in pt-BR and en-US. No user-facing text in code: see [Internationalization](docs/ARCHITECTURE.md#internationalization).
+- Code, technical docs and commit messages in English.
+- Update `README.md` and `README.pt-BR.md` together.
 - Prefer deleting to abstracting. Justify every new runtime dependency in ARCHITECTURE.
 - Write content one concept file at a time. Do not load the whole curriculum into context.
 - Each fact lives in one doc. Link to it instead of repeating it.

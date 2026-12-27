@@ -1,44 +1,41 @@
 # Content format
 
-Format version: **0.1 (draft)**. Phase 2 finalizes it as 1.0 with a Zod schema, which then becomes the authority.
+Format version: **0.2 (draft)**. Phase 2 finalizes it as 1.0 with a Zod schema, which then becomes the authority.
 
 ## Layout
 
 ```
 content/
-  concepts/<area>/<concept-id>.yaml    original content (CC BY-SA 4.0)
-  official/<exam>/<year>/<id>.yaml     official items, under their own terms
-  exams/<exam>-<year>.yaml             blueprints: sections, weights, dates
-  sources.yaml                         bibliography, referenced by id
+  concepts/<area>/<concept-id>.yaml          structure and logic, no prose
+  concepts/<area>/<concept-id>.pt-BR.yaml    Portuguese text
+  concepts/<area>/<concept-id>.en-US.yaml    English text
+  official/<exam>/<year>/<id>.yaml           official items, under their own terms
+  exams/<exam>-<year>.yaml                   blueprints: sections, weights, dates
+  sources.yaml                               bibliography, referenced by id
 ```
 
-One file per concept keeps authoring and review small. Ids are permanent.
+Original content is CC BY-SA 4.0. One set of files per concept keeps authoring and review small. Ids are permanent.
 
 ## Concept example
 
+Structure, `mat.porcentagem.variacao.yaml`:
+
 ```yaml
-format: 0.1
+format: 0.2
 id: mat.porcentagem.variacao
-title: Variação percentual
 area: matematica
 prerequisites:
   - { id: mat.razao, level: foundation }
-objectives:
-  - Calcular aumentos e descontos sucessivos
+objectives: [sucessivos]
 relevance:
   enem: { value: 0.9, basis: editorial }   # or a source id
 matrix: [enem.mt.H16]
 minutes: 12
 explanations:
-  - id: intuicao
-    kind: intuition            # intuition | precise | alternative
-    body: |
-      Aumentar 10% é multiplicar por $1{,}10$.
+  - { id: intuicao, kind: intuition }      # intuition | precise | alternative
 examples: []
 misconceptions:
-  - id: soma-percentuais
-    text: Soma percentuais sucessivos
-    repair: intuicao
+  - { id: soma-percentuais, repair: intuicao }
 items:
   - id: desconto-sucessivo
     family: sucessivos
@@ -46,19 +43,53 @@ items:
     context: familiar          # familiar | unfamiliar
     type: numeric              # numeric | choice | open | multistep | essay
     params:
-      p: { from: 100, to: 400, step: 50 }
+      p: { from: 100, to: 400, step: 50, format: brl }
       d: { in: [10, 20, 30] }
-    prompt: |
-      Um produto de R$ {p} recebe dois descontos seguidos de {d}%. Qual é o preço final?
     answer: p * (1 - d/100)^2
     tolerance: 0.01
     wrong:
       - { value: p * (1 - 2*d/100), misconception: soma-percentuais }
-    solution: |
-      Cada desconto incide sobre o valor já reduzido.
 sources: [inep-matriz]
 status: draft
 ```
+
+Text, `mat.porcentagem.variacao.en-US.yaml`. The `pt-BR` file has exactly the same keys:
+
+```yaml
+title: Percentage change
+objectives:
+  sucessivos: Calculate successive increases and discounts
+explanations:
+  intuicao: |
+    Increasing by 10% means multiplying by {num:1.10}.
+misconceptions:
+  soma-percentuais: Adds successive percentages together
+items:
+  desconto-sucessivo:
+    prompt: |
+      A product that costs {p} gets two successive discounts of {d}%. What is the final price?
+    solution: |
+      Each discount applies to the already reduced price.
+```
+
+## Languages
+
+- `pt-BR` is the source language for content, because the exams are Brazilian. `en-US` is translated from it.
+- Structure is written once. Text files cannot contain answers, parameters, levels or any other logic.
+- Numbers in text use placeholders, such as `{p}` and `{num:1.10}`, so each language gets the right separators, including inside formulas.
+- Diagram labels are text entries, never drawn into the image.
+- Brazilian context stays Brazilian in English: reais remain reais.
+- Each text file records the version of the source text it matches. Editing the Portuguese marks the English as outdated.
+
+**Text that is not translated**
+
+| Material | Shown as |
+|---|---|
+| Official exam questions | Original language. Inep's no-derivatives license also rules out publishing translations |
+| Portuguese, Literature and Essay passages | Portuguese, since the language itself is being studied |
+| Foreign language passages | Their own language |
+
+These carry a `lang` field. Instructions, original explanations and feedback around them are still translated.
 
 ## Templates first
 
@@ -66,6 +97,7 @@ status: draft
 - Expressions use a small arithmetic language with our own evaluator. No `eval`.
 - Templates may also vary context, representation and the unknown, since changing only numbers tests little.
 - Variants of one template share a `family` and count once as mastery evidence.
+- Changing language is not a new variant.
 - Reuse an explanation by id rather than rewriting it.
 - Write static items where reasoning cannot be parameterized, such as text interpretation and history.
 
@@ -77,7 +109,7 @@ Target per concept: 2–4 item families covering the levels it needs, with at le
 |---|---|
 | `draft` | Written. Never shown to students |
 | `machine_checked` | Passes every automated check |
-| `cross_checked` | Solved again without seeing the key, with the same result. Factual claims match a cited source |
+| `cross_checked` | Solved again without seeing the key, with the same result. Factual claims match a cited source. Both languages are complete, and the translation was compared with the source |
 | `human_reviewed` | Approved by a qualified person |
 
 Students see `cross_checked` and above, and the app shows the status. The student should not review their own upcoming items, because it spoils them. A "Reportar erro" button appears after each answer.
@@ -91,6 +123,9 @@ Students see `cross_checked` and above, and the app shows the status. The studen
 - Near-duplicate prompts are flagged.
 - Every mastery claim is reachable: enough families and an unfamiliar context.
 - Sources and license fields are present.
+- Both languages have identical keys and placeholders, with none missing, empty or outdated.
+- Text files contain no logic.
+- Untranslated passages declare `lang`.
 
 ## Licensing policy
 
