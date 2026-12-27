@@ -1,0 +1,42 @@
+title: Função afim
+objectives:
+  modelar: Escrever e usar uma função do tipo valor fixo mais taxa constante
+  comparar: Comparar duas funções afins e encontrar onde se igualam
+explanations:
+  intuicao: |-
+    Muitas situações têm uma parte **fixa** e outra que cresce em ritmo **constante**, como a bandeirada e o preço por quilômetro. O ritmo diz quanto muda a cada passo. A parte fixa já existe antes do primeiro passo, e por isso dobrar os passos não dobra o total.
+  preciso: |-
+    Em \(f(x) = ax + b\), o coeficiente \(a = \frac{f(x_2) - f(x_1)}{x_2 - x_1}\) é a taxa de variação, igual para qualquer par de pontos, e \(b = f(0)\). O gráfico é uma reta. Só quando \(b = 0\) há proporcionalidade direta.
+examples:
+  vela:
+    prompt: Uma vela de 20 cm perde 3 cm por hora. Quando terá 8 cm?
+    steps:
+      - 'Identifique o valor fixo e a taxa: começa com 20 e diminui 3 por hora, então \(h(t) = 20 - 3t\).'
+      - 'Imponha o valor desejado: \(20 - 3t = 8\).'
+      - 'Resolva: \(3t = 12\), logo \(t = 4\) horas.'
+      - 'Confira: em 4 horas ela perde 12 cm, e \(20 - 12 = 8\).'
+misconceptions:
+  proporcional: Trata uma função com valor fixo como se fosse proporcional
+  ignora-fixo: Esquece de separar a parte fixa antes de usar a taxa
+items:
+  corrida:
+    prompt: Um aplicativo de transporte cobra [[a]] fixos mais [[c]] por quilômetro. Uma corrida custou [[t]]. Quantos quilômetros ela teve?
+    hint: Quanto do valor pago corresponde só à distância?
+    solution: Retire a parte fixa. Sobram [[v]] pela distância. Dividindo por [[c]] por quilômetro, obtém-se o percurso.
+  caixa-dagua:
+    prompt: |-
+      Uma caixa-d'água recebe água em ritmo constante. Ela já continha água quando a torneira foi aberta. Após [[p]] minutos havia [[yp]] litros, e após [[q]] minutos havia [[yq]] litros. Quantos litros haverá após [[r]] minutos?
+    hint: Quanto entrou entre as duas medições?
+    solution: |-
+      Entre as medições passaram [[dt]] minutos e entraram [[dif]] litros, o que dá [[m]] litros por minuto. Voltando ao início, a caixa tinha [[b]] litros. Some a esse valor o que entra em [[r]] minutos.
+  dois-planos:
+    prompt: |-
+      O estacionamento A cobra [[a]] de entrada mais [[m]] por hora. O estacionamento B cobra [[b]] de entrada mais [[n]] por hora. Com quantas horas os dois custam o mesmo?
+    solution: |-
+      B cobra [[fixo]] a mais na entrada, mas economiza [[porhora]] por hora. Divida a diferença inicial pela economia por hora. Depois desse ponto, B é mais barato.
+  escala-inventada:
+    prompt: |-
+      Um termômetro usa uma escala própria, em graus X, que varia linearmente com a escala Celsius. Ele marca [[a]] °X no gelo fundente (0 °C) e [[b]] °X na água em ebulição (100 °C). Em que temperatura as duas escalas mostram o mesmo número?
+    hint: Escreva X em função de C e depois imponha X = C.
+    solution: |-
+      A taxa é [[k]] °X para cada °C, então \(X = [[a]] + ([[k]])\,C\). Impondo \(X = C\), resulta \(([[um]])\,C = [[a]]\), e basta dividir.

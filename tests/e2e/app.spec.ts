@@ -170,6 +170,20 @@ test('opens and works offline after one visit, in both languages, styles and the
   }
 })
 
+test('keeps the study content of every area available offline', async ({ page, context }) => {
+  await page.goto('./')
+  await page.evaluate(async () => { await navigator.serviceWorker.ready })
+  await context.setOffline(true)
+  // The service worker answers for a page from its second visit on.
+  await page.reload()
+  const areas = ['matematica', 'fisica', 'quimica', 'biologia', 'historia', 'geografia', 'filosofia', 'sociologia', 'portugues', 'literatura', 'ingles', 'espanhol', 'redacao']
+  const loaded = await page.evaluate(async (names) => Promise.all(names.map(async (name) => {
+    const pack = await (await fetch(`content/${name}.json`)).json()
+    return [pack.area, pack.format, pack.concepts.length > 0, pack.concepts.every((concept: { text: object }) => 'pt-BR' in concept.text && 'en-US' in concept.text)]
+  })), areas)
+  expect(loaded).toEqual(areas.map((area) => [area, '1.0', true, true]))
+})
+
 test('is installable and contacts no other server', async ({ page, baseURL }) => {
   const outside: string[] = []
   page.on('request', (request) => { if (!request.url().startsWith(new URL(baseURL!).origin) && !request.url().startsWith('data:')) outside.push(request.url()) })

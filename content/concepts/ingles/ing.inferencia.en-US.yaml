@@ -1,0 +1,42 @@
+matches: "f184a0d41d57"
+title: Inference in English texts
+objectives:
+  finalidade: Identify why a text was written and what it asks of the reader
+  inferir: Conclude what the text suggests without saying it directly
+explanations:
+  intuicao: |-
+    To infer is to put clues together, like seeing a wet umbrella and concluding that it is raining. You do not need to translate every word. Look for who is speaking, to whom and why, and see which explanation makes **all** the clues fit.
+    Beware of the option that repeats a word from the text: it catches the eye but may say something else.
+  preciso: |-
+    A good inference passes two tests. First: which part of the text supports it? If you cannot point to it, the idea came from you, not from the text. Second: does any part contradict it? Markers such as *while*, *so* and *already* signal simultaneity, consequence and a broken expectation, and they often hold the main clue.
+examples:
+  aviso:
+    prompt: 'A sign in a café says: "Our Wi-Fi is on a break. Talk to each other!" What does it tell people, and in what tone?'
+    steps:
+      - '"On a break" means taking a pause. Applied to Wi-Fi, it shows that there is no connection.'
+      - '"Talk to each other" suggests an alternative: conversation.'
+      - 'The tone is humorous, because it turns a problem into an invitation.'
+      - 'Test: does any part say that Wi-Fi was banned? No. That conclusion would go beyond the text.'
+misconceptions:
+  palavra-igual: Chooses the option that repeats words from the text, without checking the meaning
+  alem-do-texto: Adds information that no part of the text supports
+items:
+  finalidade:
+    prompt: What is the main purpose of the message?
+    options:
+      alternativa: To announce shorter hours and point to another place to study in the evening
+      centro: To invite readers to the opening of a community centre
+      cartao: To ask readers to renew their library card
+      queixa: To answer readers' complaints about the lack of light
+    solution: |-
+      The room will close at 5 p.m. during the week of the repair ("while we repair the lights"), and those who study in the evening can use the hall next door until 10 p.m. The card is mentioned only as something to bring, and no complaint is mentioned.
+  relogio:
+    prompt: Why does the grandmother say the watch "already works"?
+    hint: What does this watch do for her, even though it has stopped?
+    options:
+      lembranca: Because, for her, it does the job of recalling a person
+      consertado: Because someone had already repaired the watch
+      atraso: Because it helps her not to be late for dinner
+      dinheiro: Because she thinks the repair is too expensive
+    solution: |-
+      The watch is "broken", so "works" does not refer to telling the time. The next line explains: it reminds her of who "used to" be late for dinner. The one who was late was that person, not the grandmother. The price of the repair does not appear in the text.

@@ -1,0 +1,47 @@
+title: Estequiometria
+objectives:
+  proporcao: Relacionar quantidades de reagentes e produtos pela equação balanceada
+  limitante: Lidar com reagente limitante, pureza e rendimento
+explanations:
+  intuicao: |-
+    A equação balanceada é uma receita escrita em **mols**, não em gramas. Se a receita de um sanduíche pede duas fatias de pão e uma de queijo, ter dez fatias de queijo não ajuda quem só tem quatro de pão. O ingrediente que acaba primeiro decide quanto se produz.
+  preciso: |-
+    O caminho é sempre o mesmo: massa → mol → razão entre os coeficientes → mol → massa. Os coeficientes comparam quantidades de matéria.
+    O **reagente limitante** é aquele com a menor razão entre a quantidade disponível e o coeficiente. A **pureza** reduz o que entra: só a parte pura reage. O **rendimento** reduz o que sai em relação ao máximo teórico.
+examples:
+  hidrogenio:
+    prompt: 'Na reação \(\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}\), que massa de água se forma a partir de 8 g de \(\mathrm{H_2}\), com oxigênio suficiente? Massas molares: \(\mathrm{H_2}\), 2 g/mol; \(\mathrm{H_2O}\), 18 g/mol.'
+    steps:
+      - 'Passe para mol: \(8 \div 2 = 4\) mol de \(\mathrm{H_2}\).'
+      - 'Compare os coeficientes: 2 para 2, então se formam 4 mol de água.'
+      - 'Volte para massa: \(4 \cdot 18 = 72\) g.'
+      - 'A massa de água é maior que a de hidrogênio porque o oxigênio também entrou, com 64 g.'
+misconceptions:
+  massa-por-mol: Lê os coeficientes como proporção entre massas
+  ignora-coeficiente: Usa proporção de um para um sem olhar os coeficientes
+  usa-excesso: Calcula o produto a partir do reagente em excesso
+  ignora-rendimento: Dá o máximo teórico como quantidade obtida
+items:
+  metano:
+    prompt: |-
+      O metano queima segundo \(\mathrm{CH_4 + 2\,O_2 \rightarrow CO_2 + 2\,H_2O}\). As massas molares são [[A]] para \(\mathrm{CH_4}\) e [[B]] para \(\mathrm{CO_2}\). Que massa de \(\mathrm{CO_2}\) é produzida na combustão completa de [[m]] de metano?
+    hint: Passe a massa de metano para mol antes de usar a equação.
+    solution: A amostra tem [[n]] de metano. Cada mol de metano forma 1 mol de \(\mathrm{CO_2}\). Multiplique essa quantidade por [[B]].
+  airbag:
+    prompt: |-
+      Alguns airbags foram projetados para inflar com a decomposição da azida de sódio, \(\mathrm{2\,NaN_3 \rightarrow 2\,Na + 3\,N_2}\). A massa molar de \(\mathrm{NaN_3}\) é [[M]]. Que quantidade de matéria de \(\mathrm{N_2}\) se forma na decomposição de [[m]] dessa substância?
+    hint: Quantos mols de gás correspondem a cada 2 mol de azida?
+    solution: |-
+      São [[n]] de \(\mathrm{NaN_3}\). Pela equação, 2 mol de azida produzem 3 mol de gás, então multiplique por \(\frac{3}{2}\).
+  amonia:
+    prompt: |-
+      Na síntese \(\mathrm{N_2 + 3\,H_2 \rightarrow 2\,NH_3}\), misturam-se [[a]] de \(\mathrm{N_2}\) e [[b]] de \(\mathrm{H_2}\). A massa molar da amônia é [[M]]. Qual é a massa máxima de amônia que pode se formar?
+    hint: Qual dos reagentes acaba primeiro?
+    solution: |-
+      Para consumir [[b]] de \(\mathrm{H_2}\) bastam [[precisa]] de \(\mathrm{N_2}\), menos do que os [[a]] disponíveis. O hidrogênio é o limitante. Formam-se no máximo [[n]] de amônia. Multiplique pela massa molar.
+  minerio:
+    prompt: |-
+      Um lote de [[m]] de minério contém [[p]]% em massa de \(\mathrm{Fe_2O_3}\). O ferro é obtido por \(\mathrm{Fe_2O_3 + 3\,CO \rightarrow 2\,Fe + 3\,CO_2}\), com rendimento de [[y]]%. As massas molares são [[F]] para \(\mathrm{Fe_2O_3}\) e [[E]] para o ferro. Que massa de ferro se obtém do lote?
+    hint: Quanto do lote é óxido? Quanto ferro haveria sem perdas?
+    solution: |-
+      O lote tem [[puro]] de óxido. Cada mol de \(\mathrm{Fe_2O_3}\) fornece 2 mol de ferro, então a massa teórica é a do óxido multiplicada por \(\frac{2 \cdot 56}{160}\), isto é, [[teorico]]. O processo aproveita [[y]]% desse valor.

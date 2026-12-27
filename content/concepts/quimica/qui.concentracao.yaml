@@ -1,0 +1,71 @@
+format: '1.0'
+id: qui.concentracao
+area: quimica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 14
+prerequisites: [{ id: qui.mol, level: enem }, { id: mat.razao, level: foundation }]
+objectives: [definir, misturar]
+relevance: { enem: { value: 0.75, basis: editorial }, fuvest: { value: 0.65, basis: editorial }, ita: { value: 0.6, basis: editorial } }
+matrix: [enem.cn.H17, enem.cn.H25]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: suco, level: enem }]
+misconceptions: [{ id: mililitros, repair: preciso }, { id: mesma-base, repair: intuicao }, { id: volume-final, repair: preciso }, { id: volume-inicial, repair: preciso }]
+items:
+  - id: soro
+    family: massa-por-volume
+    objective: definir
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { m: { in: [5, 10, 15, 20], unit: g }, V: { in: [250, 400, 500], unit: mL } }
+    answer: 1000 * m / V
+    decimals: 1
+    unit: g_L
+    bounds: [8, 100]
+    wrong: [{ value: m / V, misconception: mililitros }]
+  - id: salina
+    family: evaporacao
+    objective: definir
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 3
+    uses: [mat.porcentagem.variacao]
+    params: { c: { in: [30, 36], unit: g_L }, p: { in: [20, 25, 40, 50] } }
+    let: { resta: 100 - p, fator: 1 - p / 100 }
+    answer: c / (1 - p / 100)
+    decimals: 1
+    unit: g_L
+    bounds: [35, 80]
+    wrong: [{ value: c * (1 + p / 100), misconception: mesma-base }]
+  - id: diluicao
+    family: agua-a-acrescentar
+    objective: misturar
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 4
+    params: { a: { in: [2, 4, 6], unit: mol_L }, V: { in: [50, 100, 200], unit: mL }, b: { in: [0.5, 1], unit: mol_L } }
+    let: { final: { value: a * V / b, unit: mL } }
+    answer: final - V
+    unit: mL
+    bounds: [50, 2300]
+    wrong: [{ value: final, misconception: volume-final }]
+  - id: neutralizacao
+    family: mistura-com-reacao
+    objective: misturar
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 6
+    uses: [qui.estequiometria]
+    params: { a: { in: [0.4, 0.6], unit: mol_L }, V: { in: [200], unit: mL }, b: { in: [0.1, 0.2], unit: mol_L }, W: { in: [200, 300], unit: mL } }
+    let: { na: { value: a * V / 1000, unit: mol }, nb: { value: b * W / 1000, unit: mol }, sobra: { value: (a * V - b * W) / 1000, unit: mol }, total: { value: V + W, unit: mL } }
+    answer: 1000 * sobra / total
+    decimals: 3
+    unit: mol_L
+    bounds: [0.03, 0.3]
+    wrong: [{ value: 1000 * sobra / V, misconception: volume-inicial }]
+sources: [openstax-molaridade]

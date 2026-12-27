@@ -1,0 +1,62 @@
+format: '1.0'
+id: fis.potencia.eletrica
+area: fisica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 14
+prerequisites: [{ id: mat.razao, level: enem }]
+objectives: [consumo, circuito]
+relevance: { enem: { value: 0.85, basis: editorial }, fuvest: { value: 0.65, basis: editorial }, ita: { value: 0.5, basis: editorial } }
+matrix: [enem.cn.H5, enem.cn.H6]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: lampada, level: enem }]
+misconceptions: [{ id: potencia-energia, repair: intuicao }, { id: minutos, repair: preciso }, { id: linear, repair: preciso }, { id: tensao-da-fonte, repair: preciso }]
+items:
+  - id: chuveiro
+    family: consumo-mensal
+    objective: consumo
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { P: { in: [4400, 5000, 5500, 6600], unit: W }, t: { in: [12, 24, 30], unit: min } }
+    let: { mensal: { value: t * 30 / 60, unit: h }, kw: { value: P / 1000, unit: kW } }
+    answer: P / 1000 * t / 60 * 30
+    decimals: 1
+    unit: kWh
+    bounds: [20, 110]
+    wrong: [{ value: P / 1000 * t * 30, misconception: minutos }]
+  - id: geladeira
+    family: potencia-ou-energia
+    objective: consumo
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    options: [{ id: geladeira, correct: true }, { id: chuveiro, misconception: potencia-energia }, { id: iguais }, { id: falta, misconception: potencia-energia }]
+  - id: tensao-menor
+    family: potencia-e-tensao
+    objective: circuito
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { P: { in: [1000, 1200, 2000, 4400], unit: W }, U: { in: [220], unit: V }, u: { in: [110], unit: V } }
+    answer: P * (u / U)^2
+    unit: W
+    bounds: [200, 1200]
+    wrong: [{ value: P * u / U, misconception: linear }]
+  - id: linha
+    family: perda-na-transmissao
+    objective: circuito
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 5
+    params: { I: { in: [10, 20, 30], unit: A }, U: { in: [2200, 5000, 11000], unit: V }, R: { in: [2, 4, 5], unit: ohm } }
+    let: { P: { value: U * I, unit: W } }
+    answer: R * (P / U)^2
+    unit: W
+    bounds: [100, 5000]
+    wrong: [{ value: U^2 / R, misconception: tensao-da-fonte }]
+sources: [openstax-potencia]

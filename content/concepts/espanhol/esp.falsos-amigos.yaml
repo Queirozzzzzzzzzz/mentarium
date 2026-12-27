@@ -1,0 +1,37 @@
+format: '1.0'
+id: esp.falsos-amigos
+area: espanhol
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 9
+objectives: [contexto]
+relevance: { enem: { value: 0.9, basis: editorial } }
+matrix: [enem.lc.H5, enem.lc.H6]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: rato, level: enem }]
+misconceptions: [{ id: parecido-igual, repair: intuicao }]
+passages:
+  jantar:
+    lang: es
+    source: original
+    text: |-
+      La cena estaba exquisita. Mi hermano repitió dos veces y después llenó su vaso de agua. Al final, todos felicitaron a la cocinera.
+items:
+  - id: jantar
+    family: sentido-no-texto
+    objective: contexto
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 2
+    passage: jantar
+    options: [{ id: deliciosa, correct: true }, { id: estranha, misconception: parecido-igual }, { id: demorada }, { id: pouca }]
+  - id: formulario
+    family: palavra-em-uso
+    objective: contexto
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 2
+    options: [{ id: sobrenome, correct: true }, { id: apelido, misconception: parecido-igual }, { id: endereco }, { id: profissao }]
+sources: [wikcionario-apellido, wikcionario-exquisito, wikcionario-largo, wikcionario-rato, wikcionario-vaso]

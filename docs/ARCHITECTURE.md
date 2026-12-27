@@ -16,7 +16,7 @@ One TypeScript codebase for web, desktop, Android and, later, iOS. No backend.
 | Languages | Small typed `src/i18n` module and the browser's `Intl` | Two languages need no library; missing messages become type errors |
 | Tests | Vitest, fast-check, Playwright, axe | Unit, property, end-to-end, accessibility |
 
-Versions are pinned exactly. `idb`, `ts-fsrs`, KaTeX, Zod and fast-check are added in the phase that first needs them. There is no state library or router: the app has few screens, and React's built-ins are enough.
+Versions are pinned exactly. `idb`, `ts-fsrs` and fast-check are added in the phase that first needs them. YAML, Zod and KaTeX are used only while building for now, so they add nothing to the app. KaTeX will ship from Phase 4, to draw formulas. There is no state library or router: the app has few screens, and React's built-ins are enough.
 
 ## Modules
 
@@ -118,7 +118,7 @@ CI fails if any other permission appears. Capacitor's file-sharing component is 
 
 - All content ships inside the app: no download server and no first-run wait.
 - The compiler produces one pack per area, loaded when needed, which keeps memory low.
-- Rough estimate: 11M tokens of content is at most 45 MB of raw text, and compresses to well under the size target. Phase 2 measures it.
+- Measured on the 25 seed concepts: 0.26 MB, or about 10 kB per concept in both languages. At the [planned 600 concepts](CURRICULUM.md), that is about 6 MB, or 2 MB compressed. Even with three times as many items per concept it stays far below the size target. Images are not included.
 
 ### Performance targets
 

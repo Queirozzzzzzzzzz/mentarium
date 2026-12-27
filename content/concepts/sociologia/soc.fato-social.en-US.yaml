@@ -1,0 +1,42 @@
+matches: "c2936a56e8d4"
+title: Durkheim's social facts
+objectives:
+  reconhecer: Recognize the characteristics of a social fact
+  analisar: Use the concept to analyse everyday customs and pressures
+explanations:
+  intuicao: |-
+    Try breaking a custom: going to a wedding in pyjamas, for example. Nobody stops you by force, but the looks and comments weigh on you. That force existed before you and does not depend on your will. Those who follow the custom barely notice it. It shows itself when someone resists.
+  preciso: |-
+    For Durkheim, social facts are ways of acting, thinking and feeling that are **external** to the individual and have a power of **coercion** by which they impose themselves. They are also **general** within a group, but being frequent is not enough: everyone sleeps, and sleeping is a biological fact. The sanction may be legal, like a fine, or diffuse, like mockery.
+examples:
+  luto:
+    prompt: In a certain community, a family is expected to wear black after a death. Is this a social fact?
+    steps:
+      - 'Externality: the custom existed before those people and was learned.'
+      - 'Coercion: those who do not follow it are criticized, even without any law.'
+      - 'Generality: it is shared by the group.'
+      - All three characteristics are present. It is a social fact, even though each person's sadness is their own.
+misconceptions:
+  comum-igual-social: Calls everything that is frequent in people a social fact
+  sem-pressao-sentida: Concludes that there is no coercion because the person does not feel it
+  so-lei: Recognizes coercion only when there is a law or formal punishment
+items:
+  qual-e:
+    prompt: Which of these situations is a social fact in Durkheim's sense?
+    options:
+      roupa: Wearing formal clothes to a court hearing because it is expected
+      sono: Feeling sleepy after many hours without sleep
+      sonho: Dreaming about a place from childhood
+      reflexo: Blinking when something approaches the eyes
+    solution: |-
+      The clothes follow a learned rule that came before the person, and those who ignore it meet disapproval. Sleepiness and reflexes are common to everyone but biological. The dream is an individual experience.
+  grupo-de-mensagens:
+    prompt: |-
+      In a class, everyone answers the group's messages within minutes. One student says she does so "because she wants to". When she goes a day without answering, she gets complaints and sarcasm. How would Durkheim interpret the situation?
+    options:
+      coercao: The norm already exerted pressure, which only became visible when she stopped following it
+      vontade: There was no norm, since the student acted of her own will
+      lei: There is no coercion, since no school rule requires an answer
+      biologia: The quick answer comes from a natural need for company
+    solution: |-
+      Someone who conforms to a norm barely feels its force and may believe they act only by choice. Coercion reveals itself in resistance. The sanction does not have to be legal: complaints and sarcasm are sanctions too.

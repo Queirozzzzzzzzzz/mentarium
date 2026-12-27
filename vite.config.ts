@@ -1,6 +1,7 @@
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
+import { contentPacks } from './tools/content/plugin.ts'
 
 /** `--mode android` builds the same app for the Android package: served from its root, without a service worker. */
 export default defineConfig(({ mode }) => ({
@@ -13,6 +14,7 @@ export default defineConfig(({ mode }) => ({
   },
   plugins: [
     react(),
+    contentPacks(),
     mode !== 'android' && VitePWA({
       // A new version waits until every window is closed, so an update never interrupts a session.
       registerType: 'prompt',
@@ -31,7 +33,7 @@ export default defineConfig(({ mode }) => ({
           { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{html,js,css,webp,png,woff2}'], globIgnores: ['unsupported.html'] },
+      workbox: { globPatterns: ['**/*.{html,js,css,webp,png,woff2}', 'content/*.json'], globIgnores: ['unsupported.html'] },
     }),
   ],
   test: { include: ['tests/unit/**/*.test.ts'] },

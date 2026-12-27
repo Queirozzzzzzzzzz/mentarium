@@ -1,0 +1,11 @@
+content: '30648871d169'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  corrida: [8, 20]
+  caixa-dagua: [166, 120]
+  dois-planos: [20, 60]
+  escala-inventada: [50, 150]

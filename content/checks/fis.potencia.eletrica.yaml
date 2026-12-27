@@ -1,0 +1,11 @@
+content: '2bc25ea827dd'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  chuveiro: [66.0, 26.4]
+  geladeira: [geladeira, geladeira]
+  tensao-menor: [250, 300]
+  linha: [2000, 3600]

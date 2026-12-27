@@ -1,0 +1,11 @@
+content: '87ddc4634a48'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  escorregador: [10, 6]
+  rampa: [iguais, iguais]
+  trenzinho: [640, 840]
+  lancador: [1.6, 2.0]

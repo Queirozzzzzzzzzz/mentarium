@@ -1,0 +1,65 @@
+format: '1.0'
+id: mat.razao
+area: matematica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 12
+objectives: [direta, inversa]
+relevance: { enem: { value: 0.95, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.3, basis: editorial } }
+matrix: [enem.mt.H10, enem.mt.H16]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }, { id: teste, kind: alternative }]
+examples: [{ id: bombas, level: enem }]
+misconceptions: [{ id: diferenca, repair: intuicao }, { id: sempre-direta, repair: teste }]
+items:
+  - id: receita
+    family: regra-de-tres-direta
+    objective: direta
+    level: foundation
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { a: { in: [2, 4, 5] }, b: { from: 200, to: 600, step: 100, unit: g }, c: { in: [6, 8, 10, 12] } }
+    let: { unidade: { value: b / a, unit: g } }
+    answer: b / a * c
+    unit: g
+    bounds: [200, 4000]
+    wrong: [{ value: b + (c - a), misconception: diferenca }]
+  - id: tinta
+    family: comparar-razoes
+    objective: direta
+    level: foundation
+    context: unfamiliar
+    type: choice
+    minutes: 2
+    options: [{ id: a, correct: true }, { id: b, misconception: diferenca }, { id: iguais, misconception: diferenca }, { id: depende }]
+  - id: maquinas
+    family: regra-de-tres-inversa
+    objective: inversa
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { a: { in: [3, 4, 6, 8] }, h: { from: 6, to: 24, step: 3, unit: h }, b: { in: [2, 6, 9, 12] } }
+    where: [a != b, 'round(a * h / b, 0) == a * h / b']
+    let: { total: { value: a * h, unit: h } }
+    answer: a * h / b
+    unit: h
+    bounds: [1, 100]
+    wrong: [{ value: h * b / a, misconception: sempre-direta }]
+  - id: reservatorio
+    family: proporcao-composta
+    objective: inversa
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 3
+    params: { n: { in: [2, 3, 4] }, m: { in: [6, 8, 12] }, d: { from: 4, to: 12, step: 2, unit: h }, k: { in: [2, 3, 5] } }
+    where: ['mod(n * k, m) != 0', 'mod(n * k * 12, m) == 0']
+    let: { trabalho: { value: n * d, unit: h }, novo: { value: n * d * k, unit: h } }
+    answer: n * d * k / m
+    decimals: 1
+    rounded: true
+    unit: h
+    bounds: [0.5, 60]
+    wrong: [{ value: d * k * m / n, misconception: sempre-direta }]
+sources: [inep-matriz]

@@ -1,0 +1,61 @@
+matches: "39bfdc440d57"
+title: The abolition of slavery in Brazil
+objectives:
+  processo: Explain abolition as a process involving several groups and pressures
+  documento: Read laws of the time, separating what they say from what they do not allow us to conclude
+explanations:
+  intuicao: |-
+    The Golden Law (Lei Áurea) was the last step of a long road, not an isolated gesture. Before it there were laws that were not enforced, laws that freed people little by little, and a great deal of pressure: from abolitionist associations, from other countries and, above all, from enslaved people themselves, who resisted and escaped.
+  preciso: |-
+    In 1831, a law declared free any Africans who entered the country, but the trade continued for lack of effective enforcement. In 1850, the Eusébio de Queirós Law again moved to suppress it, under British pressure. In 1871, the Free Womb Law gave free status to the children of enslaved women, with restrictions. In 1885, the Sexagenarian Law freed older people, also with obligations. In 1888, slavery was abolished.
+    When reading a law, separate three questions: what the text determines, whom it benefits and whether it was enforced. The third requires other sources.
+examples:
+  ler-lei:
+    prompt: 'A law of 1885 gave freedom to enslaved people aged 60 or over, but required them to work for three more years, without going past 65. What does this show about abolition?'
+    steps:
+      - 'Identify what the law grants: freedom from the age of 60.'
+      - 'Look for the condition: the compulsory work, treated as compensation to the master.'
+      - 'Ask who is protected: for some time, the law preserves the interest of the owner.'
+      - 'Conclude within the limits of the text: change was gradual and negotiated in favour of the masters. How many people it reached is something the law alone does not tell us.'
+misconceptions:
+  ato-unico: Sees abolition as a single act, without a process or conflicts
+  liberdade-imediata: Assumes the gradual laws gave full and immediate freedom
+  silencio-como-prova: Treats what the document does not say as if it were a statement
+items:
+  ventre-livre:
+    prompt: The passage comes from the Free Womb Law of 1871. What does it reveal about the road to abolition?
+    options:
+      limites: Freedom was recognized, but with guarantees for the masters, who could exploit the labour of the young
+      plena: Children born from then on lived with no obligation to the masters
+      maes: The mothers of these children were also freed, so that they could raise them
+      ruptura: The State broke with the masters and denied them any compensation
+    solution: |-
+      The text declares the children free but gives the master a choice: receive money from the State or use the child's services until the age of 21. Freedom came with protection for the interests of the owners. Nothing in the passage frees the mothers.
+  ingles-ver:
+    prompt: |-
+      The law of 1831 declared free any enslaved Africans who entered Brazil. Even so, the trade grew in the following years, and the law became known as a "law for the English to see". Which historical fact helps explain the expression?
+    options:
+      repressao: The law responded to outside pressure, but the authorities did not enforce it
+      sem-lei: The law applied only to English ships, and others could trade
+      fim: The law ended slavery, but the news did not reach the interior
+      demanda: Coffee plantations no longer needed enslaved workers
+    solution: |-
+      The expression mocks a rule made to be shown, not obeyed. There were agreements and pressure from England against the trade, but there was no effective enforcement, and coffee plantations increased the demand for enslaved workers.
+  aurea-silencio:
+    prompt: The passage contains the two articles of the Golden Law. Which conclusion rests **only** on this text?
+    options:
+      texto: The law abolished slavery immediately and set out no measure for the lives of the people freed
+      consenso: Society agreed, since the law records no opponents
+      concessao: Abolition was due to the personal will of Princess Isabel
+      integracao: The people freed were absorbed into paid work, since the law mentions no obstacles
+    solution: |-
+      The two articles let us see what was determined and notice the absence of measures on land, work or education. The text does not say whether there was opposition, why the law was passed or what happened afterwards. That requires other sources.
+  explicar-1888:
+    prompt: |-
+      In up to ten lines, explain why it is not enough to say that "slavery in Brazil ended because Princess Isabel signed the Golden Law".
+    rubric:
+      gradual: Places the law of 1888 within a process, with at least one correct earlier measure
+      sujeitos: Mentions the action of enslaved people or of the abolitionist movement
+      relacao: Connects these factors to the passing of the law instead of just listing them
+    solution: |-
+      A good answer recognizes that the signature was the final act and explains what made it possible. For example: earlier laws, such as that of 1871, had already restricted slavery. In the 1880s, mass escapes caused losses to landowners, and many began to free workers. The abolitionist movement was growing in the cities. These pressures brought the subject back to Parliament, which passed the law signed on 13 May.

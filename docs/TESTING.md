@@ -26,7 +26,7 @@ Fast layers run on every push. Independent suites run in parallel.
 
 ### Installing a test build
 
-Every run of the CI workflow produces an artifact named `mentarium-debug-apk`. It is for testing only: it is signed with a throwaway key and can be inspected by a connected computer.
+Every run of the CI workflow produces an artifact named `mentarium-debug-apk`. It is for testing only: it is signed with a test key, not the future Google Play key, and can be inspected by a connected computer.
 
 With a computer, which avoids Android's checks on unregistered developers:
 
@@ -34,7 +34,7 @@ With a computer, which avoids Android's checks on unregistered developers:
 2. On the computer, install Google's [platform tools](https://developer.android.com/tools/releases/platform-tools) and connect the phone by USB. Accept the prompt on the phone.
 3. Run `adb install -r mentarium-debug.apk`.
 
-`-r` updates an installed copy and keeps its data. If Android reports different signatures, the test key was renewed: uninstall first, which erases the app's data.
+`-r` updates an installed copy and keeps its data. If Android reports different signatures, the installed copy is from before Phase 2, or from a fork: uninstall it first, which erases the app's data. Since Phase 2 every build uses the same key. CI reads it from the encrypted secret `ANDROID_DEBUG_KEYSTORE` and fails if the certificate differs. The owner keeps the original file outside the repository, and should back it up.
 
 ### Checklist for a real phone
 

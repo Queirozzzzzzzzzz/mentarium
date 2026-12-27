@@ -1,0 +1,46 @@
+format: '1.0'
+id: por.coesao.conectivos
+area: portugues
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 12
+objectives: [relacao, reescrita]
+relevance: { enem: { value: 0.85, basis: editorial }, fuvest: { value: 0.75, basis: editorial }, ita: { value: 0.6, basis: editorial } }
+matrix: [enem.lc.H18, enem.lc.H24, enem.red.C4]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: trocar, level: enem }]
+misconceptions: [{ id: sinonimos-soltos, repair: preciso }, { id: decorar-palavra, repair: intuicao }]
+items:
+  - id: apesar
+    family: relacao-entre-ideias
+    objective: relacao
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 2
+    options: [{ id: embora, correct: true }, { id: porque }, { id: portanto }, { id: caso }]
+  - id: ordem-e-peso
+    family: efeito-argumentativo
+    objective: relacao
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    options: [{ id: segunda, correct: true }, { id: iguais, misconception: sinonimos-soltos }, { id: primeira }, { id: nenhuma }]
+  - id: reescrever
+    family: reescrita-equivalente
+    objective: reescrita
+    level: fuvest
+    context: familiar
+    type: choice
+    minutes: 3
+    options: [{ id: ainda-que, correct: true }, { id: ja-que, misconception: sinonimos-soltos }, { id: desde-que, misconception: sinonimos-soltos }, { id: de-modo-que, misconception: sinonimos-soltos }]
+  - id: como-dois-valores
+    family: valor-no-contexto
+    objective: reescrita
+    level: fuvest
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    options: [{ id: causa, correct: true }, { id: comparacao, misconception: decorar-palavra }, { id: conformidade, misconception: decorar-palavra }, { id: conclusao }]
+sources: [inep-matriz]

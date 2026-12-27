@@ -1,0 +1,43 @@
+format: '1.0'
+id: ing.inferencia
+area: ingles
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 11
+objectives: [finalidade, inferir]
+relevance: { enem: { value: 0.9, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.7, basis: editorial } }
+matrix: [enem.lc.H5, enem.lc.H6, enem.lc.H7]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: aviso, level: enem }]
+misconceptions: [{ id: palavra-igual, repair: intuicao }, { id: alem-do-texto, repair: preciso }]
+passages:
+  biblioteca:
+    lang: en
+    source: original
+    text: |-
+      Dear members, the reading room will close at 5 p.m. this week while we repair the lights. We know many of you study here in the evening, so the community centre next door has kindly offered its hall until 10 p.m. Please bring your library card. We hope to have you back with us on Monday, with a much brighter view of your books.
+  relogio:
+    lang: en
+    source: original
+    text: |-
+      My grandmother keeps a broken watch in her kitchen drawer. When I offered to have it fixed, she laughed. "It already works," she said. "It reminds me of who used to be late for dinner." I closed the drawer and set the table for two.
+items:
+  - id: finalidade
+    family: finalidade-do-texto
+    objective: finalidade
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 3
+    passage: biblioteca
+    options: [{ id: alternativa, correct: true }, { id: centro, misconception: palavra-igual }, { id: cartao, misconception: palavra-igual }, { id: queixa, misconception: alem-do-texto }]
+  - id: relogio
+    family: sentido-implicito
+    objective: inferir
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    passage: relogio
+    options: [{ id: lembranca, correct: true }, { id: consertado, misconception: palavra-igual }, { id: atraso, misconception: palavra-igual }, { id: dinheiro, misconception: alem-do-texto }]
+sources: [inep-matriz]

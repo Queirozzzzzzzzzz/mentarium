@@ -1,0 +1,57 @@
+format: '1.0'
+id: his.brasil.vargas
+area: historia
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 14
+objectives: [direitos, controle]
+relevance: { enem: { value: 0.8, basis: editorial }, fuvest: { value: 0.7, basis: editorial } }
+matrix: [enem.ch.H1, enem.ch.H22, enem.ch.H24]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: voto-1932, level: enem }]
+misconceptions: [{ id: so-doacao, repair: intuicao }, { id: universal, repair: preciso }, { id: sindicato-livre, repair: preciso }]
+passages:
+  clt:
+    lang: pt-BR
+    source: clt-1943
+    text: |-
+      Art. 7º Os preceitos constantes da presente Consolidação, salvo quando for, em cada caso, expressamente determinado em contrário, não se aplicam : a) aos empregados domésticos, [...] b) aos trabalhadores rurais, [...]
+  sindicato:
+    lang: pt-BR
+    source: constituicao-1937
+    text: |-
+      Art. 138. A associação profissional ou syndical é livre. Sómente, porém, o syndicato regularmente reconhecido pelo Estado tem o direito de representação legal dos que participarem da categoria de producção para que foi constituído [...]
+  greve:
+    lang: pt-BR
+    source: constituicao-1937
+    text: |-
+      Art. 139. [...] A gréve e o lock-out são declarados recursos anti-sociaes, nocivos ao trabalho e ao capital e incompativeis com os superiores interesses da producção nacional.
+items:
+  - id: clt-excluidos
+    family: alcance-da-lei
+    objective: direitos
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 3
+    passage: clt
+    options: [{ id: parcial, correct: true }, { id: todos, misconception: universal }, { id: campo }, { id: domesticos }]
+  - id: sindicato
+    family: ler-ressalva
+    objective: controle
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    passage: sindicato
+    options: [{ id: tutela, correct: true }, { id: autonomia, misconception: sindicato-livre }, { id: proibicao }, { id: ausente, misconception: sindicato-livre }]
+  - id: direitos-e-greve
+    family: relacionar-documentos
+    objective: controle
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 4
+    passage: greve
+    options: [{ id: ambos, correct: true }, { id: doacao, misconception: so-doacao }, { id: greve-livre, misconception: sindicato-livre }, { id: sem-direitos }]
+sources: [decreto-21076-1932, constituicao-1937, clt-1943]

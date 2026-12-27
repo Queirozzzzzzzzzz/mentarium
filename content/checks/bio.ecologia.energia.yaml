@@ -1,0 +1,11 @@
+content: '403de072cdd5'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  dois-niveis: [25, 800]
+  terrario: [calor, calor]
+  oceano: [renovacao, renovacao]
+  dieta: [600, 300]

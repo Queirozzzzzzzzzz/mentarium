@@ -1,0 +1,51 @@
+title: Divisibilidade e restos
+objectives:
+  mdc-mmc: Usar o maior divisor comum e o menor múltiplo comum
+  restos: Trabalhar com restos e com fatores primos de números grandes
+explanations:
+  intuicao: |-
+    Se você quer **repartir** coisas diferentes em pedaços iguais, procura um divisor comum. Se quer saber quando ciclos diferentes **voltam a coincidir**, procura um múltiplo comum. O divisor é menor ou igual aos números dados, e o múltiplo é maior ou igual a eles.
+    Restos de potências se repetem em ciclos, como os dias da semana. Encontre o ciclo e só a posição dentro dele importa.
+  preciso: |-
+    Vale \(\text{mdc}(a, b) \cdot \text{mmc}(a, b) = a \cdot b\), para \(a\) e \(b\) positivos. O resto de um produto é o resto do produto dos restos, e por isso se pode reduzir a cada passo.
+    O expoente de um primo \(p\) em \(n!\) é \(\left\lfloor \frac{n}{p} \right\rfloor + \left\lfloor \frac{n}{p^2} \right\rfloor + \left\lfloor \frac{n}{p^3} \right\rfloor + \cdots\), pois os múltiplos de \(p^2\) contribuem com um fator a mais, os de \(p^3\) com outro, e assim por diante.
+examples:
+  ultimo-algarismo:
+    prompt: Qual é o último algarismo de \(7^{50}\)?
+    steps:
+      - 'O último algarismo é o resto da divisão por 10. Calcule os primeiros: 7, 9, 3, 1.'
+      - Depois do 1, a lista recomeça. O ciclo tem comprimento 4.
+      - 'Como \(50 = 4 \cdot 12 + 2\), a posição no ciclo é a segunda.'
+      - O último algarismo é 9.
+  sinaleiras:
+    prompt: Dois faróis piscam juntos agora. Um pisca a cada 8 segundos e o outro a cada 12. Quando voltam a piscar juntos?
+    steps:
+      - 'Os instantes em que ambos piscam são múltiplos de 8 e de 12: procura-se o menor múltiplo comum.'
+      - 'Múltiplos de 12: 12, 24, 36. O primeiro que também é múltiplo de 8 é 24.'
+      - Eles voltam a piscar juntos após 24 segundos.
+misconceptions:
+  troca-mdc-mmc: Usa o múltiplo comum quando a situação pede um divisor comum
+  ignora-potencias: Conta um só fator primo em números que têm dois ou mais
+items:
+  fitas:
+    prompt: |-
+      Uma costureira tem duas fitas, uma de [[a]] e outra de [[b]]. Quer cortar ambas em pedaços iguais, do maior tamanho possível, sem sobras. Qual será o comprimento de cada pedaço?
+    hint: O tamanho do pedaço precisa dividir as duas medidas.
+    solution: |-
+      O tamanho procurado é o maior divisor comum das duas medidas. A primeira fita rende [[p]] pedaços e a segunda, [[q]]. Como esses dois números não têm divisor comum além de 1, não há pedaço maior.
+  engrenagens:
+    prompt: |-
+      Duas engrenagens estão encaixadas. A menor tem [[a]] dentes e a maior tem [[b]]. Um dente de cada uma recebe uma marca no ponto de contato. Quantas voltas completas a engrenagem menor dá até que as duas marcas voltem a se encontrar nesse ponto?
+    hint: Conte quantos dentes passam pelo ponto de contato.
+    solution: |-
+      Pelo contato passa o mesmo número de dentes das duas engrenagens. As marcas voltam ao ponto quando esse número é múltiplo de [[a]] e de [[b]] ao mesmo tempo. O menor é [[m]]. Divida-o pelos [[a]] dentes da engrenagem menor.
+  resto-de-potencia:
+    prompt: Qual é o resto da divisão de \(3^{[[n]]}\) por 7?
+    hint: Calcule os restos das primeiras potências até aparecer o 1.
+    solution: |-
+      Os restos das potências de 3 por 7 são 3, 2, 6, 4, 5, 1, e depois se repetem. O ciclo tem comprimento 6. Como \([[n]] = 6 \cdot [[q]] + [[r]]\), o resto é o mesmo de \(3^{[[r]]} = [[pot]]\).
+  zeros-do-fatorial:
+    prompt: Com quantos zeros termina o número \([[n]]!\)?
+    hint: Cada zero final exige um fator 10, isto é, um 2 e um 5. Qual deles é mais raro?
+    solution: |-
+      Há fatores 2 de sobra, então basta contar os fatores 5. Os múltiplos de 5 contribuem com [[c1]], os de 25 contribuem com mais [[c2]] e os de 125 com mais [[c3]]. Some os três números.

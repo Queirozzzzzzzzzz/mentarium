@@ -1,0 +1,42 @@
+format: '1.0'
+id: lit.machado.narrador
+area: literatura
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 13
+objectives: [narrador, ironia]
+relevance: { enem: { value: 0.6, basis: editorial }, fuvest: { value: 0.8, basis: editorial } }
+matrix: [enem.lc.H15, enem.lc.H16]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: defunto-autor, level: enem }]
+misconceptions: [{ id: autor-narrador, repair: preciso }, { id: leitura-literal, repair: intuicao }]
+passages:
+  abertura:
+    lang: pt-BR
+    source: machado-cubas
+    text: |-
+      Algum tempo hesitei se devia abrir estas memorias pelo principio ou pelo fim, isto é, se poria em primeiro logar o meu nascimento ou a minha morte. Supposto o uso vulgar seja começar pelo nascimento, duas considerações me levaram a adoptar differente methodo: a primeira é que eu não sou propriamente um autor defunto, mas um defunto autor, para quem a campa foi outro berço; a segunda é que o escripto ficaria assim mais galante e mais novo.
+  marcella:
+    lang: pt-BR
+    source: machado-cubas
+    text: Marcella amou-me durante quinze mezes e onze contos de réis; nada menos.
+items:
+  - id: quem-narra
+    family: identificar-narrador
+    objective: narrador
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 3
+    passage: abertura
+    options: [{ id: morto, correct: true }, { id: machado, misconception: autor-narrador }, { id: escritor-morto, misconception: leitura-literal }, { id: terceira }]
+  - id: contos-de-reis
+    family: reconhecer-ironia
+    objective: ironia
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    passage: marcella
+    options: [{ id: interesse, correct: true }, { id: sincero, misconception: leitura-literal }, { id: duracao, misconception: leitura-literal }, { id: critica-autor, misconception: autor-narrador }]
+sources: [machado-cubas]

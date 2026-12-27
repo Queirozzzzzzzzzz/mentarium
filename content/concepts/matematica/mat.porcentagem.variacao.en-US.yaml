@@ -1,0 +1,45 @@
+matches: "e99e808c3a19"
+title: Percentage change
+objectives:
+  sucessivos: Calculate successive increases and discounts
+  inverter: Recover the initial value and compare changes with different bases
+explanations:
+  intuicao: |-
+    Increasing by 10% means multiplying by [[1.10]]. Taking 10% off means multiplying by [[0.90]]. When one change follows another, multiply the factors, because the second one starts from a different value.
+  preciso: |-
+    A rate \(i\) turns \(V\) into \(V(1+i)\), with \(i\) negative for discounts. Two rates in a row give \(V(1+i_1)(1+i_2)\), and the total rate is \(i_1 + i_2 + i_1 i_2\). The term \(i_1 i_2\) is what goes missing when percentages are added.
+    To return to the initial value, **divide** by the factor. Taking off the same rate does not undo an increase, because the base has changed.
+examples:
+  aumento-e-desconto:
+    prompt: A product that costs R$ 50 goes up 20% and then gets a 10% discount. What is the final price?
+    steps:
+      - 'Write each change as a factor: \([[1.20]]\) and \([[0.90]]\).'
+      - 'Multiply the factors: \([[1.20]] \cdot [[0.90]] = [[1.08]]\). The total change is an increase of 8%, not 10%.'
+      - 'Apply it to the price: \(50 \cdot [[1.08]] = 54\). The final price is R$ 54.'
+misconceptions:
+  soma-percentuais: Adds successive percentages, as if they all applied to the initial value
+  mesma-base: Treats percentages of different bases as if they had the same base
+items:
+  desconto-sucessivo:
+    prompt: A product that costs [[p]] gets two successive discounts of [[d]]%. What is the final price, in reais?
+    hint: After the first discount, which amount does the second one apply to?
+    solution: Each discount keeps [[resta]]% of the previous price. The price passes through [[meio]], and the second discount applies to that amount.
+  sobe-e-desce:
+    prompt: The price of a share rises [[d]]% on one day and falls [[d]]% on the next. Compared with the initial price, the final price is
+    options:
+      igual: the same
+      menor: '[[perda]]% lower'
+      maior: '[[perda]]% higher'
+      muito-menor: '[[d]]% lower'
+    solution: |-
+      Suppose the initial price is 100. It rises to [[alto]], and the [[d]]% fall applies to [[alto]], not to 100. It removes more than the rise added, leaving a loss of [[perda]]%.
+  preco-original:
+    prompt: After an increase of [[i]]%, a course now costs [[f]]. How much did it cost before the increase, in reais?
+    hint: By what factor was the old price multiplied?
+    solution: The old price was multiplied by [[fator]]. To go back, divide [[f]] by [[fator]]. Taking [[i]]% off [[f]] would use the wrong base.
+  poder-de-compra:
+    prompt: |-
+      Over a period, every price in a country rose by [[i]]%, while a salary stayed frozen. What percentage of its purchasing power did that salary lose?
+    hint: Compare how many baskets of goods the salary bought before and how many it buys now.
+    solution: |-
+      The basket now costs [[fator]] times its previous price. The same money buys \(\frac{1}{[[fator]]}\) of what it used to, that is, [[resta]]%. The rest was lost. The loss never reaches 100%, however high inflation is.

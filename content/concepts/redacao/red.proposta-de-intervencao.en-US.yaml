@@ -1,0 +1,57 @@
+matches: "10636c311172"
+title: Intervention proposal
+objectives:
+  reconhecer: Recognize the elements of a proposal and what is missing from an incomplete one
+  escrever: Write a complete proposal linked to the arguments of the text
+explanations:
+  intuicao: |-
+    "We must raise people's awareness" does not say who will do what. Imagine someone had to carry out your proposal tomorrow: would they know where to start? A good proposal answers simple questions: **what** to do, **who** does it, **how** and **what for**.
+  preciso: |-
+    In competency 5 of the Enem essay, which is written in Portuguese, the proposal is expected to have an **action**, an **agent**, a **way or means** of carrying it out, an expected **effect** and a **detail** about one of these elements. It must relate to the theme and to the arguments of the text, and respect human rights.
+    If a paragraph showed a cause of the problem, the proposal should act on that cause. A correct solution to another problem does not conclude your text.
+examples:
+  completar:
+    prompt: 'Turn this into a complete proposal: "The government must improve reading in the country."'
+    steps:
+      - 'A more precise agent: municipal education departments.'
+      - 'Action: open school libraries to the community at weekends.'
+      - 'Means: by hiring reading mediators.'
+      - 'Detail: mediators trained to welcome families with small children.'
+      - 'Effect: widen access to books for those who have none at home. If the text pointed to lack of access as a cause, the proposal responds to it.'
+misconceptions:
+  vaga: Writes a generic intention, without saying who acts or how
+  desligada: Proposes something that does not respond to the problem discussed
+items:
+  mais-completa:
+    prompt: |-
+      A text argues that older people do not use digital services because they never learned how to handle them. Which proposal is the most complete and consistent with this argument?
+    options:
+      escolas: City councils should offer free workshops on using a mobile phone, in community centres and with young monitors, so that older people can access public services independently
+      consciencia: Society as a whole urgently needs to become aware of the importance of respecting and including older people in a world that is more and more digital
+      governo: The government should take all appropriate measures to solve, once and for all, the serious problem of digital exclusion that affects so many older people in Brazil today
+      transporte: City councils should expand the fleet of adapted buses, through new contracts with the companies, so that older people can move around the city more safely
+    solution: |-
+      The first has an agent (city councils), an action (workshops), means (community centres, young monitors) and an effect (independence), and it acts on the cause identified, the lack of learning. Two others are intentions without a defined action. The transport one is detailed but responds to another problem.
+  o-que-falta:
+    prompt: |-
+      Read the proposal: "The Ministry of Health, the body responsible for national health policy, should expand the vaccination of teenagers, in order to reduce preventable diseases." Which element is missing?
+    hint: Ask the questions what, who, how and what for.
+    options:
+      meio: The means, that is, how vaccination will be expanded
+      agente: The agent, that is, who should carry out the action
+      acao: The action, that is, what should be done
+      efeito: The effect, that is, the purpose of the action
+    solution: |-
+      There is an agent (the Ministry of Health, with a detail about its role), an action (expand vaccination) and an effect (reduce diseases). What is missing is how: for example, through vaccination teams in schools.
+  escrever:
+    prompt: |-
+      A text argues that food waste at street markets persists because stallholders have nowhere to send, at the end of the day, products that can still be eaten. Write an intervention proposal to conclude this text.
+    rubric:
+      acao: Clearly says what should be done
+      agente: Says who should do it
+      meio: Says how or by what means
+      efeito: Says what result is expected
+      detalhe: Adds information about at least one of these elements
+      ligacao: Acts on the cause identified, the lack of a destination for the products
+    solution: |-
+      One possible answer: "City councils, which are responsible for organizing the markets, should create collection points on site, through partnerships with food banks that pick up the products at the end of the day. In this way, what can still be eaten will reach families facing food insecurity instead of going to waste."

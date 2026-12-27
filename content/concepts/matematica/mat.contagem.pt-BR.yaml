@@ -1,0 +1,53 @@
+title: Princípios de contagem
+objectives:
+  ordem: Decidir se a ordem e a repetição importam e contar os casos
+  restricao: Contar casos com restrições sem omitir nem repetir
+explanations:
+  intuicao: |-
+    Conte como quem preenche espaços: quantas opções há para o primeiro, quantas sobram para o segundo, e multiplique. Se um elemento não pode repetir, cada escolha reduz as opções seguintes.
+    Depois pergunte: trocar a ordem gera um resultado novo? Em uma senha, sim. Em uma dupla, não, e cada dupla foi contada duas vezes.
+  preciso: |-
+    Escolhas ordenadas de \(k\) entre \(n\) elementos distintos: \(\frac{n!}{(n-k)!}\). Sem ordem, divide-se pelas \(k!\) ordenações de cada grupo: \(\binom{n}{k} = \frac{n!}{k!\,(n-k)!}\).
+    Em condições do tipo "pelo menos um", conte o total e subtraia os casos sem nenhum. Fixar primeiro um elemento que cumpre a condição e completar o grupo conta várias vezes os grupos em que há mais de um.
+examples:
+  podio:
+    prompt: Oito atletas disputam uma prova. De quantas formas o pódio (1º, 2º e 3º lugares) pode ser formado?
+    steps:
+      - 'A ordem importa: ser 1º é diferente de ser 3º.'
+      - Ninguém ocupa dois lugares, então as opções diminuem de 8 para 7 e para 6.
+      - 'Multiplique: \(8 \cdot 7 \cdot 6 = 336\).'
+  pelo-menos:
+    prompt: Quantos números de três algarismos têm pelo menos um algarismo 7?
+    steps:
+      - 'Total de números de três algarismos: \(9 \cdot 10 \cdot 10 = 900\).'
+      - 'Sem nenhum 7, o primeiro algarismo tem 8 opções (nem 0 nem 7) e os outros têm 9: \(8 \cdot 9 \cdot 9 = 648\).'
+      - 'Subtraia: \(900 - 648 = 252\).'
+misconceptions:
+  repeticao: Permite repetir um elemento quando o enunciado proíbe
+  ordem: Conta como diferentes grupos que só mudam na ordem
+  conta-dupla: Fixa um elemento que cumpre a condição e conta o mesmo grupo várias vezes
+items:
+  codigos:
+    prompt: |-
+      Um código é formado por duas letras diferentes, escolhidas entre [[v]] letras disponíveis, seguidas de dois algarismos quaisquer, que podem ser iguais. Quantos códigos existem?
+    hint: Quantas opções há para cada uma das quatro posições?
+    solution: |-
+      São [[v]] opções para a primeira letra e [[u]] para a segunda, o que dá [[letras]] pares ordenados. Cada algarismo tem 10 opções. Multiplique tudo.
+  cabos:
+    prompt: |-
+      Em um laboratório, cada par de computadores deve ser ligado por um cabo próprio. Quantos cabos são necessários para [[n]] computadores?
+    hint: O cabo de A para B é o mesmo que o de B para A.
+    solution: |-
+      Cada computador se liga a outros [[u]]. O produto, [[dobro]], conta cada cabo duas vezes, uma por extremidade. Divida por 2.
+  comissao:
+    prompt: |-
+      Um departamento tem [[f]] físicos e [[m]] matemáticos. Quantas comissões de quatro pessoas têm pelo menos um físico?
+    hint: É mais fácil contar as comissões que não servem.
+    solution: |-
+      Há \(\binom{[[n]]}{4} = [[todas]]\) comissões no total e \(\binom{[[m]]}{4} = [[sem]]\) formadas só por matemáticos. Subtraia. Escolher um físico e completar com três pessoas quaisquer contaria mais de uma vez as comissões com vários físicos.
+  malha:
+    prompt: |-
+      Um robô anda sobre uma malha quadriculada, sempre uma unidade para a direita ou uma para cima. Ele parte de \((0, 0)\) e deve chegar a \(([[a]]; [[b]])\) sem passar pelo ponto \(([[c]]; [[d]])\), que está bloqueado. Quantos caminhos são possíveis?
+    hint: Quantos caminhos passam pelo ponto bloqueado?
+    solution: |-
+      Um caminho completo tem [[passos]] passos, dos quais [[a]] são para a direita: são [[todos]] caminhos. Os que passam pelo bloqueio combinam [[ate]] trajetos até ele com [[depois]] trajetos dali até o destino. Multiplique esses dois números e subtraia do total.

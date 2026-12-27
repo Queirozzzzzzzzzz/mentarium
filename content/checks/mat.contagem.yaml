@@ -1,0 +1,11 @@
+content: '9026160531a5'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  codigos: [7200, 7200]
+  cabos: [28, 15]
+  comissao: [315, 295]
+  malha: [30, 40]

@@ -1,0 +1,61 @@
+format: '1.0'
+id: mat.contagem
+area: matematica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 15
+objectives: [ordem, restricao]
+relevance: { enem: { value: 0.7, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.7, basis: editorial } }
+matrix: [enem.mt.H2, enem.mt.H3]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: podio, level: enem }, { id: pelo-menos, level: ita }]
+misconceptions: [{ id: repeticao, repair: intuicao }, { id: ordem, repair: intuicao }, { id: conta-dupla, repair: preciso }]
+items:
+  - id: codigos
+    family: principio-multiplicativo
+    objective: ordem
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { v: { from: 4, to: 9, step: 1 } }
+    let: { u: v - 1, letras: v * (v - 1) }
+    answer: v * (v - 1) * 100
+    bounds: [1000, 8000]
+    wrong: [{ value: v * v * 100, misconception: repeticao }]
+  - id: cabos
+    family: pares-sem-ordem
+    objective: ordem
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 2
+    params: { n: { from: 6, to: 15, step: 1 } }
+    let: { u: n - 1, dobro: n * (n - 1) }
+    answer: comb(n, 2)
+    bounds: [10, 120]
+    wrong: [{ value: n * (n - 1), misconception: ordem }]
+  - id: comissao
+    family: complementar
+    objective: restricao
+    level: ita
+    context: familiar
+    type: numeric
+    minutes: 4
+    params: { f: { from: 3, to: 5, step: 1 }, m: { from: 4, to: 7, step: 1 } }
+    let: { n: f + m, todas: 'comb(f + m, 4)', sem: 'comb(m, 4)' }
+    answer: comb(f + m, 4) - comb(m, 4)
+    bounds: [20, 500]
+    wrong: [{ value: 'f * comb(f + m - 1, 3)', misconception: conta-dupla }]
+  - id: malha
+    family: caminhos-em-malha
+    objective: restricao
+    level: ita
+    context: unfamiliar
+    type: numeric
+    minutes: 6
+    params: { a: { from: 4, to: 6, step: 1 }, b: { from: 4, to: 5, step: 1 }, c: { in: [2, 3] }, d: { in: [2, 3] } }
+    let: { passos: a + b, todos: 'comb(a + b, a)', ate: 'comb(c + d, c)', depois: 'comb(a - c + b - d, a - c)' }
+    answer: comb(a + b, a) - comb(c + d, c) * comb(a - c + b - d, a - c)
+    bounds: [10, 460]
+sources: [inep-matriz]

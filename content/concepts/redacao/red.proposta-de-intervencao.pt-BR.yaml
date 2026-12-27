@@ -1,0 +1,56 @@
+title: Proposta de intervenção
+objectives:
+  reconhecer: Reconhecer os elementos de uma proposta e o que falta em uma incompleta
+  escrever: Escrever uma proposta completa e ligada aos argumentos do texto
+explanations:
+  intuicao: |-
+    "É preciso conscientizar a população" não diz quem fará o quê. Imagine que alguém fosse cumprir sua proposta amanhã: essa pessoa saberia por onde começar? Uma boa proposta responde a perguntas simples: **o que** fazer, **quem** faz, **como** e **para quê**.
+  preciso: |-
+    Na competência 5 do Enem, espera-se uma proposta com **ação**, **agente**, **modo ou meio** de execução, **efeito** esperado e um **detalhamento** de algum desses elementos. Ela precisa se relacionar ao tema e aos argumentos do texto e respeitar os direitos humanos.
+    Se um parágrafo mostrou uma causa do problema, a proposta deve agir sobre essa causa. Uma solução correta para outro problema não conclui o seu texto.
+examples:
+  completar:
+    prompt: 'Transforme em proposta completa: "O governo deve melhorar a leitura no país."'
+    steps:
+      - 'Agente mais preciso: as secretarias municipais de educação.'
+      - 'Ação: abrir as bibliotecas escolares à comunidade nos fins de semana.'
+      - 'Meio: com a contratação de mediadores de leitura.'
+      - 'Detalhe: mediadores formados para receber famílias com crianças pequenas.'
+      - 'Efeito: ampliar o acesso aos livros de quem não os tem em casa. Se o texto apontou a falta de acesso como causa, a proposta responde a ela.'
+misconceptions:
+  vaga: Escreve uma intenção genérica, sem dizer quem faz nem como
+  desligada: Propõe algo que não responde ao problema discutido
+items:
+  mais-completa:
+    prompt: |-
+      Um texto argumenta que idosos deixam de usar serviços digitais porque nunca aprenderam a lidar com eles. Qual proposta é a mais completa e coerente com esse argumento?
+    options:
+      escolas: As prefeituras devem oferecer oficinas gratuitas de uso do celular, em centros de convivência e com monitores jovens, para que os idosos acessem serviços públicos com autonomia
+      consciencia: A sociedade como um todo precisa se conscientizar, com urgência, da importância de respeitar e de incluir os idosos em um mundo que é cada vez mais digital
+      governo: O governo deve tomar todas as medidas cabíveis para resolver, de forma definitiva, o grave problema da exclusão digital que hoje afeta tantos idosos no Brasil
+      transporte: As prefeituras devem ampliar a frota de ônibus adaptados, por meio de novos contratos com as empresas, para que os idosos circulem pela cidade com mais segurança
+    solution: |-
+      A primeira traz agente (prefeituras), ação (oficinas), meio (centros de convivência, monitores jovens) e efeito (autonomia), e atua sobre a causa apontada, a falta de aprendizado. Duas outras são intenções sem ação definida. A do transporte é detalhada, mas responde a outro problema.
+  o-que-falta:
+    prompt: |-
+      Leia a proposta: "O Ministério da Saúde, órgão responsável pela política nacional de saúde, deve ampliar a vacinação de adolescentes, a fim de reduzir doenças evitáveis." Que elemento está ausente?
+    hint: Faça as perguntas o quê, quem, como e para quê.
+    options:
+      meio: O modo de execução, isto é, como a vacinação será ampliada
+      agente: O agente, isto é, quem deve executar a ação
+      acao: A ação, isto é, o que deve ser feito
+      efeito: O efeito, isto é, a finalidade da ação
+    solution: |-
+      Há agente (o Ministério da Saúde, com um detalhe sobre sua função), ação (ampliar a vacinação) e efeito (reduzir doenças). Falta dizer como: por exemplo, por meio de equipes de vacinação nas escolas.
+  escrever:
+    prompt: |-
+      Um texto defende que o desperdício de alimentos nas feiras livres persiste porque os feirantes não têm para onde encaminhar, no fim do dia, os produtos que ainda podem ser consumidos. Escreva uma proposta de intervenção para concluir esse texto.
+    rubric:
+      acao: Diz com clareza o que deve ser feito
+      agente: Diz quem deve fazer
+      meio: Diz como ou por meio de quê
+      efeito: Diz que resultado se espera
+      detalhe: Acrescenta uma informação a pelo menos um desses elementos
+      ligacao: Age sobre a causa apontada, a falta de destino para os produtos
+    solution: |-
+      Uma resposta possível: "Cabe às prefeituras, responsáveis por organizar as feiras, criar pontos de coleta no local, por meio de parcerias com bancos de alimentos que recolham os produtos ao fim do expediente. Assim, o que ainda pode ser consumido chegará a famílias em situação de insegurança alimentar, em vez de ir para o lixo."

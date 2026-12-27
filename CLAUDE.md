@@ -26,6 +26,7 @@ Local-first adaptive tutor (ENEM, Fuvest, ITA) with two visual styles: Modern (d
 | `npm run dev` | Development server |
 | `npm run check` | Everything CI runs. Must pass before a commit |
 | `npm test` / `npm run test:e2e` | Unit tests / browser tests (needs a build) |
+| `npm run content` | Check `content/` and report sizes. Also `-- stamp <id>` and `-- sheet <id>`: see CONTENT_FORMAT |
 | `npm run build && npm run preview` | Production build at `localhost:4173/mentarium/` |
 | `npm run build:android` | Web build for Android, copied into `android/`. CI makes the APK and tests it on emulators |
 | `npm run screenshots` | Review images in `screenshots/` (needs `preview` running) |

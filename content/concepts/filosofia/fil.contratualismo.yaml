@@ -1,0 +1,30 @@
+format: '1.0'
+id: fil.contratualismo
+area: filosofia
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 13
+objectives: [comparar, aplicar]
+relevance: { enem: { value: 0.75, basis: editorial }, fuvest: { value: 0.3, basis: editorial } }
+matrix: [enem.ch.H23, enem.ch.H24]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: identificar, level: enem }]
+misconceptions: [{ id: fato-historico, repair: intuicao }, { id: todos-iguais, repair: preciso }]
+items:
+  - id: por-que-pactuar
+    family: identificar-autor
+    objective: comparar
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 3
+    options: [{ id: hobbes, correct: true }, { id: locke, misconception: todos-iguais }, { id: rousseau, misconception: todos-iguais }, { id: historia, misconception: fato-historico }]
+  - id: governo-viola
+    family: aplicar-a-caso
+    objective: aplicar
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    options: [{ id: locke, correct: true }, { id: hobbes, misconception: todos-iguais }, { id: rousseau }, { id: nenhum, misconception: todos-iguais }]
+sources: [hobbes-leviathan, locke-second-treatise, rousseau-social-contract]

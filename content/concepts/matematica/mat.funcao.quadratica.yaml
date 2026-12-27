@@ -1,0 +1,64 @@
+format: '1.0'
+id: mat.funcao.quadratica
+area: matematica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 16
+prerequisites: [{ id: mat.funcao.afim, level: enem }]
+objectives: [vertice, parametro]
+relevance: { enem: { value: 0.75, basis: editorial }, fuvest: { value: 0.75, basis: editorial }, ita: { value: 0.7, basis: editorial } }
+matrix: [enem.mt.H20, enem.mt.H21]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: cercado, level: enem }, { id: sinal, level: ita }]
+misconceptions: [{ id: raiz-por-vertice, repair: intuicao }, { id: linear, repair: intuicao }, { id: fronteira, repair: preciso }]
+items:
+  - id: receita-maxima
+    family: otimizar-receita
+    objective: vertice
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { p: { in: [40, 50, 60], format: brl }, k: { in: [2, 4, 5] }, r: { in: [10, 20, 30] } }
+    let: { q: k * r, soma: p - r }
+    answer: (p - r) / 2
+    bounds: [5, 25]
+    wrong: [{ value: p, misconception: raiz-por-vertice }]
+  - id: arco
+    family: modelar-parabola
+    objective: vertice
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 4
+    params: { L: { in: [20, 40, 60], unit: m }, H: { in: [5, 10, 15, 20], unit: m }, f: { in: [0.1, 0.2, 0.25] } }
+    let: { d: { value: L * f, unit: m }, meio: { value: L / 2, unit: m }, resto: { value: L - L * f, unit: m } }
+    answer: 4 * H * d * (L - d) / L^2
+    decimals: 2
+    unit: m
+    bounds: [1, 20]
+    wrong: [{ value: H * d / (L / 2), misconception: linear }]
+  - id: sem-raizes
+    family: discriminante-com-parametro
+    objective: parametro
+    level: ita
+    context: familiar
+    type: numeric
+    minutes: 5
+    params: { a: { from: 2, to: 8, step: 1 } }
+    let: { k: a * (a + 1), alto: a + 1, primeiro: 1 - a, baixo: -a }
+    answer: 2 * a
+    bounds: [4, 16]
+    wrong: [{ value: 2 * a + 2, misconception: fronteira }]
+  - id: minimo-com-vinculo
+    family: minimo-com-vinculo
+    objective: vertice
+    level: ita
+    context: unfamiliar
+    type: numeric
+    minutes: 6
+    params: { c: { in: [5, 10, 15, 20, 25, 30, 40, 50] } }
+    let: { c2: c^2, dobro: 6 * c, xv: 3 * c / 25 }
+    answer: c^2 / 25
+    bounds: [1, 100]
+sources: [inep-matriz]

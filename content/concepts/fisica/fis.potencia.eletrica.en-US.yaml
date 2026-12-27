@@ -1,0 +1,51 @@
+matches: "89f37f29212f"
+title: Electric power and energy
+objectives:
+  consumo: Calculate the energy consumption of appliances
+  circuito: Relate power, voltage, current and resistance
+explanations:
+  intuicao: |-
+    Power is a **pace**: how much energy passes each second. Energy is a **total**: the pace multiplied by the time. A high-power appliance used briefly can use less than a low-power one left on all day. The electricity bill charges for energy.
+  preciso: |-
+    Electric power is \(P = UI\) and energy is \(E = P\,\Delta t\). A kilowatt-hour is the energy of 1000 W during 1 h: use kilowatts and hours.
+    In a resistor with constant resistance, \(P = RI^2 = \frac{U^2}{R}\), where \(U\) is the voltage **between the terminals of that resistor**, not that of the source. Power varies with the square of the voltage.
+examples:
+  lampada:
+    prompt: A 20 W lamp is on for 5 hours a day. How much energy does it use in 30 days?
+    steps:
+      - 'Add up the time in use: \(5 \cdot 30 = 150\) hours.'
+      - 'Multiply by the power: \(20 \cdot 150 = 3000\) watt-hours.'
+      - 'Convert to kilowatt-hours by dividing by 1000: that is 3 kWh.'
+misconceptions:
+  potencia-energia: Confuses the power of an appliance with the energy it uses
+  minutos: Uses minutes instead of hours when calculating kWh
+  linear: Assumes the power of a resistor is proportional to the voltage
+  tensao-da-fonte: Applies the source voltage to a resistor that receives only part of it
+items:
+  chuveiro:
+    prompt: |-
+      In a house, an electric shower of [[P]] is on for [[t]] a day. How much energy does it use in 30 days, in kilowatt-hours?
+    hint: How many hours of use are there in the month?
+    solution: The shower runs for [[mensal]] a month, with a power of [[kw]]. The consumption is the product of these two values.
+  geladeira:
+    prompt: |-
+      In a house, a [[5500]] W shower is on for half an hour a day. A fridge has an average power of 150 W over the 24 hours of the day. Which of the two uses more energy per day?
+    options:
+      geladeira: The fridge
+      chuveiro: The shower, because its power is much higher
+      iguais: Both use the same energy
+      falta: It is impossible to know without the mains voltage
+    solution: |-
+      The shower uses \([[5.5]] \cdot [[0.5]] = [[2.75]]\) kWh a day. The fridge uses \([[0.15]] \cdot 24 = [[3.6]]\) kWh. The time in use makes up for the lower power. The voltage is not needed, because the powers are already known.
+  tensao-menor:
+    prompt: |-
+      A heater is a resistor made to dissipate [[P]] when connected to [[U]]. What power does it dissipate if it is connected to [[u]], assuming its resistance does not change?
+    hint: What does not change when you use another socket?
+    solution: |-
+      The resistance is the same in both cases, and \(P = \frac{U^2}{R}\). With half the voltage, the current also falls by half, and the power is divided by 4.
+  linha:
+    prompt: |-
+      A power station sends [[P]] along a transmission line whose total resistance is [[R]]. The voltage at the station's output is [[U]]. What power is dissipated in the wires of the line?
+    hint: First find the current that flows through the line.
+    solution: |-
+      The current is \(I = \frac{P}{U}\), which is [[I]]. The power dissipated is \(RI^2\). The voltage of [[U]] is not all applied to the wires, so it cannot be used to calculate the loss directly. For the same power sent, raising the voltage reduces the current and the loss.

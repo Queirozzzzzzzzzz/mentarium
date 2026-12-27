@@ -1,0 +1,10 @@
+content: '9da2cede5f28'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  distancia: [20.0, 4.0]
+  qual-mapa: [dez-mil, dez-mil]
+  area: [150.0, 2.5]

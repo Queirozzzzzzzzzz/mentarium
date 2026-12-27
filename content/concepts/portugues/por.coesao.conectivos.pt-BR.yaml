@@ -1,0 +1,61 @@
+title: Conectivos e relações entre ideias
+objectives:
+  relacao: Identificar a relação que um conectivo estabelece e seu efeito no argumento
+  reescrita: Reescrever períodos mantendo o sentido e reconhecer conectivos de vários valores
+explanations:
+  intuicao: |-
+    Um conectivo é uma placa de trânsito: avisa o leitor se vem uma causa, uma consequência, uma oposição ou uma condição. Para achar a relação, esqueça a placa por um momento e compare as duas ideias. Uma explica a outra? Uma contraria o que se esperava da outra? Só depois escolha a palavra.
+  preciso: |-
+    **Mas** e **embora** ligam ideias em contraste, com efeitos diferentes. O que vem depois de "mas" ganha destaque. O que vem depois de "embora" é admitido, porém perde força. O verbo também muda: "embora" pede o subjuntivo.
+    Muitos conectivos têm mais de um valor. "Como" pode indicar causa, comparação ou conformidade, e "desde que" pode indicar condição ou tempo. Quem decide é o contexto.
+examples:
+  trocar:
+    prompt: 'Reescreva com "embora", sem mudar o sentido: "O remédio é amargo, mas funciona."'
+    steps:
+      - 'Relação: contraste entre ser amargo e funcionar.'
+      - 'Destaque: a frase valoriza "funciona", que vem depois do "mas".'
+      - 'Então "embora" deve introduzir a outra ideia, a que perde força: "amargo".'
+      - '"Embora seja amargo, o remédio funciona." O verbo passou ao subjuntivo.'
+misconceptions:
+  sinonimos-soltos: Troca conectivos sem conferir a relação ou o destaque que cada um cria
+  decorar-palavra: Atribui a cada conectivo um único valor, sem olhar o contexto
+items:
+  apesar:
+    prompt: 'Que palavra completa a frase com coerência? "___ a cidade tenha ampliado as ciclovias, o número de ciclistas quase não mudou."'
+    hint: O segundo fato era o esperado depois do primeiro?
+    options:
+      embora: Embora
+      porque: Porque
+      portanto: Portanto
+      caso: Caso
+    solution: |-
+      Mais ciclovias fariam esperar mais ciclistas, e isso não ocorreu. A relação é de contraste com uma expectativa. "Embora" expressa essa relação e combina com o subjuntivo "tenha".
+  ordem-e-peso:
+    prompt: |-
+      Dois pareceres sobre a mesma candidata: (1) "Ela tem pouca experiência, mas aprende rápido." (2) "Ela aprende rápido, mas tem pouca experiência." Qual deles tende a desfavorecer a contratação?
+    options:
+      segunda: O parecer 2, porque a ideia depois do "mas" é a que orienta a conclusão
+      iguais: Nenhum dos dois, porque as informações são exatamente as mesmas
+      primeira: O parecer 1, porque começa por um ponto negativo
+      nenhuma: Os dois, porque "mas" sempre introduz uma crítica
+    solution: |-
+      As informações coincidem, mas a orientação muda. O que vem depois de "mas" prevalece na conclusão: em 1, a facilidade de aprender. Em 2, a pouca experiência.
+  reescrever:
+    prompt: 'Qual reescrita mantém o sentido de "O filme foi mal recebido pela crítica, mas atraiu um público enorme"?'
+    options:
+      ainda-que: Ainda que tenha sido mal recebido pela crítica, o filme atraiu um público enorme.
+      ja-que: Já que foi mal recebido pela crítica, o filme atraiu um público enorme.
+      desde-que: Desde que fosse mal recebido pela crítica, o filme atrairia um público enorme.
+      de-modo-que: O filme foi mal recebido pela crítica, de modo que atraiu um público enorme.
+    solution: |-
+      "Ainda que" preserva o contraste e mantém o destaque no sucesso de público. "Já que" criaria uma causa, "desde que", uma condição, e "de modo que", uma consequência.
+  como-dois-valores:
+    prompt: 'Em "Como a ponte estava interditada, os moradores atravessaram o rio de barco", a palavra "como" indica'
+    hint: Troque "como" por outra expressão e veja se o sentido se mantém.
+    options:
+      causa: causa, e equivale a "já que"
+      comparacao: comparação, e equivale a "tal qual"
+      conformidade: conformidade, e equivale a "de acordo com o que"
+      conclusao: conclusão, e equivale a "portanto"
+    solution: |-
+      A interdição é o motivo da travessia de barco, e "já que" substitui "como" sem alterar o sentido. Em outras frases a mesma palavra teria outro valor: "nada como um peixe" é comparação, e "fiz como você pediu" é conformidade.

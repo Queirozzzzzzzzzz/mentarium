@@ -1,0 +1,11 @@
+content: 'f3ee5519e422'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  metano: [22, 44]
+  airbag: [6.0, 1.5]
+  amonia: [68, 68]
+  minerio: [504, 2520]

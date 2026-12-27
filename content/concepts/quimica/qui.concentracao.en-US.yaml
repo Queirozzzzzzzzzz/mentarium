@@ -1,0 +1,46 @@
+matches: "22412d9592a6"
+title: Concentration of solutions
+objectives:
+  definir: Calculate concentrations and predict the effect of removing solvent
+  misturar: Solve dilutions and mixtures, with or without a reaction
+explanations:
+  intuicao: |-
+    Concentration is how much solute there is in each litre of solution. Adding or removing water changes the volume, **but not the solute**. If half the water evaporates, the same amount of salt is in half the volume, and the concentration doubles: it does not go up by just 50%.
+  preciso: |-
+    Mass concentration is \(C = \frac{m}{V}\), in g/L, and molar concentration is \(c = \frac{n}{V}\), in mol/L. The volume is that of the solution, in **litres**: 1 L has 1000 mL.
+    In a dilution, the solute is conserved: \(c_1 V_1 = c_2 V_2\), where \(V_2\) is the final volume, not the water added. In mixtures, add the amounts of solute, take away what reacted and divide by the **total** volume.
+examples:
+  suco:
+    prompt: A juice has 60 g of sugar in 300 mL. What will the sugar concentration be, in g/L, if water is added until the volume is 500 mL?
+    steps:
+      - 'Water brings no sugar: there are still 60 g.'
+      - 'The final volume is 500 mL, that is, half a litre.'
+      - 'If there are 60 g in half a litre, there are 120 g in 1 L. The concentration is 120 g/L.'
+      - 'Before, it was 200 g/L. The value fell, as expected in a dilution.'
+misconceptions:
+  mililitros: Uses the volume in millilitres as if it were litres
+  mesma-base: Assumes that losing a percentage of the volume raises the concentration by the same percentage
+  volume-final: Answers with the final volume when the question is about the water added
+  volume-inicial: Divides by the volume of one of the solutions instead of the total volume
+items:
+  soro:
+    prompt: Some salt, [[m]], is dissolved in enough water to make [[V]] of solution. What is the concentration, in g/L?
+    hint: How many grams would there be in 1000 mL?
+    solution: There are [[m]] in [[V]]. To find how much there is in 1 L, multiply the ratio between mass and volume by 1000.
+  salina:
+    prompt: |-
+      A salt pan receives sea water with [[c]] of dissolved salts. The sun evaporates part of the water, and the volume of the solution falls by [[p]]%, without any salt settling. What is the new concentration of salts?
+    hint: Imagine 1 L at the start. How much salt and how much volume remain?
+    solution: |-
+      Of each initial litre, [[resta]]% of the volume remains, with the same mass of salts. Divide [[c]] by [[fator]]. The concentration grows by more than [[p]]%, because the percentage refers to the volume.
+  diluicao:
+    prompt: |-
+      A technician has [[V]] of a \(\mathrm{NaOH}\) solution at [[a]]. What volume of water must they add for the concentration to become [[b]]? Assume that the volumes add up.
+    hint: Find the final volume and think about what was already in the flask.
+    solution: The solute is conserved, so the final volume is [[final]]. Of that volume, [[V]] were already in the flask. The difference is the water.
+  neutralizacao:
+    prompt: |-
+      Hydrochloric acid, [[V]] at [[a]], is mixed with sodium hydroxide, [[W]] at [[b]]. They react according to \(\mathrm{HCl + NaOH \rightarrow NaCl + H_2O}\). What concentration of \(\mathrm{HCl}\) remains in the mixture? Assume that the volumes add up.
+    hint: How many moles of acid are left after the reaction?
+    solution: |-
+      There are [[na]] of acid and [[nb]] of base, which react in a 1 to 1 ratio. That leaves [[sobra]] of acid in a total volume of [[total]]. Divide, with the volume in litres.

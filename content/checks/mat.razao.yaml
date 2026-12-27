@@ -1,0 +1,11 @@
+content: '889af056c14f'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  receita: [750, 320]
+  tinta: [a, a]
+  maquinas: [4, 60]
+  reservatorio: [3.0, 18.0]

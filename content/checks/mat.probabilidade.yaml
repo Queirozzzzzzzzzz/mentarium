@@ -1,0 +1,11 @@
+content: '942fee14e9fa'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  duas-bolas: [16.7, 18.2]
+  sensores: [99.0, 91.0]
+  teste-medico: [15.5, 15.4]
+  jogo-alternado: [57.1, 60.0]

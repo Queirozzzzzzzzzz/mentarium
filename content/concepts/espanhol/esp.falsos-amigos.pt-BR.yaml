@@ -1,0 +1,39 @@
+title: Falsos amigos em espanhol
+objectives:
+  contexto: Usar o contexto para entender palavras parecidas com as do português, mas de sentido diferente
+explanations:
+  intuicao: |-
+    O espanhol e o português são tão próximos que o cérebro completa o sentido sozinho. Quase sempre dá certo. Quando a frase fica estranha com o sentido do português, desconfie da palavra, e não da frase.
+  preciso: |-
+    **Falsos amigos** (ou heterossemânticos) têm forma parecida e sentido diferente. Alguns casos: *apellido* é sobrenome. *Exquisito* é algo de qualidade excepcional, delicioso. *Largo* é comprido. *Rato* é um intervalo curto de tempo. *Vaso* é um recipiente, como o copo.
+    Para conferir, teste os dois sentidos na frase inteira e fique com o que combina com as outras pistas.
+examples:
+  rato:
+    prompt: O que significa "Espérame un rato, el camino es largo"?
+    steps:
+      - 'Com os sentidos do português, a frase falaria de um rato e de um caminho largo. Não faz sentido esperar "um rato".'
+      - '"Espérame" pede que alguém aguarde, então "un rato" deve ser um tempo.'
+      - '"Largo", ligado a um caminho que justifica a espera, indica comprimento.'
+      - 'Sentido: "Espere um pouco por mim, o caminho é comprido."'
+misconceptions:
+  parecido-igual: Dá à palavra espanhola o sentido da palavra portuguesa parecida
+items:
+  jantar:
+    prompt: O que o texto diz sobre a comida?
+    hint: As reações das pessoas combinam com qual sentido?
+    options:
+      deliciosa: Estava deliciosa
+      estranha: Estava esquisita
+      demorada: Demorou a ficar pronta
+      pouca: Foi pouca para todos
+    solution: |-
+      "Exquisita" indica qualidade excepcional. O contexto confirma: o irmão repetiu duas vezes, e todos deram parabéns à cozinheira. Com o sentido de "esquisita", essas reações não fariam sentido.
+  formulario:
+    prompt: 'Um formulário em espanhol traz os campos "Nombre" e "Apellido". Uma candidata chamada Júlia Ramos, conhecida como Juju, deve escrever no segundo campo'
+    options:
+      sobrenome: Ramos
+      apelido: Juju
+      endereco: a rua onde mora
+      profissao: a profissão que exerce
+    solution: |-
+      "Apellido" é o nome de família, isto é, o sobrenome. "Juju" é um apelido em português, palavra parecida, mas de sentido diferente.

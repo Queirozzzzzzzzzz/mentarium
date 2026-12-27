@@ -1,0 +1,11 @@
+content: 'b5923b487062'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  glicose: [0.5, 0.25]
+  mais-moleculas: [h2, h2]
+  atomos-de-hidrogenio: [10, 2]
+  hidrato: [10, 10]

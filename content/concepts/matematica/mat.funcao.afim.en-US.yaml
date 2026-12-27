@@ -1,0 +1,43 @@
+matches: "d83ce3a3b77a"
+title: Linear functions
+objectives:
+  modelar: Write and use a function made of a fixed value plus a constant rate
+  comparar: Compare two linear functions and find where they are equal
+explanations:
+  intuicao: |-
+    Many situations have a **fixed** part and another that grows at a **constant** pace, like a base fare and a price per kilometre. The pace says how much changes at each step. The fixed part exists before the first step, so doubling the steps does not double the total.
+  preciso: |-
+    In \(f(x) = ax + b\), the coefficient \(a = \frac{f(x_2) - f(x_1)}{x_2 - x_1}\) is the rate of change, the same for any pair of points, and \(b = f(0)\). The graph is a straight line. Only when \(b = 0\) is there direct proportion.
+examples:
+  vela:
+    prompt: A 20 cm candle loses 3 cm per hour. When will it measure 8 cm?
+    steps:
+      - 'Identify the fixed value and the rate: it starts at 20 and loses 3 per hour, so \(h(t) = 20 - 3t\).'
+      - 'Set the desired value: \(20 - 3t = 8\).'
+      - 'Solve: \(3t = 12\), so \(t = 4\) hours.'
+      - 'Check: in 4 hours it loses 12 cm, and \(20 - 12 = 8\).'
+misconceptions:
+  proporcional: Treats a function with a fixed value as if it were proportional
+  ignora-fixo: Forgets to separate the fixed part before using the rate
+items:
+  corrida:
+    prompt: A ride app charges a fixed [[a]] plus [[c]] per kilometre. A ride cost [[t]]. How many kilometres long was it?
+    hint: How much of the amount paid is for the distance alone?
+    solution: Remove the fixed part. That leaves [[v]] for the distance. Dividing by [[c]] per kilometre gives the length of the ride.
+  caixa-dagua:
+    prompt: |-
+      A water tank fills at a constant pace. It already held some water when the tap was opened. After [[p]] minutes it held [[yp]] litres, and after [[q]] minutes it held [[yq]] litres. How many litres will it hold after [[r]] minutes?
+    hint: How much came in between the two measurements?
+    solution: |-
+      Between the measurements, [[dt]] minutes passed and [[dif]] litres came in, which is [[m]] litres per minute. Going back to the start, the tank held [[b]] litres. Add to that what comes in during [[r]] minutes.
+  dois-planos:
+    prompt: |-
+      Car park A charges [[a]] on entry plus [[m]] per hour. Car park B charges [[b]] on entry plus [[n]] per hour. After how many hours do they cost the same?
+    solution: |-
+      B charges [[fixo]] more on entry but saves [[porhora]] per hour. Divide the initial difference by the saving per hour. Beyond that point, B is cheaper.
+  escala-inventada:
+    prompt: |-
+      A thermometer uses its own scale, in degrees X, which varies linearly with the Celsius scale. It reads [[a]] °X in melting ice (0 °C) and [[b]] °X in boiling water (100 °C). At what temperature do both scales show the same number?
+    hint: Write X in terms of C, then set X = C.
+    solution: |-
+      The rate is [[k]] °X for each °C, so \(X = [[a]] + ([[k]])\,C\). Setting \(X = C\) gives \(([[um]])\,C = [[a]]\), and one division finishes it.

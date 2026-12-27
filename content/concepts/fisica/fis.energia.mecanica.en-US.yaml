@@ -1,0 +1,53 @@
+matches: "5f454405cb8a"
+title: Conservation of mechanical energy
+objectives:
+  conservacao: Relate height, speed and deformation when there are no losses
+  dissipacao: Calculate the energy dissipated when there is friction
+explanations:
+  intuicao: |-
+    Think of energy as a balance that moves between accounts. On the way down, the balance moves from height to motion. Without friction, nothing leaves the total. With friction, the part missing at the end was turned into thermal energy; it did not vanish.
+    The advantage is that you can compare only the start and the end, without studying the path.
+  preciso: |-
+    Mechanical energy is the sum of kinetic energy, \(\frac{mv^2}{2}\), and the potential energies: gravitational, \(mgh\), and elastic, \(\frac{kx^2}{2}\). When only conservative forces do work, this sum is constant.
+    From \(mgh = \frac{mv^2}{2}\) we get \(v = \sqrt{2gh}\): the mass cancels out. Notice the squares: doubling the deformation of a spring multiplies the stored energy by 4.
+examples:
+  metade-da-altura:
+    prompt: A ball is dropped from 10 m, with no air resistance. What fraction of its mechanical energy is kinetic when it is 4 m above the ground?
+    steps:
+      - 'Take the ground as zero height. The total energy is \(mg \cdot 10\).'
+      - 'At 4 m above the ground, the potential part is \(mg \cdot 4\).'
+      - 'The rest is kinetic: \(mg \cdot 6\).'
+      - 'The fraction is \(\frac{6}{10}\), or 60%. There was no need to know the mass.'
+misconceptions:
+  massa: Believes that, without friction, the speed at the base depends on the mass
+  sem-perdas: Forgets the kinetic energy the object still has at the end
+  linear: Treats elastic energy as proportional to the deformation, not to its square
+items:
+  escorregador:
+    prompt: |-
+      A child goes down a slide [[h]] high, starting from rest. Ignoring friction and taking \(g\) as [[g]], at what speed do they reach the bottom?
+    hint: What kind of energy does all the initial potential energy become?
+    solution: |-
+      Without friction, \(mgh = \frac{mv^2}{2}\). The mass cancels out and \(v = \sqrt{2gh}\). Substitute the height of [[h]] and the gravity of [[g]].
+  rampa:
+    prompt: |-
+      Two smooth boxes, one with twice the mass of the other, are released from the top of the same frictionless ramp. Compare their speeds when they reach the bottom.
+    options:
+      iguais: The speeds are equal
+      pesado: The box with more mass arrives slightly faster
+      leve: The box with less mass arrives faster
+      dobro: The box with more mass arrives at twice the speed
+    solution: |-
+      The box with more mass has twice the potential energy, but it also needs twice the kinetic energy to reach the same speed. In \(mgh = \frac{mv^2}{2}\) the mass cancels out, and the speed depends only on the height.
+  trenzinho:
+    prompt: |-
+      A cart of [[m]] starts from rest, descends a height of [[h]] and reaches the bottom at [[v]]. Taking \(g\) as [[g]], how much mechanical energy was dissipated on the way down?
+    hint: Compare the energy at the top with the energy at the bottom.
+    solution: |-
+      At the top there was [[ep]] of potential energy. At the bottom, [[ec]] of kinetic energy remains. The difference was dissipated, mostly as thermal energy.
+  lancador:
+    prompt: |-
+      A toy uses a compressed spring to launch a small ball upwards. With a certain compression, the ball rises [[h]] above the point where it started. What height does it reach, from the same point, if the compression is [[n]] times the previous one? Ignore friction, air resistance and the change in height while the spring is being compressed.
+    hint: How does the energy stored in the spring depend on the compression?
+    solution: |-
+      The elastic energy \(\frac{kx^2}{2}\) turns into \(mgh\). With [[n]] times the compression, the energy becomes [[n2]] times as large, and the height grows in the same proportion.

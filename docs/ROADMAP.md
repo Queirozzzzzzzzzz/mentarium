@@ -2,19 +2,19 @@
 
 Each phase needs the owner's approval to begin, and ends with passing checks, a commit, a push and an updated [PROGRESS](PROGRESS.md).
 
-Content figures include both languages, with translation adding about 30%. Token figures are rough estimates of model output. Content estimates are recalculated from the measured cost of the Phase 2 seed.
+Content figures include both languages, with translation adding about 30%. Token figures are rough estimates of model output. Writing the Phase 2 seed took 121k tokens for 25 concepts, about 5k each. Phases 7 and 8 assume twice that per concept, to cover more items, more levels and cross-checking.
 
 | Phase | Result | Output tokens |
 |---|---|---|
 | 0 | Documentation | 25k |
 | 1 | Foundation, visual identity and languages, Android build check | 130k |
-| 2 | Content pipeline and seed curriculum | 470k |
+| 2 | Content pipeline and seed curriculum | ~250k |
 | 3 | Adaptive engine and reviews | 150k |
 | 4 | Guided daily session: **first usable release** | 180k |
 | 5 | History and progress | 80k |
 | 6 | Gamification and world | 80k |
-| 7 | ENEM content, essays, simulations | ~6.5M |
-| 8 | Fuvest and ITA completion | ~4M |
+| 7 | ENEM content, essays, simulations | ~4M, plus essays and simulations |
+| 8 | Fuvest and ITA completion | ~2M |
 | 9 | Hardening | 70k |
 | 10 | Google Play distribution | 40k |
 
@@ -40,7 +40,7 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [x] The language is saved through an interface that Phase 4 connects to student profiles.
 - [x] The owner approves the Frutiger Aero home and study screens.
 - [x] Two visual styles, Modern (default) and Frutiger Aero, are chosen in settings and remembered. They share every screen, and work in light, dark and both languages.
-- [ ] **The owner gives final approval of the Modern style.**
+- [x] The owner gives final approval of the Modern style.
 
 **Android build check**
 
@@ -57,12 +57,13 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 
 ## Phase 2: Content pipeline and seed
 
-- [ ] Content format 1.0 with schema, compiler and all [automated checks](CONTENT_FORMAT.md#automated-checks).
-- [ ] Deliberately broken fixtures fail each check.
-- [ ] About 25 seed concepts across all areas, in both languages, at `cross_checked`.
-- [ ] Mathematics seeds reach Fuvest or ITA level where natural.
-- [ ] Cost per concept is measured, and content estimates are updated.
-- [ ] Content is packaged by area. Its projected full size fits the [download target](ARCHITECTURE.md#performance-targets).
+- [x] Content format 1.0 with schema, compiler and all [automated checks](CONTENT_FORMAT.md#automated-checks).
+- [x] Deliberately broken fixtures fail each check.
+- [x] About 25 seed concepts across all areas, in both languages, at `machine_checked`.
+- [ ] The same concepts at `cross_checked`. Needs a solver that has not seen the answers. Must be done before Phase 4 shows them to students.
+- [x] Mathematics seeds reach Fuvest or ITA level where natural.
+- [x] Cost per concept is measured, and content estimates are updated.
+- [x] Content is packaged by area. Its projected full size fits the [download target](ARCHITECTURE.md#performance-targets).
 
 ## Phase 3: Adaptive engine and reviews
 

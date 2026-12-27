@@ -9,7 +9,7 @@ Você abre, clica em **Começar estudo** e segue as atividades por no máximo 60
 ![Estilo Moderno: um cartão branco sobre um fundo claro e discreto](docs/screenshots/modern-desktop-home-day-pt-BR.jpg)
 ![Estilo Frutiger Aero: um cartão de vidro sobre um lago ensolarado, colinas verdes e prédios brancos futuristas](docs/screenshots/aero-desktop-home-day-pt-BR.jpg)
 
-> **Situação: prévia do design. O motor de aprendizagem e o conteúdo ainda não existem.** Veja [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Situação: prévia do design. Já existe um primeiro conjunto de conteúdo de estudo, mas ainda não o motor de aprendizagem que vai usá-lo.** Veja [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Princípios
 

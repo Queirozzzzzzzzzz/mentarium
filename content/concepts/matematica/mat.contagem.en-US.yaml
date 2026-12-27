@@ -1,0 +1,54 @@
+matches: "c8cfd143d28c"
+title: Counting principles
+objectives:
+  ordem: Decide whether order and repetition matter, and count the cases
+  restricao: Count cases with restrictions without missing or repeating any
+explanations:
+  intuicao: |-
+    Count as if filling spaces: how many options there are for the first, how many remain for the second, and multiply. If an element cannot repeat, each choice reduces the options that follow.
+    Then ask: does swapping the order give a new result? In a password, yes. In a pair, no, and each pair has been counted twice.
+  preciso: |-
+    Ordered choices of \(k\) out of \(n\) distinct elements: \(\frac{n!}{(n-k)!}\). Without order, divide by the \(k!\) orderings of each group: \(\binom{n}{k} = \frac{n!}{k!\,(n-k)!}\).
+    For conditions such as "at least one", count the total and subtract the cases with none. Fixing one element that meets the condition and then completing the group counts groups with more than one of them several times.
+examples:
+  podio:
+    prompt: Eight athletes compete in a race. In how many ways can the podium (1st, 2nd and 3rd places) be formed?
+    steps:
+      - 'Order matters: coming 1st is different from coming 3rd.'
+      - Nobody takes two places, so the options go down from 8 to 7 to 6.
+      - 'Multiply: \(8 \cdot 7 \cdot 6 = 336\).'
+  pelo-menos:
+    prompt: How many three-digit numbers have at least one digit 7?
+    steps:
+      - 'Total of three-digit numbers: \(9 \cdot 10 \cdot 10 = 900\).'
+      - 'With no 7, the first digit has 8 options (neither 0 nor 7) and the others have 9: \(8 \cdot 9 \cdot 9 = 648\).'
+      - 'Subtract: \(900 - 648 = 252\).'
+misconceptions:
+  repeticao: Allows an element to repeat when the problem forbids it
+  ordem: Counts groups that differ only in order as different
+  conta-dupla: Fixes one element that meets the condition and counts the same group several times
+items:
+  codigos:
+    prompt: |-
+      A code is made of two different letters, chosen from [[v]] available letters, followed by any two digits, which may be equal. How many codes are there?
+    hint: How many options are there for each of the four positions?
+    solution: |-
+      There are [[v]] options for the first letter and [[u]] for the second, which gives [[letras]] ordered pairs. Each digit has 10 options. Multiply everything.
+  cabos:
+    prompt: |-
+      In a laboratory, each pair of computers must be connected by its own cable. How many cables are needed for [[n]] computers?
+    hint: The cable from A to B is the same as the one from B to A.
+    solution: |-
+      Each computer connects to [[u]] others. The product, [[dobro]], counts each cable twice, once per end. Divide by 2.
+  comissao:
+    prompt: |-
+      A department has [[f]] physicists and [[m]] mathematicians. How many four-person committees have at least one physicist?
+    hint: It is easier to count the committees that do not qualify.
+    solution: |-
+      There are \(\binom{[[n]]}{4} = [[todas]]\) committees in total and \(\binom{[[m]]}{4} = [[sem]]\) made up only of mathematicians. Subtract. Choosing one physicist and completing with any three people would count committees with several physicists more than once.
+  malha:
+    prompt: |-
+      A robot moves on a square grid, always one unit to the right or one unit up. It starts at \((0, 0)\) and must reach \(([[a]], [[b]])\) without passing through the point \(([[c]], [[d]])\), which is blocked. How many paths are possible?
+    hint: How many paths go through the blocked point?
+    solution: |-
+      A full path has [[passos]] steps, of which [[a]] are to the right: there are [[todos]] paths. Those that go through the blocked point combine [[ate]] routes to it with [[depois]] routes from there to the destination. Multiply these two numbers and subtract from the total.

@@ -1,0 +1,48 @@
+title: Mol e massa molar
+objectives:
+  converter: Converter massa em quantidade de matéria e comparar amostras
+  composicao: Usar a fórmula para contar átomos e determinar composições
+explanations:
+  intuicao: |-
+    O mol é uma palavra para um número, como "dúzia". Uma dúzia de uvas e uma dúzia de melancias têm a mesma quantidade e massas bem diferentes. A massa molar diz quanto pesa uma "dúzia" de cada substância. Em massas iguais, há mais unidades da substância mais leve.
+  preciso: |-
+    Um mol contém \([[6.02214076]] \times 10^{23}\) entidades. A quantidade de matéria é \(n = \frac{m}{M}\), com \(M\) em g/mol.
+    Os índices da fórmula contam átomos por molécula: em 1 mol de \(\mathrm{H_2O}\) há 2 mol de átomos de hidrogênio e 1 mol de átomos de oxigênio.
+examples:
+  agua:
+    prompt: Quantos mols de moléculas há em 54 g de água? Use massas molares H = 1 g/mol e O = 16 g/mol.
+    steps:
+      - 'Some a massa molar: \(2 \cdot 1 + 16 = 18\) g/mol.'
+      - 'Cada 18 g formam 1 mol. Quantas vezes 18 cabe em 54?'
+      - 'São \(54 \div 18 = 3\) mol de moléculas.'
+misconceptions:
+  inverte: Divide a massa molar pela massa da amostra
+  massa-conta: Supõe que massas iguais, ou moléculas maiores, significam mais moléculas
+  molecula-atomo: Conta moléculas quando a pergunta é sobre átomos
+items:
+  glicose:
+    prompt: |-
+      A massa molar da glicose, \(\mathrm{C_6H_{12}O_6}\), é [[M]]. Que quantidade de matéria há em [[m]] de glicose?
+    hint: A amostra tem mais ou menos massa que 1 mol?
+    solution: Divida a massa da amostra pela massa molar. Como [[m]] é menos que a massa de 1 mol, o resultado é menor que 1.
+  mais-moleculas:
+    prompt: |-
+      Três balões contêm massas iguais de gases diferentes: hidrogênio (\(\mathrm{H_2}\), 2 g/mol), vapor de água (\(\mathrm{H_2O}\), 18 g/mol) e gás carbônico (\(\mathrm{CO_2}\), 44 g/mol). Em qual balão há mais moléculas?
+    options:
+      h2: No de hidrogênio
+      co2: No de gás carbônico, porque suas moléculas são maiores
+      iguais: Há o mesmo número nos três, porque as massas são iguais
+      agua: No de vapor de água
+    solution: Com a mesma massa, há mais moléculas quando cada uma tem massa menor. O hidrogênio tem a menor massa molar.
+  atomos-de-hidrogenio:
+    prompt: |-
+      Que quantidade de matéria de **átomos** de hidrogênio existe em [[m]] de água, \(\mathrm{H_2O}\)? A massa molar da água é [[M]].
+    hint: Comece pelas moléculas de água.
+    solution: |-
+      A amostra tem [[n]] de moléculas. Cada molécula de \(\mathrm{H_2O}\) tem 2 átomos de hidrogênio, então multiplique por 2.
+  hidrato:
+    prompt: |-
+      Um cristal de carbonato de sódio hidratado, \(\mathrm{Na_2CO_3} \cdot x\,\mathrm{H_2O}\), tem massa de [[total]]. Depois de aquecido até perder toda a água, restam [[seco]] de \(\mathrm{Na_2CO_3}\). As massas molares são [[S]] para \(\mathrm{Na_2CO_3}\) e [[A]] para a água. Qual é o valor de \(x\)?
+    hint: Quantos mols de água saíram? Quantos mols de sal ficaram?
+    solution: |-
+      Saíram [[agua]] de água, que são [[na]]. Restaram [[n]] de \(\mathrm{Na_2CO_3}\). O valor de \(x\) é a razão entre as duas quantidades.

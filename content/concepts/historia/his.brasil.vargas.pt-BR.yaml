@@ -1,0 +1,50 @@
+title: Era Vargas, direitos e controle
+objectives:
+  direitos: Identificar os direitos criados entre 1930 e 1945 e quem ficou de fora
+  controle: Reconhecer como o Estado combinou direitos e controle político
+explanations:
+  intuicao: |-
+    No governo Vargas, duas coisas aconteceram juntas: trabalhadores urbanos ganharam direitos na lei, e o Estado passou a controlar suas organizações. Olhar só para a primeira transforma direitos em presente do governante. Olhar só para a segunda esconde conquistas reais, que os trabalhadores já reivindicavam.
+  preciso: |-
+    O Código Eleitoral de 1932 instituiu o voto secreto e reconheceu como eleitor o cidadão maior de 21 anos, sem distinção de sexo, mas excluiu os analfabetos. A Constituição de 1937, do Estado Novo, declarou a greve "recurso anti-social" e deu representação legal apenas ao sindicato reconhecido pelo Estado. A CLT, de 1943, reuniu as leis trabalhistas, mas não se aplicava, em regra, a empregados domésticos e trabalhadores rurais.
+    Por isso, pergunte sempre: que direito foi criado, para quem e sob qual controle?
+examples:
+  voto-1932:
+    prompt: O Código Eleitoral de 1932 definiu como eleitor "o cidadão maior de 21 anos, sem distinção de sexo". É correto dizer que todos os adultos passaram a votar?
+    steps:
+      - 'Reconheça o avanço: as mulheres passaram a ser eleitoras em todo o país.'
+      - 'Procure exclusões em outros artigos: o mesmo código impedia o alistamento de analfabetos e de mendigos.'
+      - 'Conclua: o direito foi ampliado, mas não se tornou universal.'
+misconceptions:
+  so-doacao: Vê os direitos trabalhistas apenas como doação do governante
+  universal: Supõe que uma lei de direitos alcançou todas as pessoas
+  sindicato-livre: Lê a declaração de liberdade sindical sem notar a ressalva que a limita
+items:
+  clt-excluidos:
+    prompt: O trecho é da versão original da Consolidação das Leis do Trabalho, de 1943. O que ele permite concluir?
+    options:
+      parcial: A proteção trabalhista deixou de fora, em regra, parte importante dos trabalhadores
+      todos: A lei garantiu os mesmos direitos a todos os trabalhadores do país
+      campo: A lei foi feita para atender primeiro os trabalhadores do campo
+      domesticos: A lei proibiu o trabalho doméstico remunerado
+    solution: |-
+      O artigo afirma que as regras não se aplicam a empregados domésticos nem a trabalhadores rurais, salvo determinação expressa. A CLT ampliou direitos, mas de modo desigual. O texto não proíbe esses trabalhos: apenas os deixa sem aquela proteção.
+  direitos-e-greve:
+    prompt: |-
+      O trecho é da Constituição de 1937. Seis anos depois, o mesmo governo reuniu as leis trabalhistas na CLT. O que os dois fatos, juntos, indicam sobre a política trabalhista do período?
+    options:
+      ambos: O Estado concedia proteção legal ao trabalhador e, ao mesmo tempo, restringia sua ação coletiva
+      doacao: Os direitos foram um presente do governo, pois os trabalhadores nada reivindicavam
+      greve-livre: A greve passou a ser aceita como forma legítima de negociação
+      sem-direitos: Nenhum direito trabalhista foi reconhecido em lei no período
+    solution: |-
+      A Constituição trata a greve como nociva, e a CLT organiza direitos em lei. As duas medidas fazem parte da mesma política: conflitos entre patrões e empregados deviam ser resolvidos dentro do Estado, e não pela pressão direta dos trabalhadores.
+  sindicato:
+    prompt: O trecho é da Constituição de 1937. Que relação entre Estado e sindicatos ele estabelece?
+    options:
+      tutela: A liberdade é declarada, mas só representa os trabalhadores o sindicato que o Estado reconhece
+      autonomia: Os sindicatos passam a atuar sem nenhuma interferência do Estado
+      proibicao: Toda associação de trabalhadores fica proibida
+      ausente: O Estado deixa de se envolver nas relações de trabalho
+    solution: |-
+      A primeira frase declara a associação livre. A segunda começa com "somente, porém" e muda o efeito prático: sem reconhecimento oficial, o sindicato não representa legalmente a categoria. É assim que o texto combina uma liberdade formal com controle estatal.

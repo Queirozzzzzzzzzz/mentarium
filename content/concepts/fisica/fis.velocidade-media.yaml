@@ -1,0 +1,68 @@
+format: '1.0'
+id: fis.velocidade-media
+area: fisica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 12
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [media, trechos]
+relevance: { enem: { value: 0.75, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.4, basis: editorial } }
+matrix: [enem.cn.H20, enem.cn.H17]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: subida, level: enem }]
+misconceptions: [{ id: ignora-parada, repair: intuicao }, { id: media-simples, repair: intuicao }, { id: unidade, repair: preciso }]
+items:
+  - id: viagem-com-parada
+    family: tempo-total
+    objective: media
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { v: { in: [40, 50, 60, 70], unit: km_h }, t: { in: [3, 4, 5], unit: h }, p: { in: [1, 2], unit: h } }
+    let: { d: { value: v * (t + p), unit: km }, total: { value: t + p, unit: h } }
+    answer: d / (t + p)
+    unit: km_h
+    bounds: [30, 80]
+    wrong: [{ value: d / t, misconception: ignora-parada }]
+  - id: cameras
+    family: conversao-de-unidades
+    objective: media
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 3
+    params: { d: { in: [6, 7, 8], unit: km }, t: { in: [4, 5, 6], unit: min } }
+    let: { porminuto: { value: d / t, format: fixed2, unit: km_min } }
+    answer: 60 * d / t
+    unit: km_h
+    bounds: [50, 130]
+    wrong: [{ value: d / t, misconception: unidade }]
+  - id: metades
+    family: trechos-iguais
+    objective: trechos
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 4
+    params: { v1: { in: [40, 60], unit: km_h }, v2: { in: [80, 90, 120], unit: km_h } }
+    let: { soma: { value: v1 + v2, unit: km_h } }
+    answer: 2 * v1 * v2 / (v1 + v2)
+    decimals: 1
+    rounded: true
+    unit: km_h
+    bounds: [50, 90]
+    wrong: [{ value: (v1 + v2) / 2, misconception: media-simples }]
+  - id: drone
+    family: aproximacao
+    objective: trechos
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 4
+    params: { v1: { in: [40, 50], unit: km_h }, v2: { in: [30, 60], unit: km_h }, t: { in: [2, 3], unit: h }, w: { in: [80, 90, 100], unit: km_h } }
+    let: { d: { value: (v1 + v2) * t, unit: km }, soma: { value: v1 + v2, unit: km_h } }
+    answer: w * d / (v1 + v2)
+    unit: km
+    bounds: [100, 400]
+sources: [openstax-velocidade]

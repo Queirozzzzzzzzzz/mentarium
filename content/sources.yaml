@@ -1,0 +1,28 @@
+# Bibliography, referenced by id. Every address was opened on the access date.
+inep-matriz: { title: Matriz de Referência ENEM, author: Inep, url: https://download.inep.gov.br/download/enem/matriz_referencia.pdf, accessed: 2026-12-27 }
+inep-cartilha-2025: { title: A Redação do Enem 2025 - Cartilha do(a) Participante, author: Inep, url: https://download.inep.gov.br/publicacoes/institucionais/avaliacoes_e_exames_da_educacao_basica/a_redacao_no_enem_2025_cartilha_do_participante.pdf, accessed: 2026-12-27 }
+openstax-velocidade: { title: "College Physics 2e, 2.3 Time Velocity and Speed", author: OpenStax, url: https://openstax.org/books/college-physics-2e/pages/2-3-time-velocity-and-speed, accessed: 2026-12-27 }
+openstax-energia: { title: "College Physics 2e, 7.4 Conservative Forces and Potential Energy", author: OpenStax, url: https://openstax.org/books/college-physics-2e/pages/7-4-conservative-forces-and-potential-energy, accessed: 2026-12-27 }
+openstax-potencia: { title: "College Physics 2e, 20.4 Electric Power and Energy", author: OpenStax, url: https://openstax.org/books/college-physics-2e/pages/20-4-electric-power-and-energy, accessed: 2026-12-27 }
+openstax-mol: { title: "Chemistry 2e, 3.1 Formula Mass and the Mole Concept", author: OpenStax, url: https://openstax.org/books/chemistry-2e/pages/3-1-formula-mass-and-the-mole-concept, accessed: 2026-12-27 }
+openstax-estequiometria: { title: "Chemistry 2e, 4.3 Reaction Stoichiometry", author: OpenStax, url: https://openstax.org/books/chemistry-2e/pages/4-3-reaction-stoichiometry, accessed: 2026-12-27 }
+openstax-molaridade: { title: "Chemistry 2e, 3.3 Molarity", author: OpenStax, url: https://openstax.org/books/chemistry-2e/pages/3-3-molarity, accessed: 2026-12-27 }
+openstax-mendel: { title: "Biology 2e, 12.1 Mendel's Experiments and the Laws of Probability", author: OpenStax, url: https://openstax.org/books/biology-2e/pages/12-1-mendels-experiments-and-the-laws-of-probability, accessed: 2026-12-27 }
+openstax-ecossistemas: { title: "Biology 2e, 46.2 Energy Flow through Ecosystems", author: OpenStax, url: https://openstax.org/books/biology-2e/pages/46-2-energy-flow-through-ecosystems, accessed: 2026-12-27 }
+ibge-cartas: { title: Noções Cartográficas para Base Operacional Geográfica, author: IBGE, url: https://biblioteca.ibge.gov.br/visualizacao/livros/liv81663_v1.pdf, accessed: 2026-12-27 }
+lei-2040-1871: { title: "Lei nº 2.040, de 28 de setembro de 1871", author: Câmara dos Deputados, url: "https://www2.camara.leg.br/legin/fed/leimp/1824-1899/lei-2040-28-setembro-1871-538828-publicacaooriginal-35591-pl.html", accessed: 2026-12-27 }
+lei-3353-1888: { title: "Lei nº 3.353, de 13 de maio de 1888", author: Câmara dos Deputados, url: "https://www2.camara.leg.br/legin/fed/leimp/1824-1899/lei-3353-13-maio-1888-533138-publicacaooriginal-16269-pl.html", accessed: 2026-12-27 }
+an-abolicao: { title: Legislação abolicionista no Império, author: Arquivo Nacional, url: "https://www.gov.br/arquivonacional/pt-br/sites_eventos/sites-tematicos-1/brasil-oitocentista/temas-oitocentistas/legislacao-abolicionista-no-imperio", accessed: 2026-12-27 }
+decreto-21076-1932: { title: "Decreto nº 21.076, de 24 de fevereiro de 1932 (Código Eleitoral)", author: Câmara dos Deputados, url: "https://www2.camara.leg.br/legin/fed/decret/1930-1939/decreto-21076-24-fevereiro-1932-507583-publicacaooriginal-1-pe.html", accessed: 2026-12-27 }
+constituicao-1937: { title: "Constituição dos Estados Unidos do Brasil, de 10 de novembro de 1937", author: Câmara dos Deputados, url: "https://www2.camara.leg.br/legin/fed/consti/1930-1939/constituicao-35093-10-novembro-1937-532849-publicacaooriginal-15246-pl.html", accessed: 2026-12-27 }
+clt-1943: { title: "Decreto-Lei nº 5.452, de 1º de maio de 1943 (Consolidação das Leis do Trabalho)", author: Câmara dos Deputados, url: "https://www2.camara.leg.br/legin/fed/declei/1940-1949/decreto-lei-5452-1-maio-1943-415500-publicacaooriginal-1-pe.html", accessed: 2026-12-27 }
+hobbes-leviathan: { title: Leviathan, author: Thomas Hobbes, url: "https://www.gutenberg.org/ebooks/3207", accessed: 2026-12-27 }
+locke-second-treatise: { title: Second Treatise of Government, author: John Locke, url: "https://www.gutenberg.org/ebooks/7370", accessed: 2026-12-27 }
+rousseau-social-contract: { title: The Social Contract & Discourses, author: Jean-Jacques Rousseau, url: "https://www.gutenberg.org/ebooks/46333", accessed: 2026-12-27 }
+durkheim-regles: { title: "Les Règles de la méthode sociologique, chapitre 1", author: Émile Durkheim, url: "https://fr.wikisource.org/wiki/Les_R%C3%A8gles_de_la_m%C3%A9thode_sociologique/Chapitre_1", accessed: 2026-12-27 }
+machado-cubas: { title: Memorias Posthumas de Braz Cubas, author: Machado de Assis, url: "https://www.gutenberg.org/ebooks/54829", accessed: 2026-12-27 }
+wikcionario-apellido: { title: apellido, author: Wikcionario, url: "https://es.wiktionary.org/wiki/apellido", accessed: 2026-12-27 }
+wikcionario-exquisito: { title: exquisito, author: Wikcionario, url: "https://es.wiktionary.org/wiki/exquisito", accessed: 2026-12-27 }
+wikcionario-largo: { title: largo, author: Wikcionario, url: "https://es.wiktionary.org/wiki/largo", accessed: 2026-12-27 }
+wikcionario-rato: { title: rato, author: Wikcionario, url: "https://es.wiktionary.org/wiki/rato", accessed: 2026-12-27 }
+wikcionario-vaso: { title: vaso, author: Wikcionario, url: "https://es.wiktionary.org/wiki/vaso", accessed: 2026-12-27 }

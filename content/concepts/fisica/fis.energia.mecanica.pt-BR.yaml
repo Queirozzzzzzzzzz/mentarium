@@ -1,0 +1,52 @@
+title: Conservação da energia mecânica
+objectives:
+  conservacao: Relacionar altura, velocidade e deformação quando não há perdas
+  dissipacao: Calcular a energia dissipada quando há atrito
+explanations:
+  intuicao: |-
+    Pense na energia como um saldo que muda de conta. Na descida, o saldo passa da altura para o movimento. Se não há atrito, nada sai do total. Se há, a parte que falta no fim foi transformada em energia térmica, e não sumiu.
+    A vantagem é poder comparar só o começo e o fim, sem estudar o caminho.
+  preciso: |-
+    A energia mecânica é a soma da cinética, \(\frac{mv^2}{2}\), com as potenciais: a gravitacional, \(mgh\), e a elástica, \(\frac{kx^2}{2}\). Quando só forças conservativas realizam trabalho, essa soma é constante.
+    De \(mgh = \frac{mv^2}{2}\) resulta \(v = \sqrt{2gh}\): a massa se cancela. Note os quadrados: dobrar a deformação de uma mola multiplica por 4 a energia armazenada.
+examples:
+  metade-da-altura:
+    prompt: Uma bola é solta de 10 m, sem resistência do ar. Que fração da energia mecânica é cinética quando ela está a 4 m do chão?
+    steps:
+      - 'Tome o chão como altura zero. A energia total é \(mg \cdot 10\).'
+      - 'A 4 m do chão, a parte potencial é \(mg \cdot 4\).'
+      - 'O restante é cinético: \(mg \cdot 6\).'
+      - 'A fração é \(\frac{6}{10}\), ou 60%. Não foi preciso conhecer a massa.'
+misconceptions:
+  massa: Acredita que, sem atrito, a velocidade na base depende da massa
+  sem-perdas: Esquece a energia cinética que o corpo ainda tem no fim
+  linear: Trata a energia elástica como proporcional à deformação, e não ao seu quadrado
+items:
+  escorregador:
+    prompt: |-
+      Uma criança desce, a partir do repouso, um escorregador de [[h]] de altura. Desprezando o atrito e adotando \(g\) igual a [[g]], com que velocidade ela chega à base?
+    hint: Toda a energia potencial inicial vira que tipo de energia?
+    solution: |-
+      Sem atrito, \(mgh = \frac{mv^2}{2}\). A massa se cancela e \(v = \sqrt{2gh}\). Substitua a altura de [[h]] e a gravidade de [[g]].
+  rampa:
+    prompt: |-
+      Duas caixas lisas, uma com o dobro da massa da outra, são soltas do alto de uma mesma rampa sem atrito. Compare as velocidades delas ao chegar à base.
+    options:
+      iguais: As velocidades são iguais
+      pesado: A caixa de maior massa chega um pouco mais rápida
+      leve: A caixa de menor massa chega mais rápida
+      dobro: A caixa de maior massa chega com o dobro da velocidade
+    solution: |-
+      A caixa de maior massa tem o dobro de energia potencial, mas também precisa do dobro de energia cinética para atingir a mesma velocidade. Em \(mgh = \frac{mv^2}{2}\) a massa se cancela, e a velocidade depende só da altura.
+  trenzinho:
+    prompt: |-
+      Um carrinho de [[m]] parte do repouso, desce uma altura de [[h]] e chega à base a [[v]]. Adotando \(g\) igual a [[g]], quanta energia mecânica foi dissipada na descida?
+    hint: Compare a energia no alto com a energia na base.
+    solution: |-
+      No alto havia [[ep]] de energia potencial. Na base restam [[ec]] de energia cinética. A diferença foi dissipada, principalmente em forma de energia térmica.
+  lancador:
+    prompt: |-
+      Um brinquedo usa uma mola comprimida para lançar uma bolinha para cima. Com certa compressão, a bolinha sobe [[h]] acima do ponto de onde partiu. Que altura ela alcança, a partir do mesmo ponto, se a compressão for [[n]] vezes a anterior? Despreze o atrito, a resistência do ar e a variação de altura durante a compressão da mola.
+    hint: Como a energia armazenada na mola depende da compressão?
+    solution: |-
+      A energia elástica \(\frac{kx^2}{2}\) se transforma em \(mgh\). Com [[n]] vezes a compressão, a energia fica [[n2]] vezes maior, e a altura cresce na mesma proporção.

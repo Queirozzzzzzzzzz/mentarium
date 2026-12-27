@@ -1,0 +1,44 @@
+title: Variação percentual
+objectives:
+  sucessivos: Calcular aumentos e descontos sucessivos
+  inverter: Recuperar o valor inicial e comparar variações com bases diferentes
+explanations:
+  intuicao: |-
+    Aumentar 10% é multiplicar por [[1.10]]. Descontar 10% é multiplicar por [[0.90]]. Quando uma variação vem depois da outra, multiplique os fatores, porque a segunda já encontra um valor diferente.
+  preciso: |-
+    Uma taxa \(i\) transforma \(V\) em \(V(1+i)\), com \(i\) negativo nos descontos. Duas taxas seguidas dão \(V(1+i_1)(1+i_2)\), e a taxa total é \(i_1 + i_2 + i_1 i_2\). O termo \(i_1 i_2\) é o que falta quando se somam os percentuais.
+    Para voltar ao valor inicial, **divida** pelo fator. Descontar a mesma taxa não desfaz um aumento, pois a base mudou.
+examples:
+  aumento-e-desconto:
+    prompt: Um produto de R$ 50 sobe 20% e depois tem desconto de 10%. Qual é o preço final?
+    steps:
+      - 'Escreva cada variação como fator: \([[1.20]]\) e \([[0.90]]\).'
+      - 'Multiplique os fatores: \([[1.20]] \cdot [[0.90]] = [[1.08]]\). A variação total é um aumento de 8%, não de 10%.'
+      - 'Aplique ao preço: \(50 \cdot [[1.08]] = 54\). O preço final é R$ 54.'
+misconceptions:
+  soma-percentuais: Soma percentuais sucessivos, como se todos incidissem sobre o valor inicial
+  mesma-base: Trata percentuais de bases diferentes como se tivessem a mesma base
+items:
+  desconto-sucessivo:
+    prompt: Um produto que custa [[p]] recebe dois descontos sucessivos de [[d]]%. Qual é o preço final, em reais?
+    hint: Depois do primeiro desconto, sobre qual valor incide o segundo?
+    solution: Cada desconto mantém [[resta]]% do preço anterior. O preço passa por [[meio]], e o segundo desconto incide sobre esse valor.
+  sobe-e-desce:
+    prompt: O preço de uma ação sobe [[d]]% em um dia e cai [[d]]% no dia seguinte. Em relação ao preço inicial, o preço final é
+    options:
+      igual: igual
+      menor: '[[perda]]% menor'
+      maior: '[[perda]]% maior'
+      muito-menor: '[[d]]% menor'
+    solution: |-
+      Suponha um preço inicial de 100. Ele sobe para [[alto]], e a queda de [[d]]% incide sobre [[alto]], não sobre 100. Ela retira mais do que a alta acrescentou, e sobra uma perda de [[perda]]%.
+  preco-original:
+    prompt: Depois de um aumento de [[i]]%, um curso passou a custar [[f]]. Quanto custava antes do aumento, em reais?
+    hint: Por qual fator o preço antigo foi multiplicado?
+    solution: O preço antigo foi multiplicado por [[fator]]. Para voltar, divida [[f]] por [[fator]]. Descontar [[i]]% de [[f]] usaria a base errada.
+  poder-de-compra:
+    prompt: |-
+      Em um período, todos os preços de um país subiram [[i]]%, e um salário ficou congelado. Que porcentagem de seu poder de compra esse salário perdeu?
+    hint: Compare quantas cestas de produtos o salário comprava antes e quantas compra depois.
+    solution: |-
+      A cesta passou a custar [[fator]] vezes o preço anterior. Com o mesmo dinheiro, compra-se \(\frac{1}{[[fator]]}\) do que se comprava, isto é, [[resta]]%. O restante foi perdido. A perda nunca chega a 100%, por maior que seja a inflação.

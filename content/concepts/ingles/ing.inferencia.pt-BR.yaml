@@ -1,0 +1,41 @@
+title: Inferência em textos em inglês
+objectives:
+  finalidade: Identificar para que um texto foi escrito e o que ele pede ao leitor
+  inferir: Concluir o que o texto sugere sem dizer diretamente
+explanations:
+  intuicao: |-
+    Inferir é juntar pistas, como quem vê um guarda-chuva molhado e conclui que chove. Você não precisa traduzir todas as palavras. Procure quem fala, com quem e por quê, e veja que explicação faz **todas** as pistas se encaixarem.
+    Cuidado com a alternativa que repete uma palavra do texto: ela chama a atenção, mas pode dizer outra coisa.
+  preciso: |-
+    Uma boa inferência passa por dois testes. Primeiro: que trecho a sustenta? Se você não consegue apontá-lo, a ideia veio de você, e não do texto. Segundo: algum trecho a contradiz? Marcadores como *while*, *so* e *already* indicam simultaneidade, consequência e expectativa quebrada, e costumam guardar a pista principal.
+examples:
+  aviso:
+    prompt: 'Uma placa em um café diz: "Our Wi-Fi is on a break. Talk to each other!" O que ela informa e com que tom?'
+    steps:
+      - '"On a break" quer dizer "em pausa". Aplicado ao Wi-Fi, indica que não há conexão.'
+      - '"Talk to each other" sugere uma alternativa: conversar.'
+      - 'O tom é bem-humorado, porque transforma um problema em convite.'
+      - 'Teste: algum trecho diz que o Wi-Fi foi proibido? Não. Essa conclusão iria além do texto.'
+misconceptions:
+  palavra-igual: Escolhe a alternativa que repete palavras do texto, sem conferir o sentido
+  alem-do-texto: Acrescenta uma informação que nenhum trecho sustenta
+items:
+  finalidade:
+    prompt: Qual é a principal finalidade da mensagem?
+    options:
+      alternativa: Avisar sobre um horário reduzido e indicar outro lugar para estudar à noite
+      centro: Convidar os leitores para a inauguração de um centro comunitário
+      cartao: Pedir que os leitores renovem o cartão da biblioteca
+      queixa: Responder a queixas dos leitores sobre a falta de luz
+    solution: |-
+      A sala fechará às 17 h durante a semana do conserto ("while we repair the lights"), e quem estuda à noite poderá usar o salão ao lado até as 22 h. O cartão é citado só como algo a levar, e nenhuma queixa é mencionada.
+  relogio:
+    prompt: Por que a avó diz que o relógio "already works"?
+    hint: O que esse relógio faz por ela, mesmo parado?
+    options:
+      lembranca: Porque ele cumpre, para ela, a função de lembrar uma pessoa
+      consertado: Porque alguém já havia consertado o relógio
+      atraso: Porque ele a ajuda a não se atrasar para o jantar
+      dinheiro: Porque ela acha o conserto caro demais
+    solution: |-
+      O relógio está quebrado ("broken"), então "works" não se refere a marcar as horas. A fala seguinte explica: ele lembra quem costumava ("used to") chegar tarde para o jantar. Quem se atrasava era essa pessoa, não a avó. O preço do conserto não aparece no texto.

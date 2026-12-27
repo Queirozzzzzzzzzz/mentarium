@@ -1,0 +1,64 @@
+format: '1.0'
+id: mat.porcentagem.variacao
+area: matematica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 12
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [sucessivos, inverter]
+relevance: { enem: { value: 0.9, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.2, basis: editorial } }
+matrix: [enem.mt.H3, enem.mt.H16, enem.mt.H17]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: aumento-e-desconto, level: enem }]
+misconceptions: [{ id: soma-percentuais, repair: intuicao }, { id: mesma-base, repair: preciso }]
+items:
+  - id: desconto-sucessivo
+    family: sucessivos
+    objective: sucessivos
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { p: { from: 100, to: 400, step: 50, format: brl }, d: { in: [10, 20, 30] } }
+    let: { meio: { value: p * (1 - d/100), format: brl }, resta: 100 - d }
+    answer: p * (1 - d/100)^2
+    decimals: 2
+    bounds: [40, 400]
+    wrong: [{ value: p * (1 - 2*d/100), misconception: soma-percentuais }]
+  - id: sobe-e-desce
+    family: ida-e-volta
+    objective: sucessivos
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 2
+    params: { d: { in: [10, 20, 30, 40] } }
+    let: { perda: d^2 / 100, alto: 100 + d }
+    options: [{ id: igual, misconception: mesma-base }, { id: menor, correct: true }, { id: maior }, { id: muito-menor }]
+  - id: preco-original
+    family: inverter
+    objective: inverter
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { o: { from: 80, to: 400, step: 40, format: brl }, i: { in: [5, 10, 15, 25] } }
+    let: { f: { value: o * (1 + i/100), format: brl }, fator: 1 + i/100 }
+    answer: f / fator
+    decimals: 2
+    bounds: [80, 400]
+    wrong: [{ value: f * (1 - i/100), misconception: mesma-base }]
+  - id: poder-de-compra
+    family: poder-de-compra
+    objective: inverter
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 4
+    params: { i: { in: [25, 60, 100, 150, 300] } }
+    let: { fator: 1 + i/100, resta: 100 / (1 + i/100) }
+    answer: 100 - resta
+    decimals: 1
+    bounds: [10, 90]
+    wrong: [{ value: i, misconception: mesma-base }]
+sources: [inep-matriz]

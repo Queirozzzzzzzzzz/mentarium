@@ -1,0 +1,38 @@
+format: '1.0'
+id: red.proposta-de-intervencao
+area: redacao
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 16
+objectives: [reconhecer, escrever]
+relevance: { enem: { value: 1, basis: inep-cartilha-2025 } }
+matrix: [enem.red.C5]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: completar, level: enem }]
+misconceptions: [{ id: vaga, repair: intuicao }, { id: desligada, repair: preciso }]
+items:
+  - id: mais-completa
+    family: avaliar-proposta
+    objective: reconhecer
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 3
+    options: [{ id: escolas, correct: true }, { id: consciencia, misconception: vaga }, { id: governo, misconception: vaga }, { id: transporte, misconception: desligada }]
+  - id: o-que-falta
+    family: diagnosticar-proposta
+    objective: reconhecer
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    options: [{ id: meio, correct: true }, { id: agente }, { id: acao }, { id: efeito }]
+  - id: escrever
+    family: escrever-proposta
+    objective: escrever
+    level: enem
+    context: unfamiliar
+    type: open
+    minutes: 10
+    rubric: [acao, agente, meio, efeito, detalhe, ligacao]
+sources: [inep-cartilha-2025]

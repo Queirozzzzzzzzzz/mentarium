@@ -1,0 +1,56 @@
+title: Leis de Mendel
+objectives:
+  segregacao: Prever proporções em cruzamentos com um e dois genes independentes
+  condicionada: Calcular probabilidades quando já se sabe algo sobre o fenótipo
+explanations:
+  intuicao: |-
+    Cada indivíduo tem duas versões de um gene e passa **uma** delas a cada filho, ao acaso, como quem lança uma moeda. O traço recessivo só aparece quando as duas moedas "caem" na versão recessiva. Por isso ele pode sumir em uma geração e voltar na seguinte.
+    O traço dominante aparece com uma ou duas cópias. Quem o exibe pode carregar a versão recessiva sem mostrar.
+  preciso: |-
+    No cruzamento \(Aa \times Aa\), os genótipos esperados são \(\frac{1}{4}\,AA\), \(\frac{1}{2}\,Aa\) e \(\frac{1}{4}\,aa\), e os fenótipos ficam em 3 para 1. Cada filho é um evento independente dos anteriores.
+    Para genes que se segregam de modo independente, multiplicam-se as proporções de cada um. Se já se sabe que um filho desse casal **não** é \(aa\), restam três casos igualmente prováveis, e a probabilidade de ele ser \(Aa\) é \(\frac{2}{3}\).
+examples:
+  cruzamento-teste:
+    prompt: Uma planta alta (característica dominante) é cruzada com uma baixa. Metade dos descendentes é baixa. Qual é o genótipo da planta alta?
+    steps:
+      - 'A planta baixa é \(aa\), então só transmite \(a\).'
+      - Um descendente baixo também é \(aa\) e recebeu um \(a\) de cada lado.
+      - Logo, a planta alta tem um alelo \(a\). Como é alta, tem também um \(A\).
+      - 'O genótipo é \(Aa\), e a proporção de 1 para 1 confirma.'
+misconceptions:
+  inverte-classes: Troca as proporções do fenótipo dominante e do recessivo
+  memoria: Acredita que o resultado de um filho altera a chance do próximo
+  so-homozigoto: Conta como dominante só o indivíduo homozigoto
+  ignora-informacao: Usa as proporções do cruzamento sem descartar os casos já excluídos
+items:
+  ervilhas:
+    prompt: |-
+      Em ervilhas, flores violeta são dominantes sobre brancas. Cruzam-se duas plantas heterozigotas para esse gene, e nascem [[n]] descendentes. Quantos devem ter flores brancas, em média?
+    hint: Que genótipo produz flores brancas?
+    solution: Só o genótipo recessivo homozigoto produz flores brancas, e ele ocorre em 1 de cada 4 descendentes. Divida [[n]] por 4.
+  proximo-filho:
+    prompt: |-
+      Um casal sem albinismo teve uma criança com albinismo, condição que, nessa família, é autossômica recessiva. Qual é a probabilidade de que a próxima criança do casal também tenha albinismo?
+    options:
+      quarto: 1/4
+      zero: Zero, pois o caso que se esperava em cada quatro já ocorreu
+      metade: 1/2
+      tres-quartos: 3/4
+    solution: |-
+      A criança com albinismo recebeu um alelo recessivo de cada lado, então o casal é \(Aa \times Aa\). A cada gestação a probabilidade é \(\frac{1}{4}\), seja qual for o resultado das anteriores.
+  diibrido:
+    prompt: |-
+      Em ervilhas, semente lisa é dominante sobre rugosa e semente amarela é dominante sobre verde, com genes que se segregam de modo independente. Do cruzamento entre duas plantas heterozigotas para os dois genes obtêm-se [[n]] sementes. Quantas devem ser lisas e verdes, em média?
+    hint: Trate cada característica separadamente e depois combine.
+    solution: |-
+      Devem ser lisas \(\frac{3}{4}\) das sementes, isto é, [[lisas]]. Dessas, \(\frac{1}{4}\) devem ser verdes. No total, \(\frac{3}{4} \cdot \frac{1}{4} = \frac{3}{16}\) das sementes.
+  irmaos-afetados:
+    prompt: |-
+      Duas pessoas saudáveis e sem parentesco planejam ter um filho. Cada uma tem um irmão com a mesma doença autossômica recessiva, e nenhum dos quatro genitores delas tem a doença. Sem outras informações, qual é a probabilidade de que o filho do casal tenha a doença?
+    options:
+      nono: 1/9
+      dezesseis: 1/16
+      quarto: 1/4
+      sexto: 1/6
+    solution: |-
+      Os genitores de cada pessoa são \(Aa \times Aa\), pois tiveram um filho \(aa\). Como cada pessoa é saudável, o caso \(aa\) está excluído, e a probabilidade de que seja \(Aa\) é \(\frac{2}{3}\). Para o filho ter a doença, as duas precisam ser \(Aa\) e ambas transmitir \(a\): \(\frac{2}{3} \cdot \frac{2}{3} \cdot \frac{1}{4} = \frac{1}{9}\).

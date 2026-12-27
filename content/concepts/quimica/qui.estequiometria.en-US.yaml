@@ -1,0 +1,48 @@
+matches: "8aaa2ff45aa5"
+title: Stoichiometry
+objectives:
+  proporcao: Relate amounts of reactants and products through the balanced equation
+  limitante: Handle limiting reactants, purity and yield
+explanations:
+  intuicao: |-
+    A balanced equation is a recipe written in **moles**, not in grams. If a sandwich recipe needs two slices of bread and one of cheese, having ten slices of cheese does not help someone with only four of bread. The ingredient that runs out first decides how much is made.
+  preciso: |-
+    The path is always the same: mass → moles → ratio of the coefficients → moles → mass. The coefficients compare amounts of substance.
+    The **limiting reactant** is the one with the smallest ratio between the amount available and its coefficient. **Purity** reduces what goes in: only the pure part reacts. **Yield** reduces what comes out compared with the theoretical maximum.
+examples:
+  hidrogenio:
+    prompt: 'In the reaction \(\mathrm{2\,H_2 + O_2 \rightarrow 2\,H_2O}\), what mass of water forms from 8 g of \(\mathrm{H_2}\), with enough oxygen? Molar masses: \(\mathrm{H_2}\), 2 g/mol; \(\mathrm{H_2O}\), 18 g/mol.'
+    steps:
+      - 'Convert to moles: \(8 \div 2 = 4\) mol of \(\mathrm{H_2}\).'
+      - 'Compare the coefficients: 2 to 2, so 4 mol of water form.'
+      - 'Go back to mass: \(4 \cdot 18 = 72\) g.'
+      - 'The mass of water is greater than that of hydrogen because oxygen also went in, with 64 g.'
+misconceptions:
+  massa-por-mol: Reads the coefficients as a ratio between masses
+  ignora-coeficiente: Uses a one-to-one ratio without looking at the coefficients
+  usa-excesso: Calculates the product from the reactant in excess
+  ignora-rendimento: Gives the theoretical maximum as the amount obtained
+items:
+  metano:
+    prompt: |-
+      Methane burns according to \(\mathrm{CH_4 + 2\,O_2 \rightarrow CO_2 + 2\,H_2O}\). The molar masses are [[A]] for \(\mathrm{CH_4}\) and [[B]] for \(\mathrm{CO_2}\). What mass of \(\mathrm{CO_2}\) is produced by the complete combustion of [[m]] of methane?
+    hint: Convert the mass of methane to moles before using the equation.
+    solution: The sample has [[n]] of methane. Each mole of methane forms 1 mol of \(\mathrm{CO_2}\). Multiply that amount by [[B]].
+  airbag:
+    prompt: |-
+      Some airbags were designed to inflate through the decomposition of sodium azide, \(\mathrm{2\,NaN_3 \rightarrow 2\,Na + 3\,N_2}\). The molar mass of \(\mathrm{NaN_3}\) is [[M]]. What amount of \(\mathrm{N_2}\), in moles, forms when [[m]] of this substance decompose?
+    hint: How many moles of gas correspond to every 2 mol of azide?
+    solution: |-
+      There are [[n]] of \(\mathrm{NaN_3}\). From the equation, 2 mol of azide produce 3 mol of gas, so multiply by \(\frac{3}{2}\).
+  amonia:
+    prompt: |-
+      In the synthesis \(\mathrm{N_2 + 3\,H_2 \rightarrow 2\,NH_3}\), [[a]] of \(\mathrm{N_2}\) and [[b]] of \(\mathrm{H_2}\) are mixed. The molar mass of ammonia is [[M]]. What is the maximum mass of ammonia that can form?
+    hint: Which of the reactants runs out first?
+    solution: |-
+      To use up [[b]] of \(\mathrm{H_2}\), [[precisa]] of \(\mathrm{N_2}\) is enough, less than the [[a]] available. Hydrogen is the limiting reactant. At most [[n]] of ammonia form. Multiply by the molar mass.
+  minerio:
+    prompt: |-
+      A batch of [[m]] of ore contains [[p]]% \(\mathrm{Fe_2O_3}\) by mass. Iron is obtained by \(\mathrm{Fe_2O_3 + 3\,CO \rightarrow 2\,Fe + 3\,CO_2}\), with a yield of [[y]]%. The molar masses are [[F]] for \(\mathrm{Fe_2O_3}\) and [[E]] for iron. What mass of iron is obtained from the batch?
+    hint: How much of the batch is oxide? How much iron would there be without losses?
+    solution: |-
+      The batch has [[puro]] of oxide. Each mole of \(\mathrm{Fe_2O_3}\) supplies 2 mol of iron, so the theoretical mass is that of the oxide multiplied by \(\frac{2 \cdot 56}{160}\), that is, [[teorico]]. The process recovers [[y]]% of that value.

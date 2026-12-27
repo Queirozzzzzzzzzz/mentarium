@@ -1,0 +1,51 @@
+format: '1.0'
+id: geo.escala
+area: geografia
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 11
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [medir, comparar]
+relevance: { enem: { value: 0.6, basis: editorial }, fuvest: { value: 0.5, basis: editorial } }
+matrix: [enem.ch.H6, enem.mt.H10, enem.mt.H11]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: trilha, level: enem }]
+misconceptions: [{ id: conversao, repair: preciso }, { id: numero-maior, repair: intuicao }, { id: area-linear, repair: preciso }]
+items:
+  - id: distancia
+    family: distancia-real
+    objective: medir
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { S: { in: [25000, 50000, 100000, 250000] }, d: { in: [2, 4, 6, 8], unit: cm } }
+    let: { real: { value: d * S, unit: cm } }
+    answer: d * S / 100000
+    decimals: 1
+    unit: km
+    bounds: [0.5, 20]
+    wrong: [{ value: d * S / 1000, misconception: conversao }]
+  - id: qual-mapa
+    family: escolher-escala
+    objective: comparar
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 2
+    options: [{ id: dez-mil, correct: true }, { id: milhao, misconception: numero-maior }, { id: cinco-milhoes, misconception: numero-maior }, { id: tanto-faz }]
+  - id: area
+    family: area-real
+    objective: medir
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 4
+    params: { S: { in: [50000, 200000, 300000, 500000] }, a: { in: [4, 6, 10], unit: cm2 } }
+    let: { lado: S / 100000, quad: (S / 100000)^2 }
+    answer: a * (S / 100000)^2
+    unit: km2
+    decimals: 1
+    bounds: [1, 250]
+    wrong: [{ value: a * S / 100000, misconception: area-linear }]
+sources: [ibge-cartas]

@@ -1,0 +1,41 @@
+title: Fato social em Durkheim
+objectives:
+  reconhecer: Reconhecer as características de um fato social
+  analisar: Usar o conceito para analisar costumes e pressões do cotidiano
+explanations:
+  intuicao: |-
+    Tente quebrar um costume: ir a um casamento de pijama, por exemplo. Ninguém o impede à força, mas os olhares e comentários pesam. Essa força já existia antes de você e não depende da sua vontade. Quem segue o costume quase não a percebe. Ela aparece quando alguém resiste.
+  preciso: |-
+    Para Durkheim, fatos sociais são maneiras de agir, de pensar e de sentir **exteriores** ao indivíduo e dotadas de um poder de **coerção** pelo qual se impõem a ele. São também **gerais** em um grupo, mas ser frequente não basta: todos dormem, e dormir é um fato biológico. A sanção pode ser legal, como uma multa, ou difusa, como a zombaria.
+examples:
+  luto:
+    prompt: Em certa comunidade, espera-se que a família use roupas pretas depois de um falecimento. Isso é um fato social?
+    steps:
+      - 'Exterioridade: o costume existia antes daquelas pessoas e foi aprendido.'
+      - 'Coerção: quem não o segue é criticado, mesmo sem nenhuma lei.'
+      - 'Generalidade: ele é partilhado pelo grupo.'
+      - As três características estão presentes. É um fato social, ainda que a tristeza de cada um seja pessoal.
+misconceptions:
+  comum-igual-social: Chama de fato social tudo o que é frequente nas pessoas
+  sem-pressao-sentida: Conclui que não há coerção porque a pessoa não a sente
+  so-lei: Reconhece coerção apenas quando existe lei ou punição formal
+items:
+  qual-e:
+    prompt: Qual das situações é um fato social no sentido de Durkheim?
+    options:
+      roupa: Usar traje formal em uma audiência porque é o que se espera
+      sono: Sentir sono depois de muitas horas sem dormir
+      sonho: Sonhar com um lugar da infância
+      reflexo: Piscar quando algo se aproxima dos olhos
+    solution: |-
+      O traje segue uma regra aprendida, anterior à pessoa, e quem a ignora sofre reprovação. Sono e reflexo são comuns a todos, mas biológicos. O sonho é uma experiência individual.
+  grupo-de-mensagens:
+    prompt: |-
+      Em uma turma, todos respondem às mensagens do grupo em poucos minutos. Uma aluna diz que faz isso "porque quer". Quando passa um dia sem responder, recebe cobranças e ironias. Como Durkheim interpretaria a situação?
+    options:
+      coercao: A norma já exercia pressão, que só se tornou visível quando ela deixou de cumpri-la
+      vontade: Não havia norma, pois a aluna agia por vontade própria
+      lei: Não há coerção, pois nenhuma regra da escola obriga a responder
+      biologia: A resposta rápida decorre de uma necessidade natural de convivência
+    solution: |-
+      Quem se conforma a uma norma quase não sente sua força e pode crer que age só por escolha. A coerção se revela na resistência. A sanção não precisa ser legal: cobranças e ironias também são sanções.

@@ -1,0 +1,63 @@
+format: '1.0'
+id: mat.funcao.afim
+area: matematica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 14
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [modelar, comparar]
+relevance: { enem: { value: 0.9, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.3, basis: editorial } }
+matrix: [enem.mt.H19, enem.mt.H20, enem.mt.H21]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: vela, level: enem }]
+misconceptions: [{ id: proporcional, repair: intuicao }, { id: ignora-fixo, repair: intuicao }]
+items:
+  - id: corrida
+    family: achar-x
+    objective: modelar
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { a: { from: 4, to: 8, step: 1, format: brl }, c: { in: [2, 2.5, 3], format: brl }, x: { from: 6, to: 20, step: 2 } }
+    let: { t: { value: a + c * x, format: brl }, v: { value: c * x, format: brl } }
+    answer: (t - a) / c
+    bounds: [5, 25]
+    wrong: [{ value: t / c, misconception: ignora-fixo }]
+  - id: caixa-dagua
+    family: dois-pontos
+    objective: modelar
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 3
+    params: { b: { from: 20, to: 80, step: 10 }, m: { in: [5, 8, 12] }, p: { in: [2, 3] }, q: { in: [5, 6] }, r: { in: [10, 12] } }
+    let: { yp: b + m*p, yq: b + m*q, dif: yq - yp, dt: q - p }
+    answer: b + m * r
+    bounds: [50, 300]
+    wrong: [{ value: yp / p * r, misconception: proporcional }]
+  - id: dois-planos
+    family: ponto-de-encontro
+    objective: comparar
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { a: { from: 20, to: 50, step: 10, format: brl }, extra: { from: 1, to: 3, step: 1 }, y: { in: [20, 30, 40, 60] }, n: { in: [1, 2], format: brl } }
+    let: { m: { value: n + extra / 2, format: brl }, b: { value: a + extra / 2 * y, format: brl }, fixo: { value: b - a, format: brl }, porhora: { value: m - n, format: brl } }
+    answer: (b - a) / (m - n)
+    bounds: [10, 100]
+    wrong: [{ value: (b - a) / m }]
+  - id: escala-inventada
+    family: ponto-fixo
+    objective: comparar
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 4
+    params: { a: { in: [-40, -30, -20, 10, 20, 30] }, b: { in: [60, 80, 90, 140, 170, 180, 220] } }
+    where: [b - a != 100, 'mod(100 * a, abs(100 - b + a)) == 0', 'abs(100 * a / (100 - b + a)) <= 200']
+    let: { k: (b - a) / 100, um: 1 - k }
+    answer: 100 * a / (100 - b + a)
+    bounds: [-200, 200]
+sources: [inep-matriz]

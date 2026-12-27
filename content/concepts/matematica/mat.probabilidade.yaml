@@ -1,0 +1,73 @@
+format: '1.0'
+id: mat.probabilidade
+area: matematica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 15
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [compostos, condicional]
+relevance: { enem: { value: 0.85, basis: editorial }, fuvest: { value: 0.7, basis: editorial }, ita: { value: 0.6, basis: editorial } }
+matrix: [enem.mt.H28, enem.mt.H29, enem.mt.H30]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: moedas, level: enem }]
+misconceptions: [{ id: com-reposicao, repair: preciso }, { id: soma-falhas, repair: preciso }, { id: condicional-invertida, repair: intuicao }]
+items:
+  - id: duas-bolas
+    family: sem-reposicao
+    objective: compostos
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { r: { from: 3, to: 7, step: 1 }, b: { from: 3, to: 6, step: 1 } }
+    let: { n: r + b, r1: r - 1, n1: r + b - 1 }
+    answer: 100 * r * (r - 1) / ((r + b) * (r + b - 1))
+    decimals: 1
+    rounded: true
+    unit: percent
+    bounds: [5, 60]
+    wrong: [{ value: 100 * r^2 / (r + b)^2, misconception: com-reposicao }]
+  - id: sensores
+    family: pelo-menos-um
+    objective: compostos
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 3
+    params: { p: { in: [5, 10, 20, 30, 40] } }
+    let: { ambos: p^2 / 100 }
+    answer: 100 - p^2 / 100
+    decimals: 2
+    unit: percent
+    bounds: [80, 100]
+    wrong: [{ value: 100 - 2 * p, misconception: soma-falhas }]
+  - id: teste-medico
+    family: bayes-com-frequencias
+    objective: condicional
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 5
+    params: { p: { in: [1, 2, 5] }, s: { in: [80, 90] }, f: { in: [5, 10] } }
+    let: { doentes: 100 * p, sadios: 10000 - 100 * p, vp: p * s, fp: (100 - p) * f, pos: p * s + (100 - p) * f }
+    answer: 100 * vp / pos
+    decimals: 1
+    rounded: true
+    unit: percent
+    bounds: [5, 60]
+    wrong: [{ value: s, misconception: condicional-invertida }]
+  - id: jogo-alternado
+    family: jogo-sem-fim
+    objective: condicional
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 5
+    params: { k: { from: 3, to: 10, step: 1 } }
+    let: { u: k - 1, den: 2 * k - 1 }
+    answer: 100 * k / (2 * k - 1)
+    decimals: 1
+    rounded: true
+    unit: percent
+    bounds: [50, 70]
+sources: [inep-matriz]

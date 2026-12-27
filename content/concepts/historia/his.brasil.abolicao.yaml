@@ -1,0 +1,59 @@
+format: '1.0'
+id: his.brasil.abolicao
+area: historia
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 14
+objectives: [processo, documento]
+relevance: { enem: { value: 0.8, basis: editorial }, fuvest: { value: 0.7, basis: editorial } }
+matrix: [enem.ch.H1, enem.ch.H11, enem.ch.H22]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: ler-lei, level: enem }]
+misconceptions: [{ id: ato-unico, repair: intuicao }, { id: liberdade-imediata, repair: preciso }, { id: silencio-como-prova, repair: preciso }]
+passages:
+  ventre-livre:
+    lang: pt-BR
+    source: lei-2040-1871
+    text: |-
+      Art. 1º Os filhos de mulher escrava que nascerem no Imperio desde a data desta lei, serão considerados de condição livre. § 1º [...] Chegando o filho da escrava a esta idade [oito annos completos], o senhor da mãi terá opção, ou de receber do Estado a indemnização de 600$000, ou de utilisar-se dos serviços do menor até a idade de 21 annos completos.
+  aurea:
+    lang: pt-BR
+    source: lei-3353-1888
+    text: |-
+      Art. 1º É declarada extincta desde a data d'esta Lei, a escravidão no Brazil. Art. 2º Revogam-se as disposições em contrário.
+items:
+  - id: ventre-livre
+    family: ler-documento-legal
+    objective: documento
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 3
+    passage: ventre-livre
+    options: [{ id: limites, correct: true }, { id: plena, misconception: liberdade-imediata }, { id: maes, misconception: liberdade-imediata }, { id: ruptura, misconception: ato-unico }]
+  - id: ingles-ver
+    family: lei-e-aplicacao
+    objective: processo
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    options: [{ id: repressao, correct: true }, { id: sem-lei }, { id: fim, misconception: ato-unico }, { id: demanda }]
+  - id: aurea-silencio
+    family: limites-da-fonte
+    objective: documento
+    level: fuvest
+    context: unfamiliar
+    type: choice
+    minutes: 4
+    passage: aurea
+    options: [{ id: texto, correct: true }, { id: consenso, misconception: silencio-como-prova }, { id: concessao, misconception: ato-unico }, { id: integracao, misconception: silencio-como-prova }]
+  - id: explicar-1888
+    family: explicar-processo
+    objective: processo
+    level: fuvest
+    context: familiar
+    type: open
+    minutes: 8
+    rubric: [gradual, sujeitos, relacao]
+sources: [lei-2040-1871, lei-3353-1888, an-abolicao]

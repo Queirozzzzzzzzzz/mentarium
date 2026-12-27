@@ -1,0 +1,40 @@
+matches: "7115af2efcac"
+title: False friends in Spanish
+objectives:
+  contexto: Use context to understand words that look like Portuguese ones but mean something else
+explanations:
+  intuicao: |-
+    Spanish and Portuguese are so close that a Portuguese speaker's brain fills in the meaning by itself. It almost always works. When the sentence sounds strange with the Portuguese meaning, suspect the word, not the sentence.
+  preciso: |-
+    **False friends** have a similar form and a different meaning. Some cases, compared with Portuguese: *apellido* is a surname, while "apelido" is a nickname. *Exquisito* is something of exceptional quality, delicious, while "esquisito" is strange. *Largo* is long, while "largo" is wide. *Rato* is a short stretch of time, while "rato" is a mouse. *Vaso* is a container, such as a drinking glass, while "vaso" is often a vase.
+    To check, try both meanings in the whole sentence and keep the one that fits the other clues.
+examples:
+  rato:
+    prompt: What does "Espérame un rato, el camino es largo" mean?
+    steps:
+      - 'With the Portuguese meanings, the sentence would be about a mouse and a wide road. Waiting "a mouse" makes no sense.'
+      - '"Espérame" asks someone to wait, so "un rato" must be a length of time.'
+      - '"Largo", said of a road that explains the wait, refers to length.'
+      - 'Meaning: "Wait for me a little, the road is long."'
+misconceptions:
+  parecido-igual: Gives the Spanish word the meaning of the similar Portuguese word
+items:
+  jantar:
+    prompt: What does the text say about the food?
+    hint: Which meaning fits the way people reacted?
+    options:
+      deliciosa: It was delicious
+      estranha: It was strange
+      demorada: It took a long time to be ready
+      pouca: There was not enough for everyone
+    solution: |-
+      "Exquisita" indicates exceptional quality. The context confirms it: the brother had two more helpings, and everyone congratulated the cook. With the meaning of the Portuguese "esquisita", strange, these reactions would make no sense.
+  formulario:
+    prompt: 'A form in Spanish has the fields "Nombre" and "Apellido". A candidate called Júlia Ramos, known as Juju, should write in the second field'
+    options:
+      sobrenome: Ramos
+      apelido: Juju
+      endereco: the street where she lives
+      profissao: the job she does
+    solution: |-
+      "Apellido" is the family name, that is, the surname. "Juju" is a nickname, which in Portuguese is "apelido", a similar word with a different meaning.

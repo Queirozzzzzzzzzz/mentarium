@@ -1,0 +1,55 @@
+format: '1.0'
+id: bio.ecologia.energia
+area: biologia
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 13
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [fluxo, piramides]
+relevance: { enem: { value: 0.8, basis: editorial }, fuvest: { value: 0.6, basis: editorial } }
+matrix: [enem.cn.H9]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: gaviao, level: enem }]
+misconceptions: [{ id: um-nivel-a-menos, repair: intuicao }, { id: energia-cicla, repair: preciso }, { id: biomassa-energia, repair: preciso }]
+items:
+  - id: dois-niveis
+    family: transferencia-entre-niveis
+    objective: fluxo
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { E: { in: [10000, 20000, 40000], unit: kcal }, e: { in: [5, 10, 20] } }
+    let: { primeiro: { value: E * e / 100, unit: kcal } }
+    answer: E * (e / 100)^2
+    unit: kcal
+    bounds: [20, 2000]
+    wrong: [{ value: E * e / 100, misconception: um-nivel-a-menos }]
+  - id: terrario
+    family: energia-e-materia
+    objective: fluxo
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    options: [{ id: calor, correct: true }, { id: recicla, misconception: energia-cicla }, { id: nada, misconception: energia-cicla }, { id: nutrientes }]
+  - id: oceano
+    family: piramide-invertida
+    objective: piramides
+    level: fuvest
+    context: unfamiliar
+    type: choice
+    minutes: 4
+    options: [{ id: renovacao, correct: true }, { id: energia-invertida, misconception: biomassa-energia }, { id: cria-energia, misconception: energia-cicla }, { id: erro, misconception: biomassa-energia }]
+  - id: dieta
+    family: alimento-por-area
+    objective: piramides
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 4
+    params: { n: { in: [20, 30, 50] }, e: { in: [5, 10, 20] } }
+    let: { vezes: 100 / e }
+    answer: n * 100 / e
+    bounds: [100, 1000]
+sources: [openstax-ecossistemas]

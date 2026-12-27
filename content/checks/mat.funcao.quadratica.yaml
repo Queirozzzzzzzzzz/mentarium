@@ -1,0 +1,11 @@
+content: '2ea99bd76ed7'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  receita-maxima: [10, 10]
+  arco: [6.4, 1.8]
+  sem-raizes: [4, 6]
+  minimo-com-vinculo: [16, 100]

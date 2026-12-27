@@ -1,0 +1,30 @@
+format: '1.0'
+id: soc.fato-social
+area: sociologia
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 11
+objectives: [reconhecer, analisar]
+relevance: { enem: { value: 0.6, basis: editorial }, fuvest: { value: 0.2, basis: editorial } }
+matrix: [enem.ch.H1, enem.ch.H23]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: luto, level: enem }]
+misconceptions: [{ id: comum-igual-social, repair: preciso }, { id: sem-pressao-sentida, repair: intuicao }, { id: so-lei, repair: preciso }]
+items:
+  - id: qual-e
+    family: classificar-exemplo
+    objective: reconhecer
+    level: enem
+    context: familiar
+    type: choice
+    minutes: 2
+    options: [{ id: roupa, correct: true }, { id: sono, misconception: comum-igual-social }, { id: sonho, misconception: comum-igual-social }, { id: reflexo, misconception: comum-igual-social }]
+  - id: grupo-de-mensagens
+    family: analisar-situacao
+    objective: analisar
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 3
+    options: [{ id: coercao, correct: true }, { id: vontade, misconception: sem-pressao-sentida }, { id: lei, misconception: so-lei }, { id: biologia }]
+sources: [durkheim-regles]

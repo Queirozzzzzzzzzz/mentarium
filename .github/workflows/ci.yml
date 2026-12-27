@@ -35,22 +35,30 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: gradle
-      # A throwaway key for test builds, kept so that a newer test APK installs over an older one.
+      # Test builds always use the same key, so that a newer test APK installs over an older one and keeps its data.
+      # The key is an encrypted secret of the repository. Forks do not receive it and use a throwaway key.
       # The key for Google Play will never be stored here.
-      - id: debug-key
-        uses: actions/cache@v6
-        with:
-          path: ~/.android/debug.keystore
-          key: android-debug-key-v1
-      - if: steps.debug-key.outputs.cache-hit != 'true'
+      - env:
+          DEBUG_KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
         run: |
           mkdir -p ~/.android && rm -f ~/.android/debug.keystore
+          if [ -n "$DEBUG_KEYSTORE" ]; then
+            echo "$DEBUG_KEYSTORE" | base64 -d > ~/.android/debug.keystore
+            echo "EXPECTED_CERTIFICATE=7c90f279815e694f40ed9445f83d207129a6a86929536bd3db2ff678c6f37d96" >> "$GITHUB_ENV"
+            exit 0
+          fi
           keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -dname "CN=Android Debug,O=Android,C=US" -keyalg RSA -keysize 2048 -validity 10000
       - run: npm ci
       - run: npm run build:android
       - run: ./gradlew assembleDebug lintDebug --console=plain
         working-directory: android
       - run: mkdir apk && cp android/app/build/outputs/apk/debug/app-debug.apk apk/mentarium-debug.apk && sha256sum apk/mentarium-debug.apk
+      # The fingerprint of the certificate is public. A different one would stop updates from installing.
+      - if: env.EXPECTED_CERTIFICATE != ''
+        run: |
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          "$signer" verify --print-certs apk/mentarium-debug.apk | tee certs.txt
+          grep -q "SHA-256 digest: $EXPECTED_CERTIFICATE" certs.txt
       - uses: actions/upload-artifact@v7
         with:
           name: mentarium-debug-apk

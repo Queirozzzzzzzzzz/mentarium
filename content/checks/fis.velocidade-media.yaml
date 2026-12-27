@@ -1,0 +1,11 @@
+content: '3f7cc82a0031'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  viagem-com-parada: [40, 50]
+  cameras: [105, 84]
+  metades: [72.0, 60.0]
+  drone: [300, 270]

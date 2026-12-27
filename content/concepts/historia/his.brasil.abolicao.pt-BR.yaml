@@ -1,0 +1,60 @@
+title: Abolição da escravidão no Brasil
+objectives:
+  processo: Explicar a abolição como processo, com vários grupos e pressões
+  documento: Ler leis da época distinguindo o que dizem do que não permitem concluir
+explanations:
+  intuicao: |-
+    A Lei Áurea foi o último passo de um caminho longo, e não um gesto isolado. Antes dela houve leis que não eram cumpridas, leis que libertavam aos poucos e muita pressão: de associações abolicionistas, de outros países e, sobretudo, das próprias pessoas escravizadas, que resistiam e fugiam.
+  preciso: |-
+    Em 1831, uma lei declarou livres os africanos que entrassem no país, mas o tráfico continuou por falta de repressão efetiva. Em 1850, a Lei Eusébio de Queirós voltou a reprimi-lo, sob pressão britânica. Em 1871, a Lei do Ventre Livre deu condição livre aos filhos de mulheres escravizadas, com restrições. Em 1885, a Lei dos Sexagenários libertou pessoas idosas, também com obrigações. Em 1888, a escravidão foi extinta.
+    Ao ler uma lei, separe três perguntas: o que o texto determina, a quem beneficia e se foi cumprido. A terceira exige outras fontes.
+examples:
+  ler-lei:
+    prompt: 'Uma lei de 1885 deu liberdade a pessoas escravizadas de 60 anos ou mais, mas as obrigou a prestar serviços por mais três anos, sem passar dos 65. O que isso mostra sobre a abolição?'
+    steps:
+      - 'Identifique o que a lei concede: liberdade a partir dos 60 anos.'
+      - 'Procure a condição: os serviços obrigatórios, tratados como indenização ao senhor.'
+      - 'Pergunte quem é protegido: a lei preserva, por algum tempo, o interesse do proprietário.'
+      - 'Conclua no limite do texto: a mudança foi gradual e negociada em favor dos senhores. Quantas pessoas ela alcançou é algo que a lei, sozinha, não informa.'
+misconceptions:
+  ato-unico: Vê a abolição como um ato único, sem processo nem conflitos
+  liberdade-imediata: Supõe que as leis graduais davam liberdade plena e imediata
+  silencio-como-prova: Trata o que o documento não diz como se fosse uma afirmação
+items:
+  ventre-livre:
+    prompt: O trecho pertence à Lei do Ventre Livre, de 1871. O que ele revela sobre o caminho da abolição?
+    options:
+      limites: A liberdade foi reconhecida, mas com garantias aos senhores, que podiam explorar o trabalho dos jovens
+      plena: As crianças nascidas a partir de então passaram a viver sem nenhuma obrigação com os senhores
+      maes: As mães dessas crianças também foram libertadas, para poder criá-las
+      ruptura: O Estado rompeu com os senhores e lhes negou qualquer compensação
+    solution: |-
+      O texto declara as crianças livres, mas dá ao senhor uma escolha: receber dinheiro do Estado ou usar os serviços do menor até os 21 anos. A liberdade veio acompanhada de proteção aos interesses dos proprietários. Nada no trecho liberta as mães.
+  ingles-ver:
+    prompt: |-
+      A lei de 1831 declarava livres os africanos escravizados que entrassem no Brasil. Mesmo assim, o tráfico cresceu nos anos seguintes, e a lei ficou conhecida como "lei para inglês ver". Que fato histórico ajuda a entender a expressão?
+    options:
+      repressao: A lei atendia a uma pressão externa, mas as autoridades não a faziam cumprir
+      sem-lei: A lei valia só para navios ingleses, e os demais podiam traficar
+      fim: A lei acabou com a escravidão, mas a notícia não chegou ao interior
+      demanda: A lavoura de café já não precisava de trabalhadores escravizados
+    solution: |-
+      A expressão ironiza uma norma feita para ser mostrada, não cumprida. Havia acordos e pressão da Inglaterra contra o tráfico, mas faltou repressão efetiva, e a lavoura de café aumentava a procura por trabalhadores escravizados.
+  aurea-silencio:
+    prompt: O trecho traz os dois artigos da Lei Áurea. Que conclusão se apoia **somente** nesse texto?
+    options:
+      texto: A lei extinguiu a escravidão de imediato e não previu nenhuma medida para a vida dos libertos
+      consenso: A sociedade estava de acordo, já que a lei não registra opositores
+      concessao: A abolição se deveu à vontade pessoal da princesa Isabel
+      integracao: Os libertos foram integrados ao trabalho assalariado, pois a lei não cita obstáculos
+    solution: |-
+      Os dois artigos permitem ver o que foi determinado e notar a ausência de medidas sobre terra, trabalho ou educação. O texto não informa se houve oposição, por que a lei foi aprovada nem o que aconteceu depois. Para isso são necessárias outras fontes.
+  explicar-1888:
+    prompt: |-
+      Em até dez linhas, explique por que é insuficiente dizer que "a escravidão no Brasil acabou porque a princesa Isabel assinou a Lei Áurea".
+    rubric:
+      gradual: Situa a lei de 1888 em um processo, com pelo menos uma medida anterior correta
+      sujeitos: Menciona a ação de pessoas escravizadas ou do movimento abolicionista
+      relacao: Relaciona esses fatores à aprovação da lei, em vez de apenas listá-los
+    solution: |-
+      Uma boa resposta reconhece que a assinatura foi o ato final e explica o que a tornou possível. Por exemplo: leis anteriores, como a de 1871, já haviam restringido a escravidão. Na década de 1880, fugas em massa causavam prejuízo aos fazendeiros, e muitos passaram a libertar trabalhadores. O movimento abolicionista crescia nas cidades. Essas pressões levaram o tema de volta ao Parlamento, que aprovou a lei assinada em 13 de maio.

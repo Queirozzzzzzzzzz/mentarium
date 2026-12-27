@@ -1,0 +1,42 @@
+matches: "9486fdef73ad"
+title: Map scale
+objectives:
+  medir: Convert map measurements into real distances and areas
+  comparar: Compare scales and choose the right one for each purpose
+explanations:
+  intuicao: |-
+    The scale says how many times reality has been shrunk. At 1:[[50000]], each centimetre on paper stands for 50 thousand centimetres on the ground. The **less** you shrink, the more detail fits. That is why 1:[[10000]] is a **larger** scale than 1:[[1000000]], although the number after the colon is smaller.
+  preciso: |-
+    The numerical scale is the ratio \(E = \frac{d}{D}\) between the distance on the map and the real distance, in the same unit. So \(D = d \cdot S\) for a scale \(1:S\). Since 1 km has 100 thousand centimetres, divide centimetres by 100 thousand to get kilometres.
+    Areas change with the **square** of this factor, because both length and width are enlarged.
+examples:
+  trilha:
+    prompt: On a map at a scale of 1:[[50000]], a trail measures 7 cm. What is its real length in kilometres?
+    steps:
+      - 'Each centimetre stands for 50 thousand centimetres, that is, 500 metres.'
+      - 'Multiply: \(7 \cdot 500 = 3500\) metres.'
+      - 'Convert: that is \([[3.5]]\) km.'
+misconceptions:
+  conversao: Gets the conversion from centimetres to kilometres wrong
+  numero-maior: Thinks a larger number after the colon means more detail
+  area-linear: Applies to areas the factor that holds for distances
+items:
+  distancia:
+    prompt: On a map at a scale of 1:[[S]], the straight-line distance between two cities is [[d]]. What is the real distance, in kilometres?
+    hint: How many kilometres does each centimetre on the map stand for?
+    solution: The real distance is [[real]]. Since 1 km has 100 thousand centimetres, divide by 100 thousand.
+  qual-mapa:
+    prompt: |-
+      A city council needs a map, on an ordinary sheet of paper, that shows the streets, blocks and squares of a neighbourhood. Which scale is the most suitable?
+    options:
+      dez-mil: 1:[[10000]]
+      milhao: 1:[[1000000]]
+      cinco-milhoes: 1:[[5000000]]
+      tanto-faz: Any of them, because scale only changes the size of the paper
+    solution: |-
+      At 1:[[10000]], each centimetre stands for 100 metres, and a block is visible. At 1:[[1000000]], each centimetre stands for 10 kilometres, and the whole neighbourhood would become a dot. A smaller number after the colon means a larger scale and more detail.
+  area:
+    prompt: On a map at a scale of 1:[[S]], a forest reserve covers [[a]]. What is the real area of the reserve, in square kilometres?
+    hint: What is the real area of a small square with sides of 1 cm?
+    solution: |-
+      Each centimetre stands for [[lado]] km, so a square with sides of 1 cm stands for \([[lado]]^2 = [[quad]]\) square kilometres. Multiply by the area measured on the map.

@@ -1,0 +1,41 @@
+title: Escala cartográfica
+objectives:
+  medir: Converter medidas do mapa em distâncias e áreas reais
+  comparar: Comparar escalas e escolher a adequada a cada finalidade
+explanations:
+  intuicao: |-
+    A escala diz quantas vezes a realidade foi encolhida. Em 1:[[50000]], cada centímetro do papel representa 50 mil centímetros do terreno. Quanto **menos** se encolhe, mais detalhes cabem. Por isso 1:[[10000]] é uma escala **maior** que 1:[[1000000]], embora o número depois dos dois-pontos seja menor.
+  preciso: |-
+    A escala numérica é a razão \(E = \frac{d}{D}\), entre a distância no mapa e a distância real, na mesma unidade. Então \(D = d \cdot S\) para uma escala \(1:S\). Como 1 km tem 100 mil centímetros, divida os centímetros por 100 mil para obter quilômetros.
+    Áreas mudam com o **quadrado** desse fator, porque comprimento e largura são ampliados.
+examples:
+  trilha:
+    prompt: Em um mapa na escala 1:[[50000]], uma trilha mede 7 cm. Qual é seu comprimento real em quilômetros?
+    steps:
+      - 'Cada centímetro representa 50 mil centímetros, isto é, 500 metros.'
+      - 'Multiplique: \(7 \cdot 500 = 3500\) metros.'
+      - 'Converta: são \([[3.5]]\) km.'
+misconceptions:
+  conversao: Erra a conversão de centímetros para quilômetros
+  numero-maior: Pensa que o número maior depois dos dois-pontos indica mais detalhe
+  area-linear: Aplica a áreas o fator que vale para distâncias
+items:
+  distancia:
+    prompt: Em um mapa na escala 1:[[S]], a distância em linha reta entre duas cidades é de [[d]]. Qual é a distância real, em quilômetros?
+    hint: Quantos quilômetros cada centímetro do mapa representa?
+    solution: A distância real é [[real]]. Como 1 km tem 100 mil centímetros, divida por 100 mil.
+  qual-mapa:
+    prompt: |-
+      Uma prefeitura precisa de um mapa, em uma folha comum, que mostre ruas, quadras e praças de um bairro. Qual escala é a mais adequada?
+    options:
+      dez-mil: 1:[[10000]]
+      milhao: 1:[[1000000]]
+      cinco-milhoes: 1:[[5000000]]
+      tanto-faz: Qualquer uma, pois a escala só altera o tamanho do papel
+    solution: |-
+      Em 1:[[10000]], cada centímetro representa 100 metros, e uma quadra é visível. Em 1:[[1000000]], cada centímetro representa 10 quilômetros, e o bairro inteiro viraria um ponto. Um número menor depois dos dois-pontos significa escala maior e mais detalhe.
+  area:
+    prompt: Em um mapa na escala 1:[[S]], uma reserva florestal ocupa [[a]]. Qual é a área real da reserva, em quilômetros quadrados?
+    hint: Qual é a área real de um quadradinho de 1 cm de lado?
+    solution: |-
+      Cada centímetro representa [[lado]] km, então um quadrado de 1 cm de lado representa \([[lado]]^2 = [[quad]]\) quilômetro quadrado. Multiplique pela área medida no mapa.

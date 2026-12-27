@@ -1,0 +1,44 @@
+title: Contratualismo em Hobbes, Locke e Rousseau
+objectives:
+  comparar: Distinguir por que cada autor justifica o Estado
+  aplicar: Usar as três teorias para analisar uma situação política
+explanations:
+  intuicao: |-
+    Os contratualistas fazem um experimento mental: imagine a vida sem Estado. Que problema aparece? A resposta define para que serve o governo. Se o problema é a violência, o governo existe para dar segurança. Se é a falta de um juiz imparcial, existe para proteger direitos. Se é a dependência entre desiguais, existe para que todos decidam juntos.
+    O contrato é uma justificativa, não o relato de uma reunião que de fato ocorreu.
+  preciso: |-
+    Para **Hobbes**, sem um poder comum vive-se em guerra de todos contra todos. As pessoas cedem seu direito a um soberano forte em troca de segurança.
+    Para **Locke**, já existem direitos naturais à vida, à liberdade e à propriedade. O governo é instituído para preservá-los e perde a legitimidade quando os viola.
+    Para **Rousseau**, cada um se põe sob a direção da **vontade geral**. O povo é soberano, e obedecer à lei que ele mesmo se dá é ser livre.
+examples:
+  identificar:
+    prompt: 'Um texto afirma: "Cada um de nós põe sua pessoa e todo o seu poder sob a direção suprema da vontade geral". De qual dos três autores é a ideia?'
+    steps:
+      - 'Procure a expressão central: "vontade geral".'
+      - Ela não é a vontade de um soberano separado do povo, como em Hobbes.
+      - Também não se trata apenas de proteger direitos anteriores ao Estado, como em Locke.
+      - A soberania do povo reunido é a marca de Rousseau.
+misconceptions:
+  fato-historico: Entende o contrato social como um acontecimento histórico datado
+  todos-iguais: Atribui a mesma justificativa do Estado aos três autores
+items:
+  por-que-pactuar:
+    prompt: |-
+      Um filósofo sustenta que, sem um poder comum que todos temam, as pessoas vivem em guerra de cada um contra todos, e por isso aceitam obedecer a um soberano. Que ideia está em jogo?
+    options:
+      hobbes: A de Hobbes, para quem o Estado se justifica pela segurança
+      locke: A de Locke, para quem o Estado se justifica pela proteção de direitos naturais
+      rousseau: A de Rousseau, para quem a lei legítima expressa a vontade geral
+      historia: A descrição de um tratado de paz que deu origem aos Estados europeus
+    solution: |-
+      A guerra de todos contra todos e o soberano que impõe respeito são centrais em Hobbes. O argumento não narra um fato histórico: mostra o que haveria sem o poder comum, para justificar a obediência.
+  governo-viola:
+    prompt: |-
+      Um governo eleito passa a tomar bens de cidadãos sem lei nem julgamento. Um grupo alega que, por isso, o governo perdeu a legitimidade, pois foi criado justamente para proteger direitos que as pessoas já tinham. Em que teoria esse argumento se apoia mais diretamente?
+    options:
+      locke: Na de Locke
+      hobbes: Na de Hobbes
+      rousseau: Na de Rousseau
+      nenhum: Em nenhuma, porque os três defendem obediência incondicional
+    solution: |-
+      O grupo supõe que os direitos existem antes do governo e que protegê-los é a finalidade dele. É a posição de Locke. Em Hobbes, resistir ao soberano traria de volta a guerra. Em Rousseau, o argumento central seria a vontade geral, e não a preservação de direitos anteriores ao pacto.

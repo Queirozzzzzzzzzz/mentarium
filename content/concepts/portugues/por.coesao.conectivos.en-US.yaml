@@ -1,0 +1,62 @@
+matches: "0f2ffeee3c42"
+title: Connectives and relations between ideas
+objectives:
+  relacao: Identify the relation a connective establishes and its effect on the argument
+  reescrita: Rewrite sentences keeping their meaning and recognize connectives with several values
+explanations:
+  intuicao: |-
+    A connective is a road sign: it warns the reader whether a cause, a consequence, a contrast or a condition is coming. To find the relation, forget the sign for a moment and compare the two ideas. Does one explain the other? Does one go against what the other led you to expect? Only then choose the word.
+  preciso: |-
+    **Mas** and **embora** both link contrasting ideas, with different effects. What comes after "mas" stands out. What comes after "embora" is admitted but loses force. The verb changes too: "embora" requires the subjunctive.
+    Many connectives have more than one value. "Como" can express cause, comparison or conformity, and "desde que" can express condition or time. The context decides.
+examples:
+  trocar:
+    prompt: 'Rewrite with "embora", without changing the meaning: "O remédio é amargo, mas funciona."'
+    steps:
+      - 'Relation: contrast between being bitter ("amargo") and working ("funciona").'
+      - 'Emphasis: the sentence highlights "funciona", which comes after "mas".'
+      - 'So "embora" must introduce the other idea, the one that loses force: "amargo".'
+      - '"Embora seja amargo, o remédio funciona." The verb moved to the subjunctive.'
+misconceptions:
+  sinonimos-soltos: Swaps connectives without checking the relation or emphasis each one creates
+  decorar-palavra: Gives each connective a single value, without looking at the context
+items:
+  apesar:
+    prompt: 'Which word completes the sentence coherently? "___ a cidade tenha ampliado as ciclovias, o número de ciclistas quase não mudou."'
+    hint: Was the second fact what you would expect after the first?
+    options:
+      embora: Embora
+      porque: Porque
+      portanto: Portanto
+      caso: Caso
+    solution: |-
+      More cycle lanes would lead us to expect more cyclists, and that did not happen. The relation is a contrast with an expectation. "Embora" expresses this relation and goes with the subjunctive "tenha".
+  ordem-e-peso:
+    prompt: |-
+      Two reports on the same candidate: (1) "Ela tem pouca experiência, mas aprende rápido." (2) "Ela aprende rápido, mas tem pouca experiência." Which one tends to count against hiring her?
+    options:
+      segunda: Report 2, because the idea after "mas" is the one that guides the conclusion
+      iguais: Neither, because the information is exactly the same
+      primeira: Report 1, because it starts with a negative point
+      nenhuma: Both, because "mas" always introduces a criticism
+    solution: |-
+      The information is the same, but the direction changes. What comes after "mas" prevails in the conclusion: in 1, how quickly she learns. In 2, her lack of experience.
+  reescrever:
+    prompt: 'Which version keeps the meaning of "O filme foi mal recebido pela crítica, mas atraiu um público enorme"?'
+    options:
+      ainda-que: Ainda que tenha sido mal recebido pela crítica, o filme atraiu um público enorme.
+      ja-que: Já que foi mal recebido pela crítica, o filme atraiu um público enorme.
+      desde-que: Desde que fosse mal recebido pela crítica, o filme atrairia um público enorme.
+      de-modo-que: O filme foi mal recebido pela crítica, de modo que atraiu um público enorme.
+    solution: |-
+      "Ainda que" preserves the contrast and keeps the emphasis on the film's popular success. "Já que" would create a cause, "desde que" a condition, and "de modo que" a consequence.
+  como-dois-valores:
+    prompt: 'In "Como a ponte estava interditada, os moradores atravessaram o rio de barco", the word "como" expresses'
+    hint: Replace "como" with another expression and see whether the meaning stays the same.
+    options:
+      causa: cause, and is equivalent to "já que"
+      comparacao: comparison, and is equivalent to "tal qual"
+      conformidade: conformity, and is equivalent to "de acordo com o que"
+      conclusao: conclusion, and is equivalent to "portanto"
+    solution: |-
+      The closed bridge is the reason for crossing by boat, and "já que" replaces "como" without changing the meaning. In other sentences the same word would have another value: "nada como um peixe" is comparison, and "fiz como você pediu" is conformity.

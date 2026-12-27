@@ -1,0 +1,54 @@
+title: Energia nos ecossistemas
+objectives:
+  fluxo: Acompanhar a energia ao longo dos níveis tróficos e distingui-la da matéria
+  piramides: Interpretar pirâmides de energia e de biomassa
+explanations:
+  intuicao: |-
+    Um animal não guarda tudo o que come. Boa parte da energia é usada para viver e se dispersa como calor, e parte do alimento nem chega a ser aproveitada. Só o que vira corpo fica disponível para o próximo nível. A cada nível, sobra uma fração da fração anterior.
+  preciso: |-
+    A energia entra em geral como luz, passa pelos produtores e consumidores e sai como calor: é um **fluxo** em um só sentido. Os nutrientes, ao contrário, **circulam**, porque os decompositores os devolvem ao ambiente.
+    A fração transferida entre níveis varia. O valor de 10% é uma aproximação comum, não uma lei. A pirâmide de energia mede o fluxo durante certo período, e por isso nunca se inverte. A de biomassa mostra a massa presente em um instante e pode se inverter.
+examples:
+  gaviao:
+    prompt: Em uma cadeia capim → gafanhoto → sapo → gavião, supõe-se que cada nível aproveite 10% da energia do anterior. Que fração da energia do capim chega ao gavião?
+    steps:
+      - 'Conte as passagens, não os seres vivos: capim para gafanhoto, gafanhoto para sapo, sapo para gavião. São três.'
+      - 'Em cada passagem resta \(\frac{1}{10}\).'
+      - 'Multiplique: \(\frac{1}{10} \cdot \frac{1}{10} \cdot \frac{1}{10} = \frac{1}{1000}\).'
+      - Com tão pouca energia no topo, cadeias muito longas não se sustentam.
+misconceptions:
+  um-nivel-a-menos: Para o cálculo um nível antes do que foi pedido
+  energia-cicla: Acredita que a energia é reciclada como os nutrientes
+  biomassa-energia: Confunde a massa presente em um instante com a energia que flui ao longo do tempo
+items:
+  dois-niveis:
+    prompt: |-
+      Em um ecossistema, os produtores disponibilizam [[E]] por metro quadrado ao ano. Suponha que cada nível trófico incorpore [[e]]% da energia do nível anterior. Quanta energia, por metro quadrado ao ano, é incorporada pelos consumidores **secundários**?
+    hint: Quantas passagens há entre os produtores e esses consumidores?
+    solution: Os consumidores primários incorporam [[primeiro]]. Os secundários incorporam [[e]]% desse valor.
+  terrario:
+    prompt: |-
+      Um terrário de vidro bem fechado, com plantas, pequenos animais e decompositores, pode funcionar por muito tempo sem receber água nem adubo. Se for guardado no escuro, porém, ele entra em colapso. Por quê?
+    options:
+      calor: A energia captada pelas plantas acaba dissipada como calor e precisa ser reposta pela luz
+      recicla: Sem luz, os decompositores deixam de devolver energia às plantas
+      nada: Sem luz, a energia fica retida nos animais e não volta às plantas
+      nutrientes: Sem luz, os nutrientes saem do terrário
+    solution: |-
+      A matéria circula dentro do vidro: a água e os nutrientes são reaproveitados. A energia não circula. Ela é usada pelos seres vivos e sai como calor, então o sistema depende de uma entrada constante de luz. Decompositores devolvem nutrientes às plantas, não energia.
+  oceano:
+    prompt: |-
+      Em certas regiões do mar, em um dado instante, a massa do fitoplâncton (produtor) é menor que a do zooplâncton que se alimenta dele. Como isso é possível?
+    options:
+      renovacao: O fitoplâncton se reproduz e é consumido muito depressa, e assim produz muita energia ao longo do tempo com pouca massa presente
+      energia-invertida: A energia incorporada por ano pelo zooplâncton é maior que a incorporada pelo fitoplâncton
+      cria-energia: O zooplâncton produz parte da energia de que precisa
+      erro: Não é possível, pois a massa dos produtores é sempre a maior
+    solution: |-
+      A pirâmide de biomassa retrata um instante, e a de energia, um período. O fitoplâncton se renova depressa: há pouco dele a cada momento, mas a produção ao longo do ano é grande. A pirâmide de biomassa fica invertida, e a de energia, não.
+  dieta:
+    prompt: |-
+      Certa área de plantação de grãos, usada para alimentar gado, fornece carne suficiente para suprir a energia de [[n]] pessoas. Suponha que o gado converta em carne [[e]]% da energia dos grãos e que as pessoas aproveitem igualmente bem os dois alimentos. Quantas pessoas a mesma área supriria se elas comessem os grãos diretamente?
+    hint: Que parte da energia dos grãos chegou às pessoas que comeram a carne?
+    solution: |-
+      A carne contém só [[e]]% da energia dos grãos. Os grãos, portanto, contêm [[vezes]] vezes a energia da carne e suprem um número de pessoas [[vezes]] vezes o de [[n]].

@@ -1,0 +1,69 @@
+format: '1.0'
+id: qui.estequiometria
+area: quimica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 16
+prerequisites: [{ id: qui.mol, level: enem }, { id: mat.razao, level: foundation }]
+objectives: [proporcao, limitante]
+relevance: { enem: { value: 0.7, basis: editorial }, fuvest: { value: 0.75, basis: editorial }, ita: { value: 0.8, basis: editorial } }
+matrix: [enem.cn.H17, enem.cn.H25]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: hidrogenio, level: enem }]
+misconceptions: [{ id: massa-por-mol, repair: intuicao }, { id: ignora-coeficiente, repair: preciso }, { id: usa-excesso, repair: intuicao }, { id: ignora-rendimento, repair: preciso }]
+items:
+  - id: metano
+    family: massa-a-massa
+    objective: proporcao
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { m: { in: [8, 16, 32, 48, 80], unit: g }, A: { in: [16], unit: g_mol }, B: { in: [44], unit: g_mol } }
+    let: { n: { value: m / A, unit: mol } }
+    answer: m / A * B
+    unit: g
+    bounds: [20, 250]
+    wrong: [{ value: m, misconception: massa-por-mol }]
+  - id: airbag
+    family: mol-a-mol
+    objective: proporcao
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 3
+    params: { m: { in: [65, 130, 195, 260], unit: g }, M: { in: [65], unit: g_mol } }
+    let: { n: { value: m / M, unit: mol } }
+    answer: 1.5 * m / M
+    decimals: 1
+    unit: mol
+    bounds: [1, 7]
+    wrong: [{ value: m / M, misconception: ignora-coeficiente }]
+  - id: amonia
+    family: reagente-limitante
+    objective: limitante
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 4
+    params: { a: { in: [4, 5, 6], unit: mol }, b: { in: [3, 6, 9], unit: mol }, M: { in: [17], unit: g_mol } }
+    let: { precisa: { value: b / 3, unit: mol }, n: { value: 2 * b / 3, unit: mol } }
+    answer: 2 * b / 3 * M
+    unit: g
+    bounds: [30, 110]
+    wrong: [{ value: 2 * a * M, misconception: usa-excesso }]
+  - id: minerio
+    family: pureza-e-rendimento
+    objective: limitante
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 5
+    uses: [mat.porcentagem.variacao]
+    params: { m: { in: [1000, 2000, 5000], unit: kg }, p: { in: [60, 80] }, y: { in: [75, 90] }, F: { in: [160], unit: g_mol }, E: { in: [56], unit: g_mol } }
+    let: { puro: { value: m * p / 100, unit: kg }, teorico: { value: m * p / 100 * 2 * E / F, unit: kg } }
+    answer: teorico * y / 100
+    unit: kg
+    bounds: [300, 2600]
+    wrong: [{ value: teorico, misconception: ignora-rendimento }]
+sources: [openstax-estequiometria]

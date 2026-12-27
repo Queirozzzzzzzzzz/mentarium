@@ -1,0 +1,52 @@
+matches: "ad5bfc8fab15"
+title: Divisibility and remainders
+objectives:
+  mdc-mmc: Use the greatest common divisor and the least common multiple
+  restos: Work with remainders and with the prime factors of large numbers
+explanations:
+  intuicao: |-
+    If you want to **split** different things into equal pieces, look for a common divisor. If you want to know when different cycles **coincide again**, look for a common multiple. The divisor is less than or equal to the given numbers, and the multiple is greater than or equal to them.
+    Remainders of powers repeat in cycles, like the days of the week. Find the cycle, and only the position within it matters.
+  preciso: |-
+    For positive \(a\) and \(b\), \(\text{gcd}(a, b) \cdot \text{lcm}(a, b) = a \cdot b\). The remainder of a product is the remainder of the product of the remainders, so you can reduce at every step.
+    The exponent of a prime \(p\) in \(n!\) is \(\left\lfloor \frac{n}{p} \right\rfloor + \left\lfloor \frac{n}{p^2} \right\rfloor + \left\lfloor \frac{n}{p^3} \right\rfloor + \cdots\), because multiples of \(p^2\) contribute one extra factor, those of \(p^3\) another, and so on.
+examples:
+  ultimo-algarismo:
+    prompt: What is the last digit of \(7^{50}\)?
+    steps:
+      - 'The last digit is the remainder on division by 10. Work out the first ones: 7, 9, 3, 1.'
+      - After the 1, the list starts again. The cycle has length 4.
+      - 'Since \(50 = 4 \cdot 12 + 2\), the position in the cycle is the second.'
+      - The last digit is 9.
+  sinaleiras:
+    prompt: Two lights flash together now. One flashes every 8 seconds and the other every 12. When will they flash together again?
+    steps:
+      - 'The moments when both flash are multiples of 8 and of 12: we want the least common multiple.'
+      - 'Multiples of 12: 12, 24, 36. The first that is also a multiple of 8 is 24.'
+      - They flash together again after 24 seconds.
+misconceptions:
+  troca-mdc-mmc: Uses the common multiple when the situation calls for a common divisor
+  ignora-potencias: Counts a single prime factor in numbers that have two or more
+items:
+  fitas:
+    prompt: |-
+      A tailor has two ribbons, one of [[a]] and the other of [[b]]. They want to cut both into equal pieces, as long as possible, with nothing left over. How long will each piece be?
+    hint: The length of the piece must divide both measurements.
+    solution: |-
+      The length we want is the greatest common divisor of the two measurements. The first ribbon gives [[p]] pieces and the second, [[q]]. Since these two numbers have no common divisor other than 1, no longer piece is possible.
+  engrenagens:
+    prompt: |-
+      Two gears are meshed. The smaller has [[a]] teeth and the larger has [[b]]. One tooth on each is marked at the point of contact. How many full turns does the smaller gear make until the two marks meet again at that point?
+    hint: Count how many teeth pass through the point of contact.
+    solution: |-
+      The same number of teeth of both gears passes through the contact. The marks return to the point when that number is a multiple of [[a]] and of [[b]] at the same time. The smallest is [[m]]. Divide it by the [[a]] teeth of the smaller gear.
+  resto-de-potencia:
+    prompt: What is the remainder when \(3^{[[n]]}\) is divided by 7?
+    hint: Work out the remainders of the first powers until 1 appears.
+    solution: |-
+      The remainders of the powers of 3 divided by 7 are 3, 2, 6, 4, 5, 1, and then they repeat. The cycle has length 6. Since \([[n]] = 6 \cdot [[q]] + [[r]]\), the remainder is the same as that of \(3^{[[r]]} = [[pot]]\).
+  zeros-do-fatorial:
+    prompt: How many zeros are there at the end of the number \([[n]]!\)?
+    hint: Each final zero needs a factor of 10, that is, a 2 and a 5. Which of them is rarer?
+    solution: |-
+      There are more than enough factors of 2, so just count the factors of 5. Multiples of 5 contribute [[c1]], those of 25 contribute another [[c2]] and those of 125 another [[c3]]. Add the three numbers.

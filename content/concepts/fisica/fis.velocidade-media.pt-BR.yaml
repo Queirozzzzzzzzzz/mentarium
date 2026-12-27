@@ -1,0 +1,47 @@
+title: Velocidade média
+objectives:
+  media: Calcular a velocidade escalar média com o tempo total e unidades coerentes
+  trechos: Combinar trechos com velocidades diferentes e movimentos simultâneos
+explanations:
+  intuicao: |-
+    A velocidade média responde: em que ritmo constante eu faria **o mesmo percurso no mesmo tempo total**? As paradas entram na conta, porque o relógio não para.
+    Ela não é a média das velocidades. Quem anda devagar passa mais tempo no trecho lento, e esse trecho pesa mais no resultado.
+  preciso: |-
+    A velocidade escalar média é \(v_m = \frac{d}{\Delta t}\), em que \(d\) é a distância total percorrida e \(\Delta t\) é o tempo total. Já a velocidade média vetorial usa o deslocamento, e vale zero quando se volta ao ponto de partida.
+    Como 1 km tem 1000 m e 1 h tem 3600 s, para passar de m/s a km/h multiplica-se por \([[3.6]]\).
+examples:
+  subida:
+    prompt: Uma pessoa caminha 6 km a 3 km/h e volta pelo mesmo caminho a 6 km/h. Qual é a velocidade escalar média no percurso todo?
+    steps:
+      - 'Calcule o tempo de ida: \(6 \div 3 = 2\) h.'
+      - 'Calcule o tempo de volta: \(6 \div 6 = 1\) h.'
+      - 'Use os totais: 12 km em 3 h dão 4 km/h.'
+      - 'O resultado fica mais perto de 3 do que de 6, porque a pessoa passou mais tempo no trecho lento.'
+misconceptions:
+  ignora-parada: Deixa as paradas fora do tempo total
+  media-simples: Tira a média das velocidades sem considerar o tempo em cada trecho
+  unidade: Não converte minutos em horas
+items:
+  viagem-com-parada:
+    prompt: |-
+      Um ônibus percorreu [[d]]. Ele rodou durante [[t]] e ficou parado durante [[p]]. Qual foi a velocidade escalar média da viagem inteira?
+    hint: Quanto tempo passou entre a saída e a chegada?
+    solution: A viagem inteira durou [[total]], com a parada incluída. Divida [[d]] por esse tempo.
+  cameras:
+    prompt: |-
+      Duas câmeras registram a passagem de um carro em pontos de uma rodovia separados por [[d]]. O intervalo entre os registros é de [[t]]. Qual foi a velocidade escalar média do carro, em quilômetros por hora?
+    hint: Quantos quilômetros ele percorreria em uma hora nesse ritmo?
+    solution: |-
+      O carro percorreu cerca de [[porminuto]]. Uma hora tem 60 minutos, então multiplique por 60 a razão entre a distância e o tempo.
+  metades:
+    prompt: |-
+      Um caminhão percorre a primeira metade de uma estrada a [[v1]] e a segunda metade a [[v2]]. Qual é a velocidade escalar média no trajeto completo?
+    hint: Chame de D cada metade e escreva o tempo gasto em cada uma.
+    solution: |-
+      Se cada metade mede \(D\), o tempo total é \(\frac{D}{v_1} + \frac{D}{v_2}\) e a distância é \(2D\). O comprimento se cancela: \(v_m = \frac{2 v_1 v_2}{v_1 + v_2}\), com \(v_1 + v_2\) igual a [[soma]]. O valor é menor que a média simples, porque o trecho lento dura mais.
+  drone:
+    prompt: |-
+      Dois trens, separados por [[d]], seguem um em direção ao outro, a [[v1]] e a [[v2]]. No mesmo instante, um drone parte de um deles a [[w]] e fica indo e voltando entre os trens, sem parar, até que eles se encontrem. Que distância o drone percorre ao todo?
+    hint: Não some as idas e voltas. Por quanto tempo o drone voa?
+    solution: |-
+      Os trens se aproximam a [[soma]], então se encontram depois de [[t]]. O drone voa durante todo esse tempo a [[w]]. A distância é o produto da velocidade pelo tempo, sem precisar somar cada trecho.

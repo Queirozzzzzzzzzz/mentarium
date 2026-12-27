@@ -1,0 +1,48 @@
+matches: "7a95c1e4cee2"
+title: Probability
+objectives:
+  compostos: Calculate probabilities of events in sequence and of "at least one"
+  condicional: Recalculate probabilities when there is new information
+explanations:
+  intuicao: |-
+    Imagine repeating the situation with many people and count heads. Probability is the fraction of favourable cases within the group that is **still possible**.
+    New information changes the group. "Among the sick, how many test positive?" and "among those who test positive, how many are sick?" use different groups and can have very different answers.
+  preciso: |-
+    For two events, \(P(A \cap B) = P(A) \cdot P(B \mid A)\). Only when they are independent does \(P(B \mid A) = P(B)\) hold. Without replacement, the second draw depends on the first.
+    Conditional probability is \(P(A \mid B) = \frac{P(A \cap B)}{P(B)}\). For "at least one", use \(1 - P(\text{none})\). Adding the probabilities counts the case where both happen twice.
+examples:
+  moedas:
+    prompt: Three fair coins are tossed. What is the probability of getting at least one head?
+    steps:
+      - 'The opposite of "at least one head" is "no heads", that is, three tails.'
+      - 'The tosses are independent: \(\frac{1}{2} \cdot \frac{1}{2} \cdot \frac{1}{2} = \frac{1}{8}\).'
+      - 'What is missing to reach 1 is \(1 - \frac{1}{8} = \frac{7}{8}\).'
+misconceptions:
+  com-reposicao: Keeps the same probability in the second draw, although there is no replacement
+  soma-falhas: Adds the failure probabilities instead of multiplying them
+  condicional-invertida: Swaps the probability of A given B with that of B given A
+items:
+  duas-bolas:
+    prompt: |-
+      An urn holds [[r]] red balls and [[b]] blue ones. Two are drawn at random, without returning the first. What is the probability that both are red?
+    hint: After the first red ball, what remains in the urn?
+    solution: |-
+      The first is red with probability \(\frac{[[r]]}{[[n]]}\). That leaves [[r1]] red balls out of [[n1]], so the second is red with probability \(\frac{[[r1]]}{[[n1]]}\). Multiply the fractions and convert to a percentage.
+  sensores:
+    prompt: |-
+      A fire alarm uses two independent sensors, and one working sensor is enough. Each sensor fails in [[p]]% of fires. In what percentage of fires does the alarm work?
+    hint: What has to happen for the alarm to fail?
+    solution: |-
+      The alarm only fails if both sensors fail, which happens in [[p]]% of [[p]]%, that is, [[ambos]]% of fires. In the rest, it works.
+  teste-medico:
+    prompt: |-
+      A disease affects [[p]]% of a population. A test is positive for [[s]]% of sick people and also for [[f]]% of healthy people. A person chosen at random from this population tests positive. What is the probability that they are sick?
+    hint: Imagine 10 thousand people and count how many get a positive result.
+    solution: |-
+      Out of 10 thousand people, [[doentes]] are sick, and [[vp]] of them test positive. Among the [[sadios]] healthy people, there are [[fp]] false positives. That makes [[pos]] positives in all, and the probability asked for is \(\frac{[[vp]]}{[[pos]]}\). It is much lower than [[s]]%, because healthy people are far more numerous.
+  jogo-alternado:
+    prompt: |-
+      Ana and Bia take turns drawing a card from a box with [[k]] cards, only one of which wins. The card drawn goes back into the box before the next turn. The first to draw the winning card wins the game, and Ana starts. What is the probability that Ana wins?
+    hint: If both miss, the game returns exactly to its starting point.
+    solution: |-
+      Let \(P\) be the probability we want. Ana wins on the first turn with probability \(\frac{1}{[[k]]}\). If both miss, with probability \(\left(\frac{[[u]]}{[[k]]}\right)^2\), everything starts again. So \(P = \frac{1}{[[k]]} + \left(\frac{[[u]]}{[[k]]}\right)^2 P\), which gives \(P = \frac{[[k]]}{[[den]]}\).

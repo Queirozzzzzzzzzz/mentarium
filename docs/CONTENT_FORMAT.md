@@ -1,6 +1,6 @@
 # Content format
 
-Format version: **0.2 (draft)**. Phase 2 finalizes it as 1.0 with a Zod schema, which then becomes the authority.
+Format version: **1.0**. The schema in [`tools/content/schema.ts`](../tools/content/schema.ts) is the authority on fields. This page explains how to use them.
 
 ## Layout
 
@@ -12,75 +12,98 @@ content/
   official/<exam>/<year>/<id>.yaml           official items, under their own terms
   exams/<exam>-<year>.yaml                   blueprints: sections, weights, dates
   sources.yaml                               bibliography, referenced by id
+  checks/<concept-id>.yaml                   records of second solutions
 ```
 
 Original content is CC BY-SA 4.0. One set of files per concept keeps authoring and review small. Ids are permanent.
 
+## Commands
+
+| Command | Use |
+|---|---|
+| `npm run content` | Check everything, and report sizes |
+| `npm run content -- stamp <id>` | Record that the English text matches the current Portuguese text. Run it only after comparing them |
+| `npm run content -- sheet <id>` | Print a concept without answers, to be solved again |
+
+Use `all` in place of an id for every concept. Builds run the same checks, and fail on any problem.
+
 ## Concept example
 
-Structure, `mat.porcentagem.variacao.yaml`:
+Structure, shortened from [`mat.porcentagem.variacao.yaml`](../content/concepts/matematica/mat.porcentagem.variacao.yaml):
 
 ```yaml
-format: 0.2
+format: '1.0'
 id: mat.porcentagem.variacao
 area: matematica
-prerequisites:
-  - { id: mat.razao, level: foundation }
-objectives: [sucessivos]
-relevance:
-  enem: { value: 0.9, basis: editorial }   # or a source id
-matrix: [enem.mt.H16]
+license: CC-BY-SA-4.0
+status: machine_checked
 minutes: 12
-explanations:
-  - { id: intuicao, kind: intuition }      # intuition | precise | alternative
-examples: []
-misconceptions:
-  - { id: soma-percentuais, repair: intuicao }
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [sucessivos]
+relevance: { enem: { value: 0.9, basis: editorial } }   # basis: editorial, or a source id
+matrix: [enem.mt.H16]
+explanations: [{ id: intuicao, kind: intuition }]       # intuition | precise | alternative
+examples: [{ id: aumento-e-desconto, level: enem }]
+misconceptions: [{ id: soma-percentuais, repair: intuicao }]
 items:
   - id: desconto-sucessivo
     family: sucessivos
-    level: enem
+    objective: sucessivos
+    level: enem                # foundation | enem | enem_advanced | fuvest | ita
     context: familiar          # familiar | unfamiliar
-    type: numeric              # numeric | choice | open | multistep | essay
-    params:
-      p: { from: 100, to: 400, step: 50, format: brl }
-      d: { in: [10, 20, 30] }
+    type: numeric              # numeric | choice | multistep | open | essay
+    minutes: 2
+    params: { p: { from: 100, to: 400, step: 50, format: brl }, d: { in: [10, 20, 30] } }
+    let: { resta: 100 - d }
     answer: p * (1 - d/100)^2
-    tolerance: 0.01
-    wrong:
-      - { value: p * (1 - 2*d/100), misconception: soma-percentuais }
+    decimals: 2
+    bounds: [40, 400]
+    wrong: [{ value: p * (1 - 2*d/100), misconception: soma-percentuais }]
 sources: [inep-matriz]
-status: draft
 ```
 
-Text, `mat.porcentagem.variacao.en-US.yaml`. The `pt-BR` file has exactly the same keys:
+Text, `mat.porcentagem.variacao.en-US.yaml`. The `pt-BR` file has the same keys, except `matches`:
 
 ```yaml
+matches: "0123456789ab"        # written by the stamp command
 title: Percentage change
-objectives:
-  sucessivos: Calculate successive increases and discounts
 explanations:
-  intuicao: |
-    Increasing by 10% means multiplying by {num:1.10}.
-misconceptions:
-  soma-percentuais: Adds successive percentages together
+  intuicao: |-
+    Increasing by 10% means multiplying by [[1.10]].
 items:
   desconto-sucessivo:
-    prompt: |
-      A product that costs {p} gets two successive discounts of {d}%. What is the final price?
-    solution: |
-      Each discount applies to the already reduced price.
+    prompt: A product that costs [[p]] gets two successive discounts of [[d]]%. What is the final price, in reais?
+    solution: Each discount keeps [[resta]]% of the previous price.
 ```
+
+**Fields that need care**
+
+- `let` names values worked out from the parameters, for use in answers and texts.
+- `where` lists conditions that discard unwanted combinations of parameters.
+- `bounds` is the range in which every answer must fall. Choose it by estimating, not by running the formula.
+- `decimals` is how many decimals the exact answer needs. With `rounded: true` the answer may be endless, and a correct rounding is accepted.
+- `unit` on parameters, `let` and answers makes the compiler check dimensions. Physical constants are parameters with units.
+- `wrong` and `misconception` link a typical mistake to the explanation that repairs it.
+- `uses` lists other concepts an item needs besides its own.
+
+## Text markup
+
+| Written | Shown |
+|---|---|
+| `[[name]]` | Value of a parameter or `let`, with its format and unit |
+| `[[1.5]]` | That number, with the separators of each language |
+| `\( … \)` and `\[ … \]` | Formula inside a sentence, and on its own line |
+| `**text**` and `*text*` | Strong, and emphasis |
 
 ## Packaging
 
-The compiler writes one pack per area, with both languages, and reports its size. Every platform uses the same packs. Images must be SVG or WebP. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
+The build writes one pack per area, `content/<area>.json`, with both languages and without drafts. The web app keeps the packs for offline use, and the Android app carries the same files. Packs are not committed. Images must be SVG or WebP. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
 
 ## Languages
 
 - `pt-BR` is the source language for content, because the exams are Brazilian. `en-US` is translated from it.
 - Structure is written once. Text files cannot contain answers, parameters, levels or any other logic.
-- Numbers in text use placeholders, such as `{p}` and `{num:1.10}`, so each language gets the right separators, including inside formulas.
+- Numbers with separators use [markup](#text-markup), so each language gets the right ones, including inside formulas.
 - Diagram labels are text entries, never drawn into the image.
 - Brazilian context stays Brazilian in English: reais remain reais.
 - Each text file records the version of the source text it matches. Editing the Portuguese marks the English as outdated.
@@ -116,20 +139,29 @@ Target per concept: 2–4 item families covering the levels it needs, with at le
 | `cross_checked` | Solved again without seeing the key, with the same result. Factual claims match a cited source. Both languages are complete, and the translation was compared with the source |
 | `human_reviewed` | Approved by a qualified person |
 
+The compiler refuses `cross_checked` without a matching record in `content/checks/`: made by a solver who never saw the answers (`independent: true`), agreeing on two versions of every item, with facts and translation compared. Any later change to the concept makes the record expire. Open answers are compared by reading.
+
+A second solution by the author is useful but is recorded as `independent: false`, and does not raise the status.
+
 Students see `cross_checked` and above, and the app shows the status. The student should not review their own upcoming items, because it spoils them. A "Reportar erro" button appears after each answer.
 
 ## Automated checks
 
-- Schema, unique ids, valid references, and an acyclic prerequisite graph.
-- Every template is sampled. Answers must be finite, sensible and within limits.
-- Wrong options must differ from the answer and from each other, for every sample.
+- Schema, unique ids, file names, valid references, and an acyclic prerequisite graph. A prerequisite level must exist in the other concept.
+- Every template is tried with up to 400 combinations of values. Answers must be finite, within bounds, and exact at the stated number of decimals.
+- Wrong answers must differ from the right one and from each other, for every combination. Choice items have one correct option and no two that look the same.
 - LaTeX renders, and units are consistent.
 - Near-duplicate prompts are flagged.
-- Every mastery claim is reachable: enough families and an unfamiliar context.
+- Every level a concept offers can be mastered: two families and an unfamiliar context.
+- Every objective, misconception and passage is used by some item.
 - Sources and license fields are present.
-- Both languages have identical keys and placeholders, with none missing, empty or outdated.
-- Text files contain no logic.
+- Both languages have identical keys and values, with none missing, empty or outdated.
+- Text files contain no logic, and no separators typed by hand.
 - Untranslated passages declare `lang`.
+
+[`tests/unit/content/checks.test.ts`](../tests/unit/content/checks.test.ts) breaks a valid concept in one way at a time, and proves that every check can fail.
+
+**What they cannot tell:** whether a prompt is clear, a fact is true, or an answer key rests on sound reasoning. That is what cross-checking is for.
 
 ## Licensing policy
 

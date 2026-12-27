@@ -1,0 +1,61 @@
+format: '1.0'
+id: fis.energia.mecanica
+area: fisica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 15
+prerequisites: [{ id: mat.razao, level: enem }]
+objectives: [conservacao, dissipacao]
+relevance: { enem: { value: 0.7, basis: editorial }, fuvest: { value: 0.75, basis: editorial }, ita: { value: 0.7, basis: editorial } }
+matrix: [enem.cn.H20, enem.cn.H23]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: metade-da-altura, level: enem }]
+misconceptions: [{ id: massa, repair: preciso }, { id: sem-perdas, repair: intuicao }, { id: linear, repair: preciso }]
+items:
+  - id: escorregador
+    family: altura-em-velocidade
+    objective: conservacao
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { h: { in: [0.8, 1.8, 3.2, 5, 7.2], unit: m }, g: { in: [10], unit: m_s2 } }
+    answer: sqrt(2 * g * h)
+    unit: m_s
+    bounds: [3, 13]
+  - id: rampa
+    family: massas-diferentes
+    objective: conservacao
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 2
+    options: [{ id: iguais, correct: true }, { id: pesado, misconception: massa }, { id: leve, misconception: massa }, { id: dobro, misconception: massa }]
+  - id: trenzinho
+    family: energia-dissipada
+    objective: dissipacao
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 4
+    params: { m: { in: [20, 40, 50], unit: kg }, h: { in: [5, 6], unit: m }, v: { in: [6, 8], unit: m_s }, g: { in: [10], unit: m_s2 } }
+    let: { ep: { value: m * g * h, unit: J }, ec: { value: m * v^2 / 2, unit: J } }
+    answer: ep - ec
+    unit: J
+    bounds: [300, 3000]
+    wrong: [{ value: m * g * h, misconception: sem-perdas }]
+  - id: lancador
+    family: mola-e-altura
+    objective: conservacao
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 4
+    params: { h: { in: [0.2, 0.3, 0.4, 0.5], unit: m }, n: { in: [2, 3] } }
+    let: { n2: n^2 }
+    answer: n^2 * h
+    decimals: 1
+    unit: m
+    bounds: [0.5, 5]
+    wrong: [{ value: n * h, misconception: linear }]
+sources: [openstax-energia]

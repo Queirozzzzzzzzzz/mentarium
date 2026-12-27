@@ -1,0 +1,60 @@
+format: '1.0'
+id: qui.mol
+area: quimica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 14
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [converter, composicao]
+relevance: { enem: { value: 0.7, basis: editorial }, fuvest: { value: 0.7, basis: editorial }, ita: { value: 0.7, basis: editorial } }
+matrix: [enem.cn.H17, enem.cn.H24]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: agua, level: enem }]
+misconceptions: [{ id: inverte, repair: preciso }, { id: massa-conta, repair: intuicao }, { id: molecula-atomo, repair: preciso }]
+items:
+  - id: glicose
+    family: massa-em-mol
+    objective: converter
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { m: { in: [9, 18, 36, 45, 90], unit: g }, M: { in: [180], unit: g_mol } }
+    answer: m / M
+    decimals: 2
+    unit: mol
+    bounds: [0.04, 0.6]
+    wrong: [{ value: M / m, misconception: inverte }]
+  - id: mais-moleculas
+    family: comparar-quantidades
+    objective: converter
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 2
+    options: [{ id: h2, correct: true }, { id: co2, misconception: massa-conta }, { id: iguais, misconception: massa-conta }, { id: agua }]
+  - id: atomos-de-hidrogenio
+    family: atomos-na-formula
+    objective: composicao
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 3
+    params: { m: { in: [9, 18, 27, 36, 54, 90], unit: g }, M: { in: [18], unit: g_mol } }
+    let: { n: { value: m / M, unit: mol } }
+    answer: 2 * m / M
+    unit: mol
+    bounds: [1, 10]
+    wrong: [{ value: m / M, misconception: molecula-atomo }]
+  - id: hidrato
+    family: formula-de-hidrato
+    objective: composicao
+    level: fuvest
+    context: unfamiliar
+    type: numeric
+    minutes: 6
+    params: { x: { in: [1, 7, 10] }, n: { in: [0.1, 0.2, 0.5], unit: mol }, S: { in: [106], unit: g_mol }, A: { in: [18], unit: g_mol } }
+    let: { seco: { value: n * S, unit: g }, total: { value: n * S + n * x * A, unit: g }, agua: { value: n * x * A, unit: g }, na: { value: n * x, unit: mol } }
+    answer: (total - seco) / A / (seco / S)
+    bounds: [1, 10]
+sources: [openstax-mol]

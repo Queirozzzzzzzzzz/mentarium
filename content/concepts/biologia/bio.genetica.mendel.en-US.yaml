@@ -1,0 +1,57 @@
+matches: "9b9338b1fe27"
+title: Mendel's laws
+objectives:
+  segregacao: Predict ratios in crosses with one and two independent genes
+  condicionada: Calculate probabilities when something about the phenotype is already known
+explanations:
+  intuicao: |-
+    Each individual has two versions of a gene and passes **one** of them to each child, at random, like tossing a coin. The recessive trait only appears when both coins "land" on the recessive version. That is why it can vanish in one generation and return in the next.
+    The dominant trait appears with one or two copies. Someone who shows it may carry the recessive version without showing it.
+  preciso: |-
+    In the cross \(Aa \times Aa\), the expected genotypes are \(\frac{1}{4}\,AA\), \(\frac{1}{2}\,Aa\) and \(\frac{1}{4}\,aa\), and the phenotypes are in a 3 to 1 ratio. Each child is an event independent of the previous ones.
+    For genes that assort independently, multiply the proportions of each one. If you already know that a child of this couple is **not** \(aa\), three equally likely cases remain, and the probability that the child is \(Aa\) is \(\frac{2}{3}\).
+examples:
+  cruzamento-teste:
+    prompt: A tall plant (dominant trait) is crossed with a short one. Half of the offspring are short. What is the genotype of the tall plant?
+    steps:
+      - 'The short plant is \(aa\), so it only passes on \(a\).'
+      - A short offspring is also \(aa\) and received an \(a\) from each side.
+      - So the tall plant has an \(a\) allele. Since it is tall, it also has an \(A\).
+      - 'The genotype is \(Aa\), and the 1 to 1 ratio confirms it.'
+misconceptions:
+  inverte-classes: Swaps the proportions of the dominant and recessive phenotypes
+  memoria: Believes that the outcome for one child changes the chance for the next
+  so-homozigoto: Counts only the homozygous individual as dominant
+  ignora-informacao: Uses the proportions of the cross without discarding the cases already ruled out
+items:
+  ervilhas:
+    prompt: |-
+      In peas, violet flowers are dominant over white ones. Two plants that are heterozygous for this gene are crossed, producing [[n]] offspring. How many are expected to have white flowers, on average?
+    hint: Which genotype produces white flowers?
+    solution: Only the homozygous recessive genotype produces white flowers, and it occurs in 1 out of every 4 offspring. Divide [[n]] by 4.
+  proximo-filho:
+    prompt: |-
+      A couple without albinism had a child with albinism, a condition that is autosomal recessive in this family. What is the probability that the couple's next child will also have albinism?
+    options:
+      quarto: 1/4
+      zero: Zero, because the one case expected in every four has already happened
+      metade: 1/2
+      tres-quartos: 3/4
+    solution: |-
+      The child with albinism received a recessive allele from each side, so the couple is \(Aa \times Aa\). In each pregnancy the probability is \(\frac{1}{4}\), whatever the previous outcomes.
+  diibrido:
+    prompt: |-
+      In peas, round seeds are dominant over wrinkled ones and yellow seeds are dominant over green ones, with genes that assort independently. A cross between two plants heterozygous for both genes gives [[n]] seeds. How many are expected to be round and green, on average?
+    hint: Treat each trait separately and then combine them.
+    solution: |-
+      Of the seeds, \(\frac{3}{4}\) should be round, that is, [[lisas]]. Of those, \(\frac{1}{4}\) should be green. In total, \(\frac{3}{4} \cdot \frac{1}{4} = \frac{3}{16}\) of the seeds.
+  irmaos-afetados:
+    prompt: |-
+      Two healthy, unrelated people plan to have a child. Each has a sibling with the same autosomal recessive disease, and none of their four parents has the disease. With no other information, what is the probability that the couple's child will have the disease?
+    options:
+      nono: 1/9
+      dezesseis: 1/16
+      quarto: 1/4
+      sexto: 1/6
+    solution: |-
+      The parents of each person are \(Aa \times Aa\), since they had an \(aa\) child. Because each person is healthy, the \(aa\) case is ruled out, and the probability that they are \(Aa\) is \(\frac{2}{3}\). For the child to have the disease, both must be \(Aa\) and both must pass on \(a\): \(\frac{2}{3} \cdot \frac{2}{3} \cdot \frac{1}{4} = \frac{1}{9}\).

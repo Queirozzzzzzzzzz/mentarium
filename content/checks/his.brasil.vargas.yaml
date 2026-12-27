@@ -1,0 +1,10 @@
+content: '676c6fe1759e'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  clt-excluidos: [parcial, parcial]
+  sindicato: [tutela, tutela]
+  direitos-e-greve: [ambos, ambos]

@@ -1,0 +1,11 @@
+content: '6ea1c575227a'
+solver: Claude (same author; numbers solved again by separate computation from the sheet)
+date: 2026-12-27
+independent: false
+facts: false
+translation: false
+answers:
+  soro: [25.0, 50.0]
+  salina: [48.0, 40.0]
+  diluicao: [600, 150]
+  neutralizacao: [0.2, 0.2]

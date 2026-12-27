@@ -1,0 +1,55 @@
+format: '1.0'
+id: bio.genetica.mendel
+area: biologia
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 15
+prerequisites: [{ id: mat.razao, level: foundation }]
+objectives: [segregacao, condicionada]
+relevance: { enem: { value: 0.65, basis: editorial }, fuvest: { value: 0.75, basis: editorial } }
+matrix: [enem.cn.H13]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: cruzamento-teste, level: enem }]
+misconceptions: [{ id: inverte-classes, repair: intuicao }, { id: memoria, repair: preciso }, { id: so-homozigoto, repair: intuicao }, { id: ignora-informacao, repair: preciso }]
+items:
+  - id: ervilhas
+    family: proporcao-monoibrida
+    objective: segregacao
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { n: { in: [200, 400, 600, 800, 1000, 1200] } }
+    answer: n / 4
+    bounds: [50, 300]
+    wrong: [{ value: 3 * n / 4, misconception: inverte-classes }]
+  - id: proximo-filho
+    family: eventos-independentes
+    objective: segregacao
+    level: enem
+    context: unfamiliar
+    type: choice
+    minutes: 2
+    options: [{ id: quarto, correct: true }, { id: zero, misconception: memoria }, { id: metade }, { id: tres-quartos, misconception: inverte-classes }]
+  - id: diibrido
+    family: proporcao-diibrida
+    objective: segregacao
+    level: fuvest
+    context: familiar
+    type: numeric
+    minutes: 4
+    params: { n: { in: [160, 320, 480, 640, 800] } }
+    let: { lisas: 3 * n / 4 }
+    answer: 3 * n / 16
+    bounds: [30, 150]
+    wrong: [{ value: n / 16, misconception: so-homozigoto }]
+  - id: irmaos-afetados
+    family: probabilidade-condicionada
+    objective: condicionada
+    level: fuvest
+    context: unfamiliar
+    type: choice
+    minutes: 5
+    uses: [mat.probabilidade]
+    options: [{ id: nono, correct: true }, { id: dezesseis, misconception: ignora-informacao }, { id: quarto }, { id: sexto }]
+sources: [openstax-mendel]

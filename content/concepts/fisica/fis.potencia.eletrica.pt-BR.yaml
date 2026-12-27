@@ -1,0 +1,50 @@
+title: Potência e energia elétrica
+objectives:
+  consumo: Calcular o consumo de energia de aparelhos
+  circuito: Relacionar potência, tensão, corrente e resistência
+explanations:
+  intuicao: |-
+    Potência é **ritmo**: quanta energia passa a cada segundo. Energia é **total**: o ritmo multiplicado pelo tempo. Um aparelho de potência alta usado por pouco tempo pode gastar menos que um de potência baixa ligado o dia todo. A conta de luz cobra a energia.
+  preciso: |-
+    A potência elétrica é \(P = UI\) e a energia é \(E = P\,\Delta t\). O quilowatt-hora é a energia de 1000 W durante 1 h: use quilowatts e horas.
+    Em um resistor de resistência constante, \(P = RI^2 = \frac{U^2}{R}\), em que \(U\) é a tensão **entre os terminais desse resistor**, e não a da fonte. A potência varia com o quadrado da tensão.
+examples:
+  lampada:
+    prompt: Uma lâmpada de 20 W fica acesa 5 horas por dia. Quanta energia ela consome em 30 dias?
+    steps:
+      - 'Some o tempo de uso: \(5 \cdot 30 = 150\) horas.'
+      - 'Multiplique pela potência: \(20 \cdot 150 = 3000\) watts-hora.'
+      - 'Passe para quilowatts-hora dividindo por 1000: são 3 kWh.'
+misconceptions:
+  potencia-energia: Confunde a potência de um aparelho com a energia que ele consome
+  minutos: Usa minutos em vez de horas no cálculo em kWh
+  linear: Supõe que a potência de um resistor é proporcional à tensão
+  tensao-da-fonte: Aplica a tensão da fonte a um resistor que recebe só parte dela
+items:
+  chuveiro:
+    prompt: |-
+      Em uma casa, um chuveiro elétrico de [[P]] fica ligado [[t]] por dia. Quanta energia ele consome em 30 dias, em quilowatts-hora?
+    hint: Quantas horas de uso há no mês?
+    solution: O chuveiro funciona [[mensal]] por mês, com potência de [[kw]]. O consumo é o produto desses dois valores.
+  geladeira:
+    prompt: |-
+      Em uma casa, um chuveiro de [[5500]] W fica ligado meia hora por dia. Uma geladeira tem potência média de 150 W ao longo das 24 horas do dia. Qual dos dois consome mais energia por dia?
+    options:
+      geladeira: A geladeira
+      chuveiro: O chuveiro, porque sua potência é muito maior
+      iguais: Os dois consomem a mesma energia
+      falta: Não é possível saber sem conhecer a tensão da rede
+    solution: |-
+      O chuveiro consome \([[5.5]] \cdot [[0.5]] = [[2.75]]\) kWh por dia. A geladeira consome \([[0.15]] \cdot 24 = [[3.6]]\) kWh. O tempo de uso compensa a potência menor. A tensão não é necessária, porque as potências já são conhecidas.
+  tensao-menor:
+    prompt: |-
+      Um aquecedor é um resistor fabricado para dissipar [[P]] quando ligado a [[U]]. Que potência ele dissipa se for ligado a [[u]], supondo que a resistência não mude?
+    hint: O que não muda quando se troca a tomada?
+    solution: |-
+      A resistência é a mesma nas duas ligações, e \(P = \frac{U^2}{R}\). Com metade da tensão, a corrente também cai à metade, e a potência fica dividida por 4.
+  linha:
+    prompt: |-
+      Uma usina envia [[P]] por uma linha de transmissão cuja resistência total é [[R]]. A tensão na saída da usina é [[U]]. Que potência é dissipada nos fios da linha?
+    hint: Descubra primeiro a corrente que passa pela linha.
+    solution: |-
+      A corrente é \(I = \frac{P}{U}\), que vale [[I]]. A potência dissipada é \(RI^2\). A tensão de [[U]] não está toda aplicada aos fios, então não serve para calcular a perda diretamente. Para a mesma potência enviada, aumentar a tensão reduz a corrente e a perda.

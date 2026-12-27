@@ -1,0 +1,61 @@
+format: '1.0'
+id: mat.divisibilidade
+area: matematica
+license: CC-BY-SA-4.0
+status: machine_checked
+minutes: 16
+objectives: [mdc-mmc, restos]
+relevance: { enem: { value: 0.5, basis: editorial }, fuvest: { value: 0.5, basis: editorial }, ita: { value: 0.75, basis: editorial } }
+matrix: [enem.mt.H2, enem.mt.H3]
+explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
+examples: [{ id: ultimo-algarismo, level: ita }, { id: sinaleiras, level: enem }]
+misconceptions: [{ id: troca-mdc-mmc, repair: intuicao }, { id: ignora-potencias, repair: preciso }]
+items:
+  - id: fitas
+    family: maior-divisor
+    objective: mdc-mmc
+    level: enem
+    context: familiar
+    type: numeric
+    minutes: 2
+    params: { g: { in: [6, 8, 12, 15], unit: cm }, p: { in: [3, 5] }, q: { in: [4, 7] } }
+    let: { a: { value: g * p, unit: cm }, b: { value: g * q, unit: cm } }
+    answer: gcd(g * p, g * q)
+    unit: cm
+    bounds: [6, 15]
+    wrong: [{ value: g * p * q, misconception: troca-mdc-mmc }]
+  - id: engrenagens
+    family: menor-multiplo
+    objective: mdc-mmc
+    level: enem
+    context: unfamiliar
+    type: numeric
+    minutes: 3
+    params: { a: { in: [12, 16, 18, 24] }, b: { in: [30, 40, 45] } }
+    let: { m: 'a * b / gcd(a, b)' }
+    answer: b / gcd(a, b)
+    bounds: [3, 50]
+  - id: resto-de-potencia
+    family: ciclo-de-restos
+    objective: restos
+    level: ita
+    context: familiar
+    type: numeric
+    minutes: 4
+    params: { n: { from: 101, to: 299, step: 9 } }
+    let: { r: 'mod(n, 6)', q: 'floor(n / 6)', pot: '3^mod(n, 6)' }
+    answer: mod(3^r, 7)
+    bounds: [1, 6]
+  - id: zeros-do-fatorial
+    family: potencia-de-primo
+    objective: restos
+    level: ita
+    context: unfamiliar
+    type: numeric
+    minutes: 5
+    params: { n: { from: 130, to: 240, step: 10 } }
+    let: { c1: floor(n / 5), c2: floor(n / 25), c3: floor(n / 125) }
+    answer: c1 + c2 + c3
+    bounds: [30, 60]
+    wrong: [{ value: floor(n / 5), misconception: ignora-potencias }]
+sources: [inep-matriz]
