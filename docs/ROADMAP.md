@@ -28,15 +28,15 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 
 ## Phase 1: Foundation, visual identity and languages
 
-- [ ] The app installs, and opens offline after the first visit.
-- [ ] CI runs type checking, lint, tests and build.
-- [ ] Module dependency rules are enforced by lint.
-- [ ] Home and study screens work from 360 px to desktop, by keyboard, in light, dark and reduced motion, with no axe violations.
-- [ ] Both screens work fully in pt-BR and en-US, with a language selector in settings.
-- [ ] Browser detection follows the documented order, and unsupported languages get English.
-- [ ] The build fails on a missing message or placeholder, and lint fails on literal interface text.
-- [ ] CI checks that both READMEs have matching structure and links.
-- [ ] The language is saved through an interface that Phase 4 connects to student profiles.
+- [x] The app installs, and opens offline after the first visit.
+- [x] CI runs type checking, lint, tests and build.
+- [x] Module dependency rules are enforced by lint.
+- [x] Home and study screens work from 360 px to desktop, by keyboard, in light, dark and reduced motion, with no axe violations.
+- [x] Both screens work fully in pt-BR and en-US, with a language selector in settings.
+- [x] Browser detection follows the documented order, and unsupported languages get English.
+- [x] The build fails on a missing message or placeholder, and lint fails on literal interface text.
+- [x] CI checks that both READMEs have matching structure and links.
+- [x] The language is saved through an interface that Phase 4 connects to student profiles.
 - [ ] **The owner approves both screens before any other screen is built.**
 
 ## Phase 2: Content pipeline and seed

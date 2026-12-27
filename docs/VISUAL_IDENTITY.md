@@ -10,7 +10,8 @@ Shown without its name, a screen should read as "2009 utopian future", not "2020
 
 - Bright sky with soft clouds, green hills, clear water, and distant rounded white buildings.
 - Sunlight from the upper left, on every element of every screen.
-- Original layered SVG and CSS. CC0 photographs are allowed when their source and license are recorded.
+- An original 3D landscape, rendered offline by `tools/scene` into static images: day and night, wide and tall, under 1 MB in total. The app ships no 3D engine.
+- Each scene has separate sky and land layers, so clouds can drift, plus a tiny blurred copy that serves as the glass background.
 - No Microsoft or other copyrighted assets.
 
 ## Glass and gloss
@@ -28,7 +29,7 @@ Blur is pre-rendered into the background, because live blur is slow on weak devi
 
 ## Colour
 
-Starting tokens, to be tuned at the Phase 1 checkpoint:
+Main hues. The exact values live in `src/aero/tokens.css`, and `tests/unit/contrast.test.ts` checks their contrast:
 
 | Role | Value |
 |---|---|
@@ -44,7 +45,7 @@ Saturated colour belongs to the scenery. Study text sits on calm, nearly opaque 
 
 ## Type
 
-A humanist sans serif in the spirit of the era. Candidates: Selawik and Open Sans. Confirm the license before bundling. Segoe UI and Frutiger are proprietary and not used. Body text is at least 17 px, with lines up to about 70 characters.
+Open Sans, a humanist sans serif in the spirit of the era, bundled under the SIL Open Font License. Segoe UI and Frutiger are proprietary and not used. Body text is at least 17 px, with lines up to about 70 characters.
 
 ## Screens
 

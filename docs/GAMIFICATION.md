@@ -43,7 +43,7 @@ One coherent landscape, grown by knowledge:
 - Overall mastery advances the stage. Each knowledge area grows its own region, so the world reflects the student's actual profile.
 - Selecting an element shows the achievement that created it.
 - The world never decays or withers.
-- It is layered SVG, computed from the event log. No 3D engine.
+- Its state is computed from the event log. It uses pre-rendered images, like the main scenery. No 3D engine.
 
 ## Never included
 

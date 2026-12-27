@@ -4,16 +4,22 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 
 ## Now
 
-- **Phase 0 is complete.** The repository contains documentation and licenses only.
-- **Next:** Phase 1, waiting for the owner's approval.
+- **Phase 1 is built and passes its automated checks. It is waiting for the owner's visual approval** of the home and study screens.
+- **Next:** Phase 2, only after that approval.
 
-## Phase 1 starting point
+## What exists
 
-1. Scaffold Vite, React and TypeScript 6.0.x. Pin exact versions.
-2. Add lint with module boundaries, Vitest, Playwright, axe and CI.
-3. Add `src/i18n`: typed catalogs, detection, formatting, completeness checks.
-4. Build the scene, glass card and main button, then the study screen and language setting.
-5. Show both screens to the owner and wait for approval.
+- Home, study and settings screens, in pt-BR and en-US, day and night.
+- The study screen runs two sample activities from `src/ui/preview/`. They are temporary: Phase 2 and 3 replace them. There is no engine, content pipeline, profile or saved progress yet.
+- History, Progress and World open a "still being built" message.
+- Preferences are saved in `localStorage` through `PreferenceStore`. Phase 4 moves them into student profiles.
+- Installation and offline use were tested in Chromium only. Real Windows, Android and iOS installs are checked in Phase 4, after deployment.
+
+## Phase 2 starting point
+
+1. Finalize the content schema, starting from the example in CONTENT_FORMAT.
+2. Build the compiler and checks, with deliberately broken fixtures.
+3. Write one concept from start to finish and measure its cost before writing the rest of the seed.
 
 ## Decisions
 
@@ -29,6 +35,8 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 | 2026-12-27 | Content pipeline moved before the engine. Mastery and reviews built together. |
 | 2026-12-27 | Independent local profiles, one database each. Profile export and import by event merge. Sync possible later, not planned. |
 | 2026-12-27 | Interface and content in pt-BR and en-US. English is the fallback. Content logic is written once, with text per language. |
+| 2026-12-27 | Scenery is a 3D landscape rendered offline to static images. |
+| 2026-12-27 | Keep generic parts reusable for Linguarium and Cantarium, without a shared package. |
 
 ## Open questions
 

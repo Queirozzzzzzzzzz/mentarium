@@ -6,7 +6,9 @@ Um tutor pessoal para vestibulares brasileiros (ENEM, Fuvest e ITA), que funcion
 
 Você abre, clica em **Começar estudo** e segue as atividades por no máximo 60 minutos. O Mentarium decide o que vale a pena estudar, pula o que você já sabe e retoma cada conhecimento pouco antes de você esquecê-lo.
 
-> **Situação: planejamento concluído, ainda sem aplicativo.** Veja [docs/PROGRESS.md](docs/PROGRESS.md).
+![Tela inicial: um cartão de vidro sobre um lago ensolarado, colinas verdes e prédios brancos futuristas](docs/screenshots/desktop-home-day-pt-BR.jpg)
+
+> **Situação: prévia do design. O motor de aprendizagem e o conteúdo ainda não existem.** Veja [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Princípios
 
@@ -18,7 +20,19 @@ Você abre, clica em **Começar estudo** e segue as atividades por no máximo 60
 
 ## Instalação e uso
 
-Ainda não disponível. A partir da Fase 4, o Mentarium vai:
+Ainda não há versão pública, apenas uma prévia do design com duas atividades de exemplo. Para executá-la, instale o [Node.js](https://nodejs.org/) 24 ou mais recente e então:
+
+```
+git clone https://github.com/Queirozzzzzzzzzz/mentarium.git
+cd mentarium
+npm ci
+npm run build
+npm run preview
+```
+
+Abra <http://localhost:4173/mentarium/>. Para executar todas as verificações, use `npx playwright install chromium` uma vez e depois `npm run check`.
+
+A partir da Fase 4, o Mentarium vai:
 
 - Abrir em uma página pública e ser instalado em computadores e celulares, sem conta.
 - Permitir vários estudantes no mesmo dispositivo, cada um com seu próprio progresso.
@@ -55,6 +69,6 @@ A documentação técnica está em inglês.
 
 - **Código-fonte:** [MIT](LICENSE).
 - **Conteúdo educacional original:** [CC BY-SA 4.0](LICENSE-CONTENT). Abrange o material original em `content/`.
-- **Materiais de terceiros estão excluídos de ambas.** Isso inclui questões oficiais de provas, que mantêm seus próprios termos e atribuição. Veja a [política de licenciamento](docs/CONTENT_FORMAT.md#licensing-policy).
+- **Materiais de terceiros estão excluídos de ambas.** Isso inclui questões oficiais de provas, que mantêm seus próprios termos e atribuição, e também [os softwares e a fonte incluídos](public/third-party-licenses.txt). Veja a [política de licenciamento](docs/CONTENT_FORMAT.md#licensing-policy).
 
 O Mentarium é independente. Não tem vínculo com Inep, MEC, Fuvest, USP ou ITA, nem é endossado por eles.

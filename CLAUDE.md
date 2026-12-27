@@ -21,7 +21,14 @@ Local-first adaptive tutor (ENEM, Fuvest, ITA) with an authentic Frutiger Aero l
 
 ## Commands
 
-None yet. Phase 1 creates the npm scripts and must list them here.
+| Command | Use |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run check` | Everything CI runs. Must pass before a commit |
+| `npm test` / `npm run test:e2e` | Unit tests / browser tests (needs a build) |
+| `npm run build && npm run preview` | Production build at `localhost:4173/mentarium/` |
+| `npm run screenshots` | Review images in `screenshots/` (needs `preview` running) |
+| `npm run scene` | Re-render the landscape. Needs Chrome and Vulkan; add `-- --draft` for speed |
 
 ## Rules that must not be broken
 
@@ -43,6 +50,7 @@ None yet. Phase 1 creates the npm scripts and must list them here.
 - UI and educational content exist in pt-BR and en-US. No user-facing text in code: see [Internationalization](docs/ARCHITECTURE.md#internationalization).
 - Code, technical docs and commit messages in English.
 - Update `README.md` and `README.pt-BR.md` together.
+- `src/aero`, `src/i18n` and `src/persistence` stay free of academic logic: see [Reusable parts](docs/ARCHITECTURE.md#reusable-parts).
 - Prefer deleting to abstracting. Justify every new runtime dependency in ARCHITECTURE.
 - Write content one concept file at a time. Do not load the whole curriculum into context.
 - Each fact lives in one doc. Link to it instead of repeating it.

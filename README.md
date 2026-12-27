@@ -6,7 +6,9 @@ A personal, local-first tutor for Brazilian university entrance exams (ENEM, Fuv
 
 You open it, click **Start studying**, and follow along for at most 60 minutes. Mentarium decides what is worth studying, skips what you already know, and brings knowledge back just before you would forget it.
 
-> **Status: planning complete, no application yet.** See [docs/PROGRESS.md](docs/PROGRESS.md).
+![Home screen: a glass card over a sunny lake, green hills and white futuristic buildings](docs/screenshots/desktop-home-day-en-US.jpg)
+
+> **Status: design preview. The learning engine and content do not exist yet.** See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Principles
 
@@ -18,7 +20,19 @@ You open it, click **Start studying**, and follow along for at most 60 minutes. 
 
 ## Installation and usage
 
-Not available yet. From Phase 4, Mentarium will:
+There is no public version yet, only a design preview with two sample activities. To run it, install [Node.js](https://nodejs.org/) 24 or newer, then:
+
+```
+git clone https://github.com/Queirozzzzzzzzzz/mentarium.git
+cd mentarium
+npm ci
+npm run build
+npm run preview
+```
+
+Open <http://localhost:4173/mentarium/>. To run all checks, use `npx playwright install chromium` once, then `npm run check`.
+
+From Phase 4, Mentarium will:
 
 - Open from a public web page and install on computers and phones, with no account.
 - Support several students on one device, each with separate progress.
@@ -55,6 +69,6 @@ Technical documentation is in English.
 
 - **Source code:** [MIT](LICENSE).
 - **Original educational content:** [CC BY-SA 4.0](LICENSE-CONTENT). This covers original material in `content/`.
-- **Third-party material is excluded from both.** This includes official exam questions, which keep their own terms and attribution. See the [licensing policy](docs/CONTENT_FORMAT.md#licensing-policy).
+- **Third-party material is excluded from both.** This includes official exam questions, which keep their own terms and attribution, and the [bundled software and font](public/third-party-licenses.txt). See the [licensing policy](docs/CONTENT_FORMAT.md#licensing-policy).
 
 Mentarium is independent. It is not affiliated with or endorsed by Inep, MEC, Fuvest, USP or ITA.

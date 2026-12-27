@@ -9,6 +9,7 @@ dev-dist/
 coverage/
 test-results/
 playwright-report/
+/screenshots/
 
 # Private study data
 mentarium-backup-*.json

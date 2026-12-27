@@ -15,7 +15,7 @@ A static, single-package TypeScript web app. No backend.
 | Languages | Small typed `src/i18n` module and the browser's `Intl` | Two languages need no library; missing messages become type errors |
 | Tests | Vitest, fast-check, Playwright, axe | Unit, property, end-to-end, accessibility |
 
-Pin exact versions when installing in Phase 1. There is no state library or router: the app has few screens, and React's built-ins are enough.
+Versions are pinned exactly. `idb`, `ts-fsrs`, KaTeX, Zod and fast-check are added in the phase that first needs them. There is no state library or router: the app has few screens, and React's built-ins are enough.
 
 ## Modules
 
@@ -31,16 +31,32 @@ src/persistence   storage, migrations, backup
 src/progress      history and metrics
 src/world         XP, achievements, world state
 src/i18n          message catalogs, language detection, formatting
-src/ui            screens and Aero components
+src/aero          Frutiger Aero design system: materials, controls, scenery
+src/ui            Mentarium's screens and message catalogs
 ```
 
-Dependency rules, enforced by lint from Phase 1:
+Folders appear when first needed. Dependency rules, enforced by `eslint.config.js` and tested in `tests/unit/boundaries.test.ts`:
 
 - `core` imports nothing from other modules.
 - `engine`, `knowledge`, `exercises`, `exams`, `progress` and `world` are pure. They never import React, the DOM or `persistence`.
-- Only `ui` imports React.
+- `aero` and `i18n` import nothing from the project, and `persistence` never imports the interface.
+- Only `ui` and `aero` import React.
 - Only `ui` imports `i18n`. Other modules return ids and values, never display text.
 - `world` reads engine results. The engine never reads `world`, so gamification can be switched off safely.
+
+## Reusable parts
+
+Two future apps, Linguarium (languages) and Cantarium (singing), may reuse parts of this one. For now that means only keeping them free of academic logic. There is no shared package: extract one when a second app actually exists.
+
+| Part | Depends on | Specific to Mentarium |
+|---|---|---|
+| `src/aero` | React, Open Sans font set by the app | Nothing. Text and scenery images are passed in |
+| `src/i18n` | Browser `Intl` | The supported languages, in `locale.ts` and `number.ts` |
+| `src/persistence/preferences.ts` | A `Storage`-like object | Nothing. The storage key is passed in |
+| `tools/scene` | Playwright, Chrome with Vulkan | The landscape itself. Output is plain images |
+| PWA setup in `vite.config.ts` | `vite-plugin-pwa` | Name, base path, colours |
+
+Not reusable yet: `StudyScreen` mixes its generic frame (pause, progress, feedback) with exercise types. Split it in Phase 4, when real activity types show where the line belongs. History, progress and gamification follow the same rule when built.
 
 ## Event log
 
@@ -140,7 +156,7 @@ The preference lives in each profile's settings, changed by a discreet selector.
 - Installable as a PWA on desktop and mobile. The same build serves both.
 - The deployment contains only the app and content, never student data.
 - The base path is `/mentarium/`.
-- Updates install in the background and apply between sessions, never during one.
+- Updates download in the background and apply once every Mentarium window is closed, never during a session.
 
 ## Known risks
 
