@@ -1,6 +1,6 @@
 # Mentarium: guide for Claude Code
 
-Local-first adaptive tutor (ENEM, Fuvest, ITA) with an authentic Frutiger Aero look. Static PWA, no backend.
+Local-first adaptive tutor (ENEM, Fuvest, ITA) with an authentic Frutiger Aero look. One web codebase: PWA everywhere, plus an Android app through Capacitor. No backend.
 
 ## Resume here
 
@@ -10,7 +10,7 @@ Local-first adaptive tutor (ENEM, Fuvest, ITA) with an authentic Frutiger Aero l
 
 | Task | Doc |
 |---|---|
-| Modules, storage, stack | [ARCHITECTURE](docs/ARCHITECTURE.md) |
+| Modules, storage, stack, Android, Google Play | [ARCHITECTURE](docs/ARCHITECTURE.md) |
 | Mastery, scheduling, reviews | [ADAPTIVE_ENGINE](docs/ADAPTIVE_ENGINE.md) |
 | Why a teaching choice was made | [LEARNING_SCIENCE](docs/LEARNING_SCIENCE.md) |
 | Exam facts, weights, coverage | [CURRICULUM](docs/CURRICULUM.md) |
@@ -43,7 +43,8 @@ Local-first adaptive tutor (ENEM, Fuvest, ITA) with an authentic Frutiger Aero l
 - Engine numbers live in one config file and are hypotheses to test, not constants.
 - Never fabricate official questions, answer keys, citations or statistics.
 - Never show an estimate as an official score.
-- Never commit study data, backups, credentials or build output.
+- Only `src/platform` may import `@capacitor/*`. Never change the Android app's web address: it would strand student data.
+- Never commit study data, backups, credentials, signing keys or build output.
 
 ## Conventions
 

@@ -17,6 +17,7 @@ You open it, click **Start studying**, and follow along for at most 60 minutes. 
 - Study data stays on your device. No account, server or paid API is required.
 - Estimates are always labelled as estimates.
 - Available in English and Brazilian Portuguese.
+- One app for computers and phones, always usable offline.
 
 ## Installation and usage
 
@@ -35,6 +36,7 @@ Open <http://localhost:4173/mentarium/>. To run all checks, use `npx playwright 
 From Phase 4, Mentarium will:
 
 - Open from a public web page and install on computers and phones, with no account.
+- Offer an Android app, built from the same code. Publication on Google Play is planned for the final phase.
 - Support several students on one device, each with separate progress.
 - Move a student's progress between devices through an export file.
 
@@ -46,7 +48,7 @@ Technical documentation is in English.
 
 | Document | Contents |
 |---|---|
-| [Architecture](docs/ARCHITECTURE.md) | Stack, modules, storage, privacy, risks |
+| [Architecture](docs/ARCHITECTURE.md) | Stack, platforms, storage, Google Play, privacy, risks |
 | [Learning science](docs/LEARNING_SCIENCE.md) | Evidence behind the teaching method |
 | [Adaptive engine](docs/ADAPTIVE_ENGINE.md) | Mastery, scheduling, reviews |
 | [Curriculum](docs/CURRICULUM.md) | Exam facts, weights, coverage strategy |

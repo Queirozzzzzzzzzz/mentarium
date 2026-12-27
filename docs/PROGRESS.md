@@ -5,7 +5,8 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 ## Now
 
 - **Phase 1 is built and passes its automated checks. It is waiting for the owner's visual approval** of the home and study screens.
-- **Next:** Phase 2, only after that approval.
+- **Also open in Phase 1:** the Android build check, added on 2026-12-27 and not started. No native project or Capacitor dependency exists yet.
+- **Next:** visual approval, then the Android build check, then Phase 2. Each needs the owner's go-ahead.
 
 ## What exists
 
@@ -14,6 +15,14 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 - History, Progress and World open a "still being built" message.
 - Preferences are saved in `localStorage` through `PreferenceStore`. Phase 4 moves them into student profiles.
 - Installation and offline use were tested in Chromium only. Real Windows, Android and iOS installs are checked in Phase 4, after deployment.
+
+## Android build check starting point
+
+1. Add Capacitor 9 with only its core, CLI and Android packages. Pin exact versions.
+2. Add an Android build mode: base path `/`, no service worker, separate output folder.
+3. Generate `android/`, extend `.gitignore` for keys and build output, and set Android 10 as the minimum.
+4. Build and test in GitHub Actions. The development computer has no Android SDK and about 40 GB free, so a local Android Studio is optional.
+5. Raise standard buttons from 46 to 48 px, to meet the touch rule in VISUAL_IDENTITY.
 
 ## Phase 2 starting point
 
@@ -37,8 +46,18 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 | 2026-12-27 | Interface and content in pt-BR and en-US. English is the fallback. Content logic is written once, with text per language. |
 | 2026-12-27 | Scenery is a 3D landscape rendered offline to static images. |
 | 2026-12-27 | Keep generic parts reusable for Linguarium and Cantarium, without a shared package. |
+| 2026-12-27 | Android through Capacitor 9, from the same code as the web app. PWA kept for every platform. |
+| 2026-12-27 | IndexedDB on all platforms, plus automatic backup files on native. No SQLite unless tests justify it. |
+| 2026-12-27 | Android cloud backup off, to keep study data on the device. |
+| 2026-12-27 | Phases keep their numbers. Phase 10 added for Google Play. |
 
 ## Open questions
+
+- Final application id: permanent once published. A custom domain would allow a shorter one.
+- Which real Android phone will be used for testing, and its Android version and memory?
+- Is the name "Mentarium" free to use on Google Play and as a trademark?
+- What does the *ECA Digital* require of a free educational app without data collection?
+- Does IndexedDB survive low storage and phone transfer in the Android app? Test in Phase 4.
 
 - ENEM 2027 dates and rules: check when Inep publishes the edital.
 - USP weights for ENEM 2027 results: check the next ENEM-USP resolution.

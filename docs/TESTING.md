@@ -9,9 +9,18 @@
 | Simulation | Vitest | Long-term behaviour of the engine with simulated students |
 | Content | `tools/` validators | Every concept file |
 | End-to-end | Playwright | Real sessions, reload recovery, offline, responsive layouts |
+| Android | Emulators in CI, plus a real phone | Native build, offline start, lifecycle, backup, performance |
 | Accessibility | axe and manual checks | Every screen, light and dark |
 
 Fast layers run on every push. Independent suites run in parallel.
+
+## Android
+
+- The browser tests remain the main suite, since the interface is the same. Android tests cover only what differs: starting offline, back button, keyboard, being closed by the system, backup files and upgrades.
+- Emulators: Android 10 and the newest version. A tablet size is added in Phase 9.
+- `ProfileStore` runs one shared set of tests on every implementation, including inside the Android WebView.
+- Emulators cannot judge speed, memory or touch comfort. Those need a real mid-range phone, at least at the end of Phases 4, 6 and 9.
+- Each release is installed over the previous one, with real-sized data, before it is published.
 
 ## Properties that always hold
 
@@ -62,6 +71,7 @@ Simulations validate the logic, not the teaching. Only real delayed-recall data 
 | Translation completeness | Type checking, content validators |
 | Language detection, number entry and switching | Unit, end-to-end in both languages |
 | Responsive design and accessibility | End-to-end, axe |
+| Android lifecycle, backup, packaging and performance | Android, real phone |
 
 ## Visual review
 

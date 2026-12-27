@@ -17,6 +17,7 @@ Você abre, clica em **Começar estudo** e segue as atividades por no máximo 60
 - Os dados de estudo ficam no seu dispositivo. Não é preciso ter conta, servidor nem API paga.
 - Estimativas são sempre identificadas como estimativas.
 - Disponível em inglês e português do Brasil.
+- Um só aplicativo para computadores e celulares, sempre utilizável sem internet.
 
 ## Instalação e uso
 
@@ -35,6 +36,7 @@ Abra <http://localhost:4173/mentarium/>. Para executar todas as verificações, 
 A partir da Fase 4, o Mentarium vai:
 
 - Abrir em uma página pública e ser instalado em computadores e celulares, sem conta.
+- Oferecer um aplicativo Android, feito com o mesmo código. A publicação no Google Play está prevista para a última fase.
 - Permitir vários estudantes no mesmo dispositivo, cada um com seu próprio progresso.
 - Levar o progresso de um estudante para outro dispositivo por meio de um arquivo de exportação.
 
@@ -46,7 +48,7 @@ A documentação técnica está em inglês.
 
 | Documento | Conteúdo |
 |---|---|
-| [Arquitetura](docs/ARCHITECTURE.md) | Tecnologias, módulos, armazenamento, privacidade, riscos |
+| [Arquitetura](docs/ARCHITECTURE.md) | Tecnologias, plataformas, armazenamento, Google Play, privacidade, riscos |
 | [Ciência da aprendizagem](docs/LEARNING_SCIENCE.md) | Evidências por trás do método de ensino |
 | [Motor adaptativo](docs/ADAPTIVE_ENGINE.md) | Domínio, planejamento, revisões |
 | [Currículo](docs/CURRICULUM.md) | Dados das provas, pesos, estratégia de cobertura |

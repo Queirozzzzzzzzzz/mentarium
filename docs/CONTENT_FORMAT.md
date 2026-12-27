@@ -72,6 +72,10 @@ items:
       Each discount applies to the already reduced price.
 ```
 
+## Packaging
+
+The compiler writes one pack per area, with both languages, and reports its size. Every platform uses the same packs. Images must be SVG or WebP. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
+
 ## Languages
 
 - `pt-BR` is the source language for content, because the exams are Brazilian. `en-US` is translated from it.

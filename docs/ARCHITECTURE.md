@@ -1,6 +1,6 @@
 # Architecture
 
-A static, single-package TypeScript web app. No backend.
+One TypeScript codebase for web, desktop, Android and, later, iOS. No backend.
 
 ## Stack
 
@@ -12,10 +12,11 @@ A static, single-package TypeScript web app. No backend.
 | Spaced repetition | `ts-fsrs` behind our own interface | Maintained, MIT, replaceable |
 | Maths | KaTeX; small custom SVG plotter | Avoids a heavy graphing library |
 | Content | YAML compiled to JSON, validated with Zod | In JSON, an unescaped `\frac` silently becomes a form feed |
+| Android | Capacitor 9 around the same web build | See [Platforms](#platforms) |
 | Languages | Small typed `src/i18n` module and the browser's `Intl` | Two languages need no library; missing messages become type errors |
 | Tests | Vitest, fast-check, Playwright, axe | Unit, property, end-to-end, accessibility |
 
-Versions are pinned exactly. `idb`, `ts-fsrs`, KaTeX, Zod and fast-check are added in the phase that first needs them. There is no state library or router: the app has few screens, and React's built-ins are enough.
+Versions are pinned exactly. `idb`, `ts-fsrs`, KaTeX, Zod, fast-check and Capacitor are added in the phase that first needs them. There is no state library or router: the app has few screens, and React's built-ins are enough.
 
 ## Modules
 
@@ -28,6 +29,7 @@ src/knowledge     knowledge graph, content loading
 src/exercises     templates, answer checking
 src/exams         blueprints, assessments, simulations
 src/persistence   storage, migrations, backup
+src/platform      adapters for files, lifecycle and storage durability
 src/progress      history and metrics
 src/world         XP, achievements, world state
 src/i18n          message catalogs, language detection, formatting
@@ -38,15 +40,125 @@ src/ui            Mentarium's screens and message catalogs
 Folders appear when first needed. Dependency rules, enforced by `eslint.config.js` and tested in `tests/unit/boundaries.test.ts`:
 
 - `core` imports nothing from other modules.
-- `engine`, `knowledge`, `exercises`, `exams`, `progress` and `world` are pure. They never import React, the DOM or `persistence`.
+- `engine`, `knowledge`, `exercises`, `exams`, `progress` and `world` are pure. They never import React, the DOM, `persistence` or `platform`.
+- Only `platform` may import `@capacitor/*`. Everything else uses its interfaces.
 - `aero` and `i18n` import nothing from the project, and `persistence` never imports the interface.
 - Only `ui` and `aero` import React.
 - Only `ui` imports `i18n`. Other modules return ids and values, never display text.
 - `world` reads engine results. The engine never reads `world`, so gamification can be switched off safely.
 
+## Platforms
+
+| Platform | Delivery | Status |
+|---|---|---|
+| Web, Windows, macOS, Linux | PWA on GitHub Pages | Phase 4 |
+| Android 10 or newer | Capacitor app, eventually on Google Play. The PWA also works | Built from Phase 1, published in Phase 10 |
+| iOS | PWA first. A Capacitor app is possible later | Kept possible, not planned |
+
+### Why Capacitor
+
+Mentarium is mostly text, forms and still images. It needs little from the device, and must behave identically everywhere.
+
+| Option | Shared code | Assessment |
+|---|---|---|
+| **Capacitor** (chosen) | Nearly all | Reuses the finished interface, tests and accessibility work. MIT. Also covers iOS |
+| PWA only | All | Simplest, and kept. But Play still needs a wrapper, and storage and backups depend on the browser |
+| PWA wrapped for Play (Trusted Web Activity) | All | Small, but depends on the hosted site and an installed browser. Its data lives in that browser |
+| Tauri 2 | Nearly all | Adds Rust and native binaries per processor type. Its strength is desktop, which the PWA already serves |
+| React Native | Logic only | The Aero interface, KaTeX and SVG would be rewritten and maintained twice |
+| Native Kotlin | None | Best possible performance, at the price of a second app and engine |
+
+Capacitor's cost is that the interface runs in Android's WebView, so speed depends on the device. Reconsider only if the [performance targets](#performance-targets) are missed after optimization.
+
+### One codebase, two builds
+
+| | Web | Android |
+|---|---|---|
+| Base path | `/mentarium/` | `/` |
+| Offline files | Service worker | Bundled in the app. No service worker |
+| Updates | When all windows close | Through the store |
+
+- Android's web address stays at Capacitor's default, `https://localhost`, **permanently**. Browser storage belongs to an address, so changing it would strand every student's data.
+- The native project is generated in `android/` and committed, without keys or build output.
+- The build rejects a WebView too old for the generated code, with a clear bilingual message on how to update it.
+
+### Platform adapters
+
+`src/platform` holds small interfaces, each with a web version and a native one. An adapter is added only when a feature needs it.
+
+| Adapter | Web | Android |
+|---|---|---|
+| Backup files | Download and file picker | System share sheet and file picker |
+| Lifecycle | Page visibility events | App pause, resume and back button |
+| Storage durability | Request persistent storage | The same, plus an automatic backup file |
+
+No adapter is needed for language, theme, reduced motion or number entry: web standards cover them. Mentarium should need **no runtime permission**. Future reminders or sounds would each need their own decision.
+
+### Android behaviour
+
+- **Being closed by the system is normal.** Drafts are saved shortly after typing stops and again on pause, and reopening returns to the same activity.
+- The study clock stops as soon as the app leaves the screen.
+- Back closes a dialog, then pauses the session, then leaves the app. It never discards an answer.
+- Content respects system bars, camera cutouts and the on-screen keyboard.
+- The web app and Android app store data separately. Export and import move progress between them.
+
+### Content packaging
+
+- All content ships inside the app: no download server and no first-run wait.
+- The compiler produces one pack per area, loaded when needed, which keeps memory low.
+- Rough estimate: 11M tokens of content is at most 45 MB of raw text, and compresses to well under the size target. Phase 2 measures it.
+
+### Performance targets
+
+Provisional, on a device with Android 10 and 4 GB of RAM. Revised after the first measurements.
+
+| Measure | Target |
+|---|---|
+| Initial download | Under 50 MB |
+| Memory during study | Under 200 MB, including the WebView's processes |
+| Cold start to a usable home screen | Under 3 seconds |
+| Response to a tap | Under 100 ms |
+| Choosing the next activity | Under 100 ms |
+
+The Phase 1 web build is about 1.3 MB in total. Memory and speed have not been measured on any phone.
+
+## Google Play
+
+Checked against official pages on 2026-12-27. **Recheck everything here at the start of Phase 10.**
+
+| Topic | Requirement | Plan |
+|---|---|---|
+| Format | Signed Android App Bundle (AAB) | Built by GitHub Actions |
+| Application id | Permanent after publication | Proposed: `io.github.queirozzzzzzzzzz.mentarium`. The owner confirms it before Phase 4 |
+| Signing | Google holds the app key, the developer an upload key | Upload key kept outside the repository, with an offline copy. CI uses an encrypted secret |
+| Target API | [36 today](https://developer.android.com/google/play/requirements/target-sdk), and [37 from August 2027](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards) | Capacitor 9 already targets 37 |
+| Large screens | From API 37, apps cannot opt out of rotation and resizing | Layouts already adapt. Tested on tablets |
+| 16 KB memory pages | [Applies to native libraries](https://developer.android.com/guide/practices/page-sizes) | Avoid plugins with native libraries, and verify in CI |
+| Data Safety | [Form required even when nothing is collected](https://support.google.com/googleplay/android-developer/answer/10787469). On-device data need not be declared | Declare no collection or sharing |
+| Privacy policy | Required | One bilingual page on GitHub Pages |
+| Permissions | Each must be justified | None at runtime. Check whether Capacitor's default internet permission can be removed |
+| Audience and rating | Questionnaires. The [Families policy](https://support.google.com/googleplay/android-developer/answer/9893335) applies if children are a target audience | Target teenagers and adults, not children under 13 |
+| Account | [US$25 once](https://support.google.com/googleplay/android-developer/answer/6112435), identity check, age 18 or over | Created by the owner |
+| Testing | New personal accounts need [12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465) before publication | Recruit testers during Phase 9 |
+
+**Installing outside Google Play.** Since September 30, 2026, Brazil is among the countries where certified Android devices [block apps from unregistered developers](https://developer.android.com/developer-verification), apart from an advanced option. A [free limited account](https://developer.android.com/developer-verification/guides/limited-distribution) allows up to 50 authorized devices. Offering an APK on GitHub is therefore not a simple alternative to Play. Until publication, testers can use the PWA.
+
+**Brazilian law.** The *ECA Digital* (Law 15.211/2025), in force since March 2026, protects minors in digital services. Collecting no data and having no ads, chat or purchases reduces exposure, but its duties for an educational app still need checking.
+
+**Content license.** CC BY-SA forbids adding technical restrictions to the content, so Play's optional anti-copy protections stay off.
+
+### Costs
+
+| Item | Cost |
+|---|---|
+| Development tools, GitHub Pages, and CI for a public repository | Free |
+| Google Play account | US$25, once |
+| iOS, if ever pursued | A Mac or cloud Mac, plus Apple's paid yearly membership |
+| Custom domain | Optional |
+
 ## Reusable parts
 
-Two future apps, Linguarium (languages) and Cantarium (singing), may reuse parts of this one. For now that means only keeping them free of academic logic. There is no shared package: extract one when a second app actually exists.
+Two future apps, Linguarium (languages) and Cantarium (singing), may reuse parts of this one. For now that means only keeping them free of academic logic. The apps and repositories stay independent. Copy first, and extract a shared library only when two apps maintain the same code and real changes had to be made twice.
 
 | Part | Depends on | Specific to Mentarium |
 |---|---|---|
@@ -55,6 +167,17 @@ Two future apps, Linguarium (languages) and Cantarium (singing), may reuse parts
 | `src/persistence/preferences.ts` | A `Storage`-like object | Nothing. The storage key is passed in |
 | `tools/scene` | Playwright, Chrome with Vulkan | The landscape itself. Output is plain images |
 | PWA setup in `vite.config.ts` | `vite-plugin-pwa` | Name, base path, colours |
+
+Planned parts with the same potential:
+
+| Part | Linguarium | Cantarium |
+|---|---|---|
+| Event log, profiles, backup, merge | Yes | Yes |
+| `src/platform` and the Android build | Yes | Yes, plus microphone access and low-delay audio, which may need native code |
+| Review scheduling (FSRS wrapper) | Yes, and closer to its original use | Partly: a motor skill is not a remembered fact |
+| Mastery estimate and next-activity scoring | Yes, with other concepts and weights | The structure, not the evidence model |
+| Content compiler and translation checks | Yes | Yes |
+| XP rules and world | Yes | Yes |
 
 Not reusable yet: `StudyScreen` mixes its generic frame (pause, progress, feedback) with exercise types. Split it in Phase 4, when real activity types show where the line belongs. History, progress and gamification follow the same rule when built.
 
@@ -79,6 +202,9 @@ Consequences to respect:
 ## Persistence and backup
 
 - An answer is saved before its feedback appears.
+- **IndexedDB is used on every platform.** SQLite is not adopted: it would add a second storage implementation, a native library and a migration, to serve a log that is only appended to and read in order.
+- Reconsider SQLite only if tests show data loss that backups cannot cover, or if startup misses its target after snapshots. The `ProfileStore` interface keeps that change contained.
+- Capacitor [documents](https://capacitorjs.com/docs/guides/storage) that Android can mark IndexedDB as persistent, while iOS may delete it. The automatic backup below covers both, and iOS needs this decision reviewed first.
 - Migrations have a test fixture for every past version.
 
 ### Student profiles
@@ -97,6 +223,13 @@ Several independent students can share a device, without accounts.
 - Export is one versioned JSON file with the complete profile: events, settings and drafts. It is personal data and is not encrypted, so the app warns before sharing it.
 - Import validates and previews the file before changing anything.
 - An unknown profile id creates a new profile. A known id **merges** events, so progress from both devices is kept.
+
+### Automatic local backup
+
+- In the native app, each completed session writes the same export file to the app's private folder, keeping the last three.
+- If a profile's database is missing or unreadable at startup, the app offers to restore the newest backup.
+- Uninstalling removes these files, so the app still reminds the student to export a copy.
+- Android's cloud backup is turned off, because it would send study data to Google. Direct transfer to a new phone stays allowed if tests show it restores correctly.
 
 ### Ready for optional sync
 
@@ -155,7 +288,7 @@ The preference lives in each profile's settings, changed by a discreet selector.
 - Public on GitHub Pages. GitHub Actions runs checks on every push and deploys `main` from Phase 4.
 - Installable as a PWA on desktop and mobile. The same build serves both.
 - The deployment contains only the app and content, never student data.
-- The base path is `/mentarium/`.
+- Android builds run in GitHub Actions, so no Android tools are needed on the development computer. See [Platforms](#platforms).
 - Updates download in the background and apply once every Mentarium window is closed, never during a session.
 
 ## Known risks
@@ -165,6 +298,11 @@ The preference lives in each profile's settings, changed by a discreet selector.
 | The browser deletes local data | Request persistent storage; remind the student to back up |
 | Other sites on the same `github.io` address share the storage origin | Use a prefixed database name; a custom domain would isolate it |
 | On some systems, an installed app may not share data with the browser | Suggest installing before the first session; export and import move progress |
+| WebView speed and memory on cheap phones are unknown | Measure from Phase 1; pause scenery while studying; smaller images if needed |
+| Android WebView versions vary | Minimum version enforced; tested on the oldest and newest supported Android |
+| The upload key is lost or leaked | Offline copy, encrypted CI secret, and Google's key reset process |
+| Yearly Android target updates | One maintenance update a year, following Capacitor releases |
+| Play policies or review delay publication | The PWA never depends on Play |
 | Live blur is slow on weak phones | Pre-rendered blur (see [VISUAL_IDENTITY](VISUAL_IDENTITY.md)) |
 | Replaying years of events is slow | Snapshots; measured in Phase 9 |
 | Studying in English does not train reading exams in Portuguese | Official items and simulations stay in Portuguese; settings explain this |

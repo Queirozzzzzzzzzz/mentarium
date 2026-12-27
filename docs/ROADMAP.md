@@ -7,15 +7,16 @@ Content figures include both languages, with translation adding about 30%. Token
 | Phase | Result | Output tokens |
 |---|---|---|
 | 0 | Documentation | 25k |
-| 1 | Foundation, visual identity and languages | 100k |
+| 1 | Foundation, visual identity and languages, Android build check | 130k |
 | 2 | Content pipeline and seed curriculum | 470k |
 | 3 | Adaptive engine and reviews | 150k |
-| 4 | Guided daily session: **first usable release** | 150k |
+| 4 | Guided daily session: **first usable release** | 180k |
 | 5 | History and progress | 80k |
 | 6 | Gamification and world | 80k |
 | 7 | ENEM content, essays, simulations | ~6.5M |
 | 8 | Fuvest and ITA completion | ~4M |
 | 9 | Hardening | 70k |
+| 10 | Google Play distribution | 40k |
 
 Studying starts after Phase 4. Content batches then continue alongside Phases 5 and 6.
 
@@ -39,6 +40,15 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [x] The language is saved through an interface that Phase 4 connects to student profiles.
 - [ ] **The owner approves both screens before any other screen is built.**
 
+**Android build check.** Added after the items above were finished, and still to be done:
+
+- [ ] A Capacitor project builds a debug APK in GitHub Actions from the same source as the web app. The web build is unchanged.
+- [ ] The app opens on emulators with Android 10 and the newest Android, in airplane mode, showing the home, study and settings screens in both languages.
+- [ ] Lint allows `@capacitor/*` only in `src/platform`.
+- [ ] Nothing hides behind system bars or the keyboard, and the back button works as documented.
+- [ ] Download size, memory and startup time are recorded, on a real phone if one is available.
+- [ ] Permissions in the final manifest are listed and explained.
+
 ## Phase 2: Content pipeline and seed
 
 - [ ] Content format 1.0 with schema, compiler and all [automated checks](CONTENT_FORMAT.md#automated-checks).
@@ -46,6 +56,7 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [ ] About 25 seed concepts across all areas, in both languages, at `cross_checked`.
 - [ ] Mathematics seeds reach Fuvest or ITA level where natural.
 - [ ] Cost per concept is measured, and content estimates are updated.
+- [ ] Content is packaged by area. Its projected full size fits the [download target](ARCHITECTURE.md#performance-targets).
 
 ## Phase 3: Adaptive engine and reviews
 
@@ -55,6 +66,7 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [ ] Advanced levels open per concept, regardless of overall readiness.
 - [ ] A threshold sweep is documented, and the default is chosen from it.
 - [ ] Every choice has a readable reason.
+- [ ] Choosing the next activity meets its time target with a one-year log, on an Android emulator or phone.
 
 ## Phase 4: Guided daily session
 
@@ -67,6 +79,11 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [ ] Each profile keeps its own language. Switching mid-session keeps the activity, the typed answer and all progress.
 - [ ] Updating from the previous build preserves all progress.
 - [ ] A complete session works offline.
+- [ ] The Android app passes the same session, profile and storage tests as the web app.
+- [ ] Closing the Android app from the system at any point loses at most the last moments of typing.
+- [ ] The automatic backup restores a profile after its database is deleted.
+- [ ] A profile moves from web to Android and back with nothing lost.
+- [ ] Fractions, powers, roots and negative numbers can be entered by touch, without switching keyboards.
 - [ ] Publicly deployed to GitHub Pages, and installed successfully on Windows, Android and iOS.
 - [ ] An illustrated user guide in both languages covers installing, profiles, daily use, backup and moving devices. A non-technical person can follow it unaided.
 
@@ -74,14 +91,14 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 
 - [ ] The calendar shows completed, partial and missed days, neutrally.
 - [ ] Every displayed number matches a replay of the log.
-- [ ] Knowledge map shows all six mastery states.
+- [ ] Knowledge map shows all six mastery states, and works by touch at 360 px.
 - [ ] Measured performance, estimated mastery, estimated retention, readiness and official scores are visibly distinct.
 
 ## Phase 6: Gamification and world
 
 - [ ] 1,000 repeated easy answers earn 0 XP.
 - [ ] Session plans are identical with gamification on and off.
-- [ ] The world is identical after export and import.
+- [ ] The world is identical after export and import, and meets the memory target on Android.
 
 ## Phase 7: ENEM content, essays and simulations
 
@@ -102,7 +119,21 @@ This phase fills gaps in coverage. It is **not** a gate: advanced material is av
 
 ## Phase 9: Hardening
 
-- [ ] Tested on a mid-range Android phone and an ordinary laptop.
+- [ ] All [performance targets](ARCHITECTURE.md#performance-targets) are met on a mid-range Android phone, and the app runs well on an ordinary laptop.
+- [ ] A 60-minute session on Android shows no growing memory use or unusual battery drain.
+- [ ] TalkBack can complete a session.
 - [ ] Startup stays under 2 seconds with a simulated three-year history.
 - [ ] Every past data version migrates, for every profile, with no lost events.
 - [ ] Full accessibility and license audits pass.
+
+## Phase 10: Google Play distribution
+
+The web app does not wait for this phase. Requirements are in [ARCHITECTURE](ARCHITECTURE.md#google-play).
+
+- [ ] Every Play requirement is rechecked against official pages.
+- [ ] The owner has created the account, and approved the application id, name, audience and store listing.
+- [ ] CI builds a signed AAB from a tagged version. The key is not in the repository, and its offline copy has been tested.
+- [ ] Privacy policy, Data Safety, content rating and store listing are complete, in both languages, and match what the app does.
+- [ ] The required closed test is finished, and its problems are resolved.
+- [ ] An update installed over the previous version keeps every profile intact.
+- [ ] **The owner gives final approval, then the app is published in stages.**

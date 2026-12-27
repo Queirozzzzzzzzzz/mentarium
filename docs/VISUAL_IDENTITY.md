@@ -72,6 +72,14 @@ The same world on a clear night: moonlight, stars, soft bioluminescent aqua. Nev
 - Works from 360 px wide, at 200% zoom.
 - Layouts fit both languages, with room for text 30% longer. Labels are never part of an image.
 
+## Touch and mobile
+
+- Touch targets are at least 48 px, with space between them. Nothing depends on hover.
+- The question stays visible while the on-screen keyboard is open.
+- Maths is entered with a small glossy key row above the keyboard: fraction, power, root, minus and decimal separator for the active language. It is our own component, since maths editor libraries are large and replace the system keyboard. The interpreted value is always shown before submission.
+- Scenery runs behind system bars, while controls stay clear of them.
+- On weak devices, the scene drops motion first and image size second. The glass, light and landscape remain.
+
 ## Avoid
 
 SaaS dashboards, flat minimalism, purple gradients, neon, floating blobs, emoji as icons, and decoration near study text.
