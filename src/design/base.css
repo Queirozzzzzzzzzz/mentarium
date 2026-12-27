@@ -1,0 +1,70 @@
+/* Structure shared by every visual style. Colors and materials live in styles/. */
+:root {
+  --font: 'Open Sans Variable', 'Segoe UI', system-ui, sans-serif;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Room taken by a notch, status bar or navigation bar. */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { height: 100%; background: var(--background); }
+body {
+  margin: 0; min-height: 100%; color: var(--text);
+  font: 400 1.0625rem/1.6 var(--font);
+  -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+}
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px var(--field); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Panel ---------- */
+.panel { position: relative; }
+.panel__title { font-size: 0.9375rem; font-weight: 650; }
+.panel__body { padding: clamp(20px, 3.4vw, 34px); }
+
+/* ---------- Buttons ---------- */
+.button { position: relative; cursor: pointer; border: 1px solid transparent; min-height: 48px; padding: 9px 26px; font-weight: 650; }
+.button--large { min-height: 58px; padding: 14px 40px; font-size: 1.125rem; }
+.nav-button { display: inline-grid; justify-items: center; align-content: center; gap: 5px; min-width: 48px; min-height: 48px; padding: 4px; border: 0; background: none; cursor: pointer; }
+.nav-button__icon { position: relative; display: grid; place-items: center; }
+.nav-button__label { font-size: 0.8125rem; font-weight: 650; line-height: 1.3; }
+
+/* ---------- Progress and bars ---------- */
+.progress { height: 18px; border-radius: 99px; overflow: hidden; }
+.progress__fill { height: 100%; min-width: 12px; border-radius: 99px; transition: width 0.7s var(--ease); }
+.bar { height: 20px; border-radius: 99px; }
+
+/* ---------- Fields ---------- */
+.field { width: 100%; min-height: 52px; padding: 10px 16px; border: 1px solid var(--field-edge); border-radius: 12px; background: var(--field); }
+.pick { display: flex; align-items: center; gap: 12px; padding: 11px 16px; min-height: 52px; border: 1px solid var(--field-edge); border-radius: 14px; cursor: pointer; }
+.pick:has(input:checked) { border-color: var(--focus); }
+.pick:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pick input { appearance: none; flex: none; display: grid; place-content: center; width: 24px; height: 24px; margin: 0; border: 1px solid var(--field-edge); border-radius: 50%; outline: none; box-shadow: none; }
+.pick input[type='checkbox'] { border-radius: 7px; }
+
+/* ---------- Dialog ---------- */
+.dialog {
+  --room: calc(100dvh - var(--safe-top) - var(--safe-bottom) - 28px);
+  margin: auto; padding: 0; border: 0; background: none; color: inherit; overflow: visible;
+  width: min(480px, calc(100vw - 28px)); max-height: var(--room);
+  inset: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left);
+}
+.dialog .panel__body { max-height: calc(var(--room) - 28px); overflow: auto; }
+.dialog[open] { animation: arrive 0.35s var(--ease); }
+@keyframes arrive { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+
+/* ---------- Motion ---------- */
+:root[data-motion='off'] *, :root[data-motion='off'] *::before, :root[data-motion='off'] *::after { animation: none !important; transition: none !important; }
+:root[data-motion='off'] :is(.scene__bubble, .scene__glint) { display: none; }
+:root[data-motion='off'] .scene__sky { transform: scale(1.07); }
+
+@media (forced-colors: active) {
+  .button, .nav-button__icon, .pick, .progress { border: 1px solid; }
+  .progress__fill, .pick input:checked { background: Highlight; forced-color-adjust: none; }
+}

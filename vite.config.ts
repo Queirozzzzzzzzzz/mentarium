@@ -2,12 +2,18 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
-export default defineConfig({
-  base: '/mentarium/',
-  build: { assetsInlineLimit: 0 },
+/** `--mode android` builds the same app for the Android package: served from its root, without a service worker. */
+export default defineConfig(({ mode }) => ({
+  base: mode === 'android' ? '/' : '/mentarium/',
+  build: {
+    assetsInlineLimit: 0,
+    outDir: mode === 'android' ? 'dist-android' : 'dist',
+    // The oldest browsers supported. Keep in step with minWebViewVersion in capacitor.config.ts.
+    target: ['chrome111', 'edge111', 'firefox114', 'safari16.4'],
+  },
   plugins: [
     react(),
-    VitePWA({
+    mode !== 'android' && VitePWA({
       // A new version waits until every window is closed, so an update never interrupts a session.
       registerType: 'prompt',
       injectRegister: 'script-defer',
@@ -17,16 +23,16 @@ export default defineConfig({
         short_name: 'Mentarium',
         description: 'Adaptive tutor for ENEM, Fuvest and ITA. Tutor adaptativo para ENEM, Fuvest e ITA.',
         display: 'standalone',
-        background_color: '#6cc3ea',
-        theme_color: '#3a9fe0',
+        background_color: '#f4f6f5',
+        theme_color: '#f4f6f5',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
           { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{html,js,css,webp,png,woff2}'] },
+      workbox: { globPatterns: ['**/*.{html,js,css,webp,png,woff2}'], globIgnores: ['unsupported.html'] },
     }),
   ],
   test: { include: ['tests/unit/**/*.test.ts'] },
-})
+}))

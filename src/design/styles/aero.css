@@ -1,0 +1,216 @@
+/* Frutiger Aero. Light comes from the upper left everywhere. */
+:root[data-style='aero'] {
+  --text: #12324a;
+  --text-soft: #33566f;
+  --accent-text: #05607f;
+  --positive: #256b1c;
+  --attention: #8a4b06;
+  --focus: #006f95;
+
+  --surface: rgb(255 255 255 / 0.95);
+  --surface-2: rgb(240 249 253 / 0.93);
+  --glass-tint: rgb(96 206 236 / 0.5);
+  --title-glow: rgb(228 248 255 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.92);
+  --glass-outline: rgb(22 104 146 / 0.42);
+  --glass-shine: rgb(255 255 255 / 0.5);
+  --glass-shadow: rgb(6 56 86 / 0.38);
+  --field: #ffffff;
+  --field-edge: #7fb4cd;
+  --hairline: rgb(28 116 158 / 0.2);
+
+  /* Text sits on primary, which is dark enough for white. */
+  --leaf-1: #cdf48c;
+  --leaf-2: #62b42c;
+  --primary: #35801a;
+  --leaf-4: #93df4c;
+  --leaf-edge: #2c6f14;
+  --on-primary: #ffffff;
+  --on-primary-shadow: rgb(20 66 4 / 0.75);
+
+  --pearl-1: #ffffff;
+  --pearl-2: #e6f4fa;
+  --pearl-3: #c3e1ee;
+  --pearl-4: #eefaff;
+  --pearl-edge: #7aaec7;
+
+  --veil: rgb(226 243 250 / 0.5);
+  --background: #3a9fe0;
+  --wordmark: #ffffff;
+  /* On upright screens the card sits low, leaving the scenery visible. */
+  --card-place: end;
+  --card-drop: 24vh;
+  --wordmark-shadow: 0 1px 2px rgb(0 60 100 / 0.75), 0 0 14px rgb(0 90 140 / 0.7), 0 3px 10px rgb(0 60 100 / 0.5);
+}
+:root[data-style='aero'][data-theme='dark'] {
+  --text: #e6f6fc;
+  --text-soft: #b3d5e3;
+  --accent-text: #8fe3f5;
+  --positive: #a9ea86;
+  --attention: #ffcf8a;
+  --focus: #8ff0ff;
+
+  --surface: rgb(16 47 71 / 0.95);
+  --surface-2: rgb(10 35 55 / 0.95);
+  --glass-tint: rgb(60 160 190 / 0.26);
+  --title-glow: rgb(10 42 64 / 0.82);
+  --glass-edge: rgb(178 233 247 / 0.5);
+  --glass-outline: rgb(2 18 32 / 0.75);
+  --glass-shine: rgb(190 236 250 / 0.2);
+  --glass-shadow: rgb(0 10 20 / 0.6);
+  --field: #08263b;
+  --field-edge: #4b8ba5;
+  --hairline: rgb(150 215 235 / 0.2);
+
+  --leaf-1: #a6e06a;
+  --leaf-2: #4c9722;
+  --primary: #2a6d14;
+  --leaf-4: #6bbd34;
+  --leaf-edge: #143f08;
+
+  --pearl-1: #5f93aa;
+  --pearl-2: #2f647e;
+  --pearl-3: #1c4a63;
+  --pearl-4: #3d7992;
+  --pearl-edge: #0c2b3f;
+
+  --veil: rgb(6 26 42 / 0.45);
+  --background: #0d2c49;
+}
+
+:where(:root[data-style='aero']) {
+/* ---------- Scene ---------- */
+.scene { position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; background: linear-gradient(#3aa3e4, #cdeefb 55%, #4db3cf); }
+}
+:where(:root[data-style='aero'][data-theme='dark']) {
+.scene { background: linear-gradient(#0a2145, #1f5a77 50%, #0b3350); }
+}
+:where(:root[data-style='aero']) {
+.scene__stage {
+  --ratio: 1.77778;
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: max(100vw, 100vh * var(--ratio)); width: max(100vw, 100lvh * var(--ratio)); aspect-ratio: var(--ratio);
+}
+.scene__sky, .scene__land { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.scene__sky { animation: drift 90s ease-in-out infinite alternate; will-change: transform; }
+.scene__veil { position: absolute; inset: 0; background: var(--veil); opacity: 0; transition: opacity 0.9s var(--ease); }
+.scene--calm .scene__veil { opacity: 1; }
+.scene--calm .scene__bubble, .scene--calm .scene__glint { display: none; }
+.scene--calm .scene__sky { animation-play-state: paused; }
+
+.scene__glint {
+  position: absolute; width: 1.5%; aspect-ratio: 1; opacity: 0;
+  background: radial-gradient(closest-side, #fff, rgb(255 255 255 / 0.35) 28%, transparent),
+    linear-gradient(90deg, transparent, rgb(255 255 255 / 0.95), transparent) center / 100% 6% no-repeat;
+  animation: glint 6s ease-in-out infinite;
+}
+.scene__bubble {
+  position: absolute; bottom: -8%; border-radius: 50%; opacity: 0;
+  background:
+    radial-gradient(circle at 31% 25%, rgb(255 255 255 / 0.98) 0 5%, rgb(255 255 255 / 0.35) 12%, transparent 21%),
+    radial-gradient(circle at 70% 80%, rgb(255 255 255 / 0.6), transparent 24%),
+    radial-gradient(circle, transparent 54%, rgb(190 240 255 / 0.3) 66%, rgb(255 255 255 / 0.72) 70%, transparent 71%);
+  animation: rise 26s linear infinite;
+}
+
+/* ---------- Glass ----------
+   The blurred scenery is a tiny pre-rendered image, so no live blur is needed. */
+.panel {
+  isolation: isolate; border-radius: 26px; padding: 12px;
+  background: linear-gradient(var(--glass-tint), var(--glass-tint)), var(--scene-glass) center bottom / cover fixed;
+  border: 1px solid var(--glass-outline);
+  box-shadow:
+    inset 0 0 0 1.5px var(--glass-edge), inset 0 0 18px var(--glass-shine),
+    0 2px 4px rgb(6 56 86 / 0.25), 0 22px 48px -10px var(--glass-shadow);
+}
+.panel::before { /* hard-edged sheen across the upper half, with diagonal streaks */
+  content: ''; position: absolute; inset: 2px; z-index: -1; border-radius: 24px;
+  background:
+    linear-gradient(112deg, transparent 12%, var(--glass-shine) 12.4%, transparent 24%, transparent 29%, var(--glass-shine) 29.3%, transparent 36%),
+    radial-gradient(130% 62% at 50% -8%, var(--glass-shine) 99%, transparent 100%);
+}
+.panel::after { /* reflection resting below the panel */
+  content: ''; position: absolute; left: 5%; right: 5%; top: calc(100% + 5px); height: 26px; border-radius: 22px 22px 50% 50%;
+  background: linear-gradient(var(--glass-shine), transparent); opacity: 0.7; pointer-events: none;
+}
+.panel--titled { padding: 0 16px 16px; }
+.panel--titled .panel__body { border-radius: 14px; }
+.panel__title { padding: 11px 6px; }
+.panel__title span { padding: 2px 12px; border-radius: 99px; background: var(--title-glow); box-shadow: 0 0 12px 7px var(--title-glow); }
+.panel__body {
+  border-radius: 16px;
+  background: linear-gradient(var(--surface), var(--surface-2));
+  border: 1px solid var(--glass-outline);
+  box-shadow: inset 0 1px 0 var(--glass-edge), inset 0 -14px 26px -18px rgb(25 181 216 / 0.4);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  --c1: var(--pearl-1); --c2: var(--pearl-2); --c3: var(--pearl-3); --c4: var(--pearl-4); --edge: var(--pearl-edge);
+  overflow: hidden; border-color: var(--edge); border-radius: 999px;
+  background: linear-gradient(var(--c1), var(--c2) 48%, var(--c3) 51%, var(--c4));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.5), 0 3px 8px -1px var(--glass-shadow);
+  transition: filter 0.2s, transform 0.12s var(--ease), box-shadow 0.12s;
+}
+.button:hover { filter: brightness(1.05) saturate(1.08); }
+.button:active { transform: translateY(1px) scale(0.99); box-shadow: inset 0 3px 9px rgb(0 40 60 / 0.4); }
+.button--primary {
+  --edge: var(--leaf-edge);
+  background: linear-gradient(var(--leaf-1), var(--leaf-2) 27%, var(--primary) 30%, var(--primary) 68%, var(--leaf-4));
+  color: var(--on-primary); text-shadow: 0 1px 2px var(--on-primary-shadow), 0 0 7px var(--on-primary-shadow);
+}
+.button--large { min-height: 66px; padding: 14px 46px; font-size: 1.32rem; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55), inset 0 -10px 18px -6px rgb(226 255 170 / 0.8), 0 10px 22px -6px var(--glass-shadow), 0 0 26px rgb(168 240 90 / 0.4); }
+
+.nav-button { border-radius: 18px; }
+.nav-button__icon {
+  width: 54px; height: 54px; border-radius: 50%; overflow: hidden;
+  border: 1px solid #0a5678; color: #fff;
+  background: radial-gradient(circle at 50% 108%, #a5f6ff 4%, #2fc3e6 34%, #0c83b4 66%, #0a5f8c);
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.55), 0 5px 12px -2px var(--glass-shadow);
+  transition: transform 0.2s var(--ease), filter 0.2s;
+}
+.nav-button__icon::after { content: ''; position: absolute; left: 11%; right: 11%; top: 4%; height: 46%; border-radius: 50%; background: linear-gradient(rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.12)); }
+.nav-button__icon svg { width: 28px; height: 28px; filter: drop-shadow(0 1px 1.5px rgb(0 50 80 / 0.8)); }
+.nav-button:hover .nav-button__icon { transform: translateY(-2px); filter: brightness(1.1); }
+.nav-button__label {
+  padding: 1px 9px; border-radius: 99px; color: var(--text);
+  background: var(--surface); box-shadow: 0 1px 3px var(--glass-shadow);
+}
+
+/* ---------- Progress ---------- */
+.progress { padding: 2px; background: linear-gradient(rgb(20 80 110 / 0.35), rgb(255 255 255 / 0.65)); border: 1px solid var(--field-edge); }
+.progress__fill {
+  background: linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.2) 46%, transparent 50%), linear-gradient(90deg, #19b5d8, #5cd37a);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.45);
+}
+
+/* ---------- Fields ---------- */
+.field {
+  box-shadow: inset 0 2px 6px rgb(10 70 100 / 0.22), 0 1px 0 var(--glass-edge);
+}
+.pick { background: linear-gradient(var(--pearl-4), var(--field)); }
+.pick:hover { filter: brightness(1.03); }
+.pick:has(input:checked) { box-shadow: inset 0 0 0 1.5px var(--focus), inset 0 0 16px rgb(25 181 216 / 0.35); }
+.pick input { background: radial-gradient(circle at 50% 20%, #fff, #cfe6f0); box-shadow: inset 0 2px 4px rgb(10 70 100 / 0.3); }
+.pick input:checked { background: radial-gradient(circle at 36% 28%, #fff 0 9%, transparent 26%), radial-gradient(circle at 50% 96%, #b5f7ff, #129cc6 52%, #0a5f8c); }
+
+/* ---------- Shared pieces ---------- */
+.pill { padding: 3px 12px; border-radius: 99px; background: var(--surface); }
+.bar { border: 1px solid #0c83b4; background: linear-gradient(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.15) 46%, transparent 50%), linear-gradient(90deg, #19b5d8, #6fdcef); }
+.bar--final { border-color: var(--leaf-edge); background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.15) 46%, transparent 50%), linear-gradient(90deg, #4fab2c, #a0e05c); }
+.dialog::backdrop { background: rgb(8 50 76 / 0.45); }
+}
+
+@media (max-width: 480px) {
+  :where(:root[data-style='aero']) .panel:not(.panel--titled) { padding: 9px; }
+  :where(:root[data-style='aero']) .nav-button { padding: 4px 0; }
+  :where(:root[data-style='aero']) .nav-button__icon { width: 50px; height: 50px; }
+  :where(:root[data-style='aero']) .nav-button__label { padding-inline: 6px; }
+}
+
+@keyframes drift { from { transform: scale(1.07) translateX(-2.6%); } to { transform: scale(1.07) translateX(2.6%); } }
+@keyframes glint { 0%, 62%, 100% { opacity: 0; transform: scale(0.4); } 80% { opacity: 0.9; transform: scale(1); } }
+@keyframes rise {
+  0% { opacity: 0; transform: translate(0, 0); } 10% { opacity: 0.85; }
+  50% { transform: translate(28px, -58vh); } 88% { opacity: 0.7; } 100% { opacity: 0; transform: translate(-12px, -112vh); }
+}

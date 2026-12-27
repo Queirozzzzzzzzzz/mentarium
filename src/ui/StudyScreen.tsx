@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, type FormEvent } from 'react'
-import { GlassPanel, GlossButton, Pick, ProgressTube } from '../aero/index.ts'
+import { Button, Panel, Pick, ProgressBar } from '../design/index.ts'
 import { formatNumber, formatReais, parseNumber } from '../i18n/index.ts'
 import { useLanguage } from './language.tsx'
 import { activities, previewText, type Activity } from './preview/activities.ts'
@@ -31,13 +31,13 @@ export function StudyScreen({ state, onChange, onPause, onFinish }: Props) {
   return (
     <main className="study">
       <header className="study__bar">
-        <GlossButton onClick={onPause}>{t('pause')}</GlossButton>
+        <Button onClick={onPause}>{t('pause')}</Button>
         <div className="study__progress">
-          <ProgressTube value={(state.step + (state.checked ? 1 : 0)) / activities.length} label={t('sessionProgress')} text={t('stepOf', { step: state.step + 1, total: activities.length })} />
+          <ProgressBar value={(state.step + (state.checked ? 1 : 0)) / activities.length} label={t('sessionProgress')} text={t('stepOf', { step: state.step + 1, total: activities.length })} />
         </div>
-        <p className="study__step">{t('stepOf', { step: state.step + 1, total: activities.length })}</p>
+        <p className="study__step pill">{t('stepOf', { step: state.step + 1, total: activities.length })}</p>
       </header>
-      <GlassPanel className="study__card">
+      <Panel className="study__card">
         <form onSubmit={submit} noValidate>
           <p className="eyebrow">{previewText[locale].topic}</p>
           <h1 ref={heading} tabIndex={-1} className="study__prompt">{text.prompt}</h1>
@@ -62,12 +62,12 @@ export function StudyScreen({ state, onChange, onPause, onFinish }: Props) {
           </div>
           <div className="study__actions" ref={next}>
             {state.checked
-              ? <GlossButton tone="leaf" onClick={() => (last ? onFinish() : onChange({ ...initialStudy, step: state.step + 1 }))}>{last ? t('finish') : t('continue')}</GlossButton>
-              : <GlossButton tone="leaf" type="submit" aria-disabled={!ready}>{t('check')}</GlossButton>}
+              ? <Button primary onClick={() => (last ? onFinish() : onChange({ ...initialStudy, step: state.step + 1 }))}>{last ? t('finish') : t('continue')}</Button>
+              : <Button primary type="submit" aria-disabled={!ready}>{t('check')}</Button>}
           </div>
         </form>
-      </GlassPanel>
-      <p className="study__note">{t('previewNote')}</p>
+      </Panel>
+      <p className="study__note pill">{t('previewNote')}</p>
     </main>
   )
 }
@@ -75,11 +75,20 @@ export function StudyScreen({ state, onChange, onPause, onFinish }: Props) {
 function NumericField({ draft, value, locked, onDraft }: { draft: string; value: number | null; locked: boolean; onDraft: (draft: string) => void }) {
   const { t, locale } = useLanguage()
   const id = useId()
+  const group = useRef<HTMLDivElement>(null)
+
+  // Opening the on-screen keyboard or rotating the phone can leave the field outside the visible area.
+  useEffect(() => {
+    const reveal = () => { if (group.current?.contains(document.activeElement)) group.current.scrollIntoView({ block: 'nearest' }) }
+    window.addEventListener('resize', reveal)
+    return () => window.removeEventListener('resize', reveal)
+  }, [])
+
   const hint = draft === '' ? '' : value === null ? t('notANumber', { example: formatNumber(1234.5, locale, { minimumFractionDigits: 2 }) }) : t('readAs', { value: formatReais(value, locale) })
   return (
-    <div className="study__field">
+    <div className="study__field" ref={group}>
       <label htmlFor={id}>{t('answerInReais')}</label>
-      <input id={id} className="well" inputMode="decimal" autoComplete="off" value={draft} readOnly={locked} aria-describedby={`${id}-hint`} onChange={(event) => onDraft(event.target.value)} />
+      <input id={id} className="field" inputMode="decimal" autoComplete="off" value={draft} readOnly={locked} aria-describedby={`${id}-hint`} onChange={(event) => onDraft(event.target.value)} />
       <p id={`${id}-hint`} className="study__hint" aria-live="polite">{hint}</p>
     </div>
   )
@@ -91,7 +100,7 @@ function StepBars({ activity }: { activity: Activity }) {
   return (
     <ol className="bars">
       {activity.steps.map((step, index) => (
-        <li key={index}><span>{formatReais(step, locale)}</span><i style={{ width: `${(step / max) * 100}%` }} /></li>
+        <li key={index}><span>{formatReais(step, locale)}</span><i className={`bar ${index === activity.steps.length - 1 ? 'bar--final' : ''}`} style={{ width: `${(step / max) * 100}%` }} /></li>
       ))}
     </ol>
   )

@@ -1,4 +1,4 @@
-import { GlassPanel, GlossButton, icons, OrbButton, ProgressTube } from '../aero/index.ts'
+import { Button, icons, NavButton, Panel, ProgressBar } from '../design/index.ts'
 import { useLanguage } from './language.tsx'
 import { activities, minutes, previewText } from './preview/activities.ts'
 
@@ -15,21 +15,21 @@ export function HomeScreen({ completed, started, onStart, onOpen }: Props) {
     <div className="home">
       <header className="home__header"><h1 className="wordmark">{t('appName')}</h1></header>
       <main className="home__main">
-        <GlassPanel className="home__card" title={<p className="home__today"><span>{t('today')}</span><span>{t('previewBadge')}</span></p>}>
+        <Panel className="home__card" title={<p className="home__today"><span>{t('today')}</span><span>{t('previewBadge')}</span></p>}>
           <h2 className="home__topic">{text.topic}</h2>
           <p className="home__objective">{text.objective}</p>
           {started && (
             <div className="home__progress">
-              <ProgressTube value={completed / activities.length} label={t('sessionProgress')} text={stepText} />
+              <ProgressBar value={completed / activities.length} label={t('sessionProgress')} text={stepText} />
               <p>{stepText}</p>
             </div>
           )}
-          <GlossButton tone="leaf" large onClick={onStart}>{started ? t('resume') : t('start')}</GlossButton>
+          <Button primary large onClick={onStart}>{started ? t('resume') : t('start')}</Button>
           <p className="home__duration">{t('duration', { count: minutes })}</p>
-        </GlassPanel>
+        </Panel>
       </main>
       <nav className="home__nav" aria-label={t('navigation')}>
-        {places.map(([place, icon]) => <OrbButton key={place} icon={icon} label={t(place)} onClick={() => onOpen(place)} />)}
+        {places.map(([place, icon]) => <NavButton key={place} icon={icon} label={t(place)} onClick={() => onOpen(place)} />)}
       </nav>
     </div>
   )

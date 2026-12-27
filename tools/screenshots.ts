@@ -14,10 +14,11 @@ const text = {
 }
 mkdirSync(out, { recursive: true })
 const browser = await chromium.launch()
-await Promise.all((['pt-BR', 'en-US'] as const).flatMap((locale) => Object.entries(sizes).flatMap(([device, viewport]) => (['light', 'dark'] as const).map(async (colorScheme) => {
+await Promise.all((['pt-BR', 'en-US'] as const).flatMap((locale) => Object.entries(sizes).flatMap(([device, viewport]) => (['light', 'dark'] as const).flatMap((colorScheme) => (['modern', 'aero'] as const).map(async (style) => {
   const page = await browser.newPage({ viewport, locale, colorScheme, deviceScaleFactor: device === 'mobile' ? 2 : 1, reducedMotion: 'reduce' })
-  const shot = (name: string) => page.screenshot({ path: `${out}/${device}-${name}-${colorScheme === 'light' ? 'day' : 'night'}-${locale}.jpg`, quality: 88 })
+  const shot = (name: string) => page.screenshot({ path: `${out}/${style}-${device}-${name}-${colorScheme === 'light' ? 'day' : 'night'}-${locale}.jpg`, quality: 88 })
   const w = text[locale]
+  await page.addInitScript((value) => localStorage.setItem('mentarium-preferences', JSON.stringify({ style: value })), style)
   await page.goto(base, { waitUntil: 'networkidle' })
   await shot('home')
   await page.getByRole('button', { name: w.settings }).click()
@@ -29,5 +30,5 @@ await Promise.all((['pt-BR', 'en-US'] as const).flatMap((locale) => Object.entri
   await page.getByRole('button', { name: w.check }).click()
   await shot('feedback')
   await page.close()
-}))))
+})))))
 await browser.close()

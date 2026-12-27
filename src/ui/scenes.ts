@@ -1,4 +1,4 @@
-import type { SceneImages } from '../aero/index.ts'
+import type { SceneImages } from '../design/index.ts'
 
 const files = import.meta.glob<string>('../assets/scene/*.webp', { eager: true, import: 'default', query: '?url' })
 const url = (name: string) => files[`../assets/scene/${name}.webp`]!

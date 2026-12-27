@@ -2,11 +2,12 @@
 
 **English** | [Português (Brasil)](README.pt-BR.md)
 
-A personal, local-first tutor for Brazilian university entrance exams (ENEM, Fuvest and ITA), set in a peaceful Frutiger Aero world.
+A personal, local-first tutor for Brazilian university entrance exams (ENEM, Fuvest and ITA), with a choice of two looks: a clean modern one and a peaceful Frutiger Aero world.
 
 You open it, click **Start studying**, and follow along for at most 60 minutes. Mentarium decides what is worth studying, skips what you already know, and brings knowledge back just before you would forget it.
 
-![Home screen: a glass card over a sunny lake, green hills and white futuristic buildings](docs/screenshots/desktop-home-day-en-US.jpg)
+![Modern style: a white card on a quiet light background](docs/screenshots/modern-desktop-home-day-en-US.jpg)
+![Frutiger Aero style: a glass card over a sunny lake, green hills and white futuristic buildings](docs/screenshots/aero-desktop-home-day-en-US.jpg)
 
 > **Status: design preview. The learning engine and content do not exist yet.** See [docs/PROGRESS.md](docs/PROGRESS.md).
 
@@ -33,6 +34,8 @@ npm run preview
 
 Open <http://localhost:4173/mentarium/>. To run all checks, use `npx playwright install chromium` once, then `npm run check`.
 
+An Android test build exists for developers. See [how to install it](docs/TESTING.md#installing-a-test-build).
+
 From Phase 4, Mentarium will:
 
 - Open from a public web page and install on computers and phones, with no account.
@@ -53,7 +56,7 @@ Technical documentation is in English.
 | [Adaptive engine](docs/ADAPTIVE_ENGINE.md) | Mastery, scheduling, reviews |
 | [Curriculum](docs/CURRICULUM.md) | Exam facts, weights, coverage strategy |
 | [Content format](docs/CONTENT_FORMAT.md) | Authoring, validation, licensing |
-| [Visual identity](docs/VISUAL_IDENTITY.md) | Frutiger Aero design rules |
+| [Visual identity](docs/VISUAL_IDENTITY.md) | Design rules of both visual styles |
 | [Gamification](docs/GAMIFICATION.md) | XP, achievements, evolving world |
 | [Roadmap](docs/ROADMAP.md) | Phases and acceptance criteria |
 | [Progress](docs/PROGRESS.md) | Current state and next step |

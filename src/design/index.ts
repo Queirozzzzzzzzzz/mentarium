@@ -1,4 +1,6 @@
-import './aero.css'
+import './base.css'
+import './styles/modern.css'
+import './styles/aero.css'
 export * from './components.tsx'
 export { icons } from './icons.tsx'
 export { Scene, type SceneImages } from './Scene.tsx'

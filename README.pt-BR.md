@@ -2,11 +2,12 @@
 
 [English](README.md) | **Português (Brasil)**
 
-Um tutor pessoal para vestibulares brasileiros (ENEM, Fuvest e ITA), que funciona no seu próprio dispositivo e se passa em um tranquilo mundo Frutiger Aero.
+Um tutor pessoal para vestibulares brasileiros (ENEM, Fuvest e ITA), que funciona no seu próprio dispositivo e oferece dois visuais: um moderno e limpo e um tranquilo mundo Frutiger Aero.
 
 Você abre, clica em **Começar estudo** e segue as atividades por no máximo 60 minutos. O Mentarium decide o que vale a pena estudar, pula o que você já sabe e retoma cada conhecimento pouco antes de você esquecê-lo.
 
-![Tela inicial: um cartão de vidro sobre um lago ensolarado, colinas verdes e prédios brancos futuristas](docs/screenshots/desktop-home-day-pt-BR.jpg)
+![Estilo Moderno: um cartão branco sobre um fundo claro e discreto](docs/screenshots/modern-desktop-home-day-pt-BR.jpg)
+![Estilo Frutiger Aero: um cartão de vidro sobre um lago ensolarado, colinas verdes e prédios brancos futuristas](docs/screenshots/aero-desktop-home-day-pt-BR.jpg)
 
 > **Situação: prévia do design. O motor de aprendizagem e o conteúdo ainda não existem.** Veja [docs/PROGRESS.md](docs/PROGRESS.md).
 
@@ -33,6 +34,8 @@ npm run preview
 
 Abra <http://localhost:4173/mentarium/>. Para executar todas as verificações, use `npx playwright install chromium` uma vez e depois `npm run check`.
 
+Há uma versão de teste para Android, voltada a desenvolvedores. Veja [como instalá-la](docs/TESTING.md#installing-a-test-build).
+
 A partir da Fase 4, o Mentarium vai:
 
 - Abrir em uma página pública e ser instalado em computadores e celulares, sem conta.
@@ -53,7 +56,7 @@ A documentação técnica está em inglês.
 | [Motor adaptativo](docs/ADAPTIVE_ENGINE.md) | Domínio, planejamento, revisões |
 | [Currículo](docs/CURRICULUM.md) | Dados das provas, pesos, estratégia de cobertura |
 | [Formato do conteúdo](docs/CONTENT_FORMAT.md) | Autoria, validação, licenciamento |
-| [Identidade visual](docs/VISUAL_IDENTITY.md) | Regras de design Frutiger Aero |
+| [Identidade visual](docs/VISUAL_IDENTITY.md) | Regras de design dos dois estilos visuais |
 | [Gamificação](docs/GAMIFICATION.md) | XP, conquistas, mundo em evolução |
 | [Roteiro](docs/ROADMAP.md) | Fases e critérios de aceitação |
 | [Progresso](docs/PROGRESS.md) | Estado atual e próximo passo |

@@ -1,0 +1,90 @@
+/* Modern: quiet surfaces, one accent color, thin lines, almost no shadow. */
+:root[data-style='modern'] {
+  --text: #1d2a2c;
+  --text-soft: #536265;
+  --accent-text: #1b6360;
+  --positive: #2b6a3e;
+  --attention: #87500f;
+  --focus: #1f6f6b;
+
+  --background: #f4f6f5;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --field: #ffffff;
+  --field-edge: #7d8d8f;
+  --hairline: #dde4e3;
+
+  --primary: #1f6f6b;
+  --primary-hover: #195d59;
+  --on-primary: #ffffff;
+  --quiet-hover: #e9eeed;
+  --selected: #e9f3f2;
+  --track: #dfe6e5;
+  --shadow: 0 1px 2px rgb(20 40 42 / 0.05), 0 8px 24px -16px rgb(20 40 42 / 0.2);
+  --backdrop: rgb(20 32 34 / 0.4);
+
+  --wordmark: var(--text);
+  --card-align: start;
+}
+:root[data-style='modern'][data-theme='dark'] {
+  --text: #e6edec;
+  --text-soft: #a6b4b4;
+  --accent-text: #86cfc9;
+  --positive: #94d3a2;
+  --attention: #efc07f;
+  --focus: #86cfc9;
+
+  --background: #121819;
+  --surface: #1a2223;
+  --surface-2: #1a2223;
+  --field: #141b1c;
+  --field-edge: #6b7c7e;
+  --hairline: #2d3839;
+
+  --primary: #86cfc9;
+  --primary-hover: #9bdad5;
+  --on-primary: #0f2624;
+  --quiet-hover: #243031;
+  --selected: #1d3231;
+  --track: #2d3839;
+  --shadow: none;
+  --backdrop: rgb(0 0 0 / 0.55);
+}
+
+:where(:root[data-style='modern']) {
+.panel { border: 1px solid var(--hairline); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.panel__title { padding: 14px clamp(20px, 3.4vw, 34px); border-bottom: 1px solid var(--hairline); color: var(--text-soft); font-weight: 600; }
+
+.button { border-color: var(--field-edge); border-radius: 10px; background: var(--surface); font-weight: 600; transition: background-color 0.15s; }
+.button:hover { background: var(--quiet-hover); }
+.button--primary { border-color: transparent; background: var(--primary); color: var(--on-primary); }
+.button--primary:hover { background: var(--primary-hover); }
+
+.nav-button { padding: 8px 12px; border-radius: 10px; color: var(--text-soft); transition: background-color 0.15s, color 0.15s; }
+.nav-button:hover { background: var(--quiet-hover); color: var(--text); }
+.nav-button__icon svg { width: 22px; height: 22px; stroke-width: 1.75; }
+.nav-button__label { font-weight: 600; }
+
+.progress { height: 8px; background: var(--track); }
+.progress__fill { background: var(--primary); }
+.bar { height: 12px; background: var(--field-edge); }
+.bar--final { background: var(--primary); }
+
+.field, .pick { border-radius: 10px; }
+.pick:hover { background: var(--quiet-hover); }
+.pick:has(input:checked) { background: var(--selected); box-shadow: inset 0 0 0 1px var(--focus); }
+.pick input { width: 22px; height: 22px; background: var(--field); }
+.pick input:checked { border-color: var(--primary); background: var(--primary); }
+.pick input:checked::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--on-primary); }
+.pick input[type='checkbox']:checked::before { width: 13px; height: 13px; border-radius: 0; clip-path: polygon(14% 44%, 0 60%, 42% 100%, 100% 20%, 85% 6%, 40% 70%); }
+
+.dialog::backdrop { background: var(--backdrop); }
+}
+
+@media (max-width: 480px) {
+  :where(:root[data-style='modern']) .nav-button { flex: auto; padding-inline: 4px; }
+}
+@media (min-width: 900px) {
+  :where(:root[data-style='modern']) .nav-button { display: inline-flex; align-items: center; gap: 8px; }
+  :where(:root[data-style='modern']) .nav-button__label { font-size: 0.9375rem; }
+}

@@ -5,6 +5,7 @@
 export interface Preferences {
   /** null follows the browser. */
   locale: string | null
+  style: 'modern' | 'aero'
   theme: 'auto' | 'light' | 'dark'
   animations: boolean
 }
@@ -14,7 +15,7 @@ export interface PreferenceStore {
   write(preferences: Preferences): void
 }
 
-export const defaultPreferences: Preferences = { locale: null, theme: 'auto', animations: true }
+export const defaultPreferences: Preferences = { locale: null, style: 'modern', theme: 'auto', animations: true }
 
 export function createBrowserPreferenceStore(storage: Pick<Storage, 'getItem' | 'setItem'>, key: string): PreferenceStore {
   return {
@@ -39,6 +40,7 @@ function sanitize(value: unknown): Preferences {
   const raw = (typeof value === 'object' && value !== null ? value : {}) as Partial<Record<keyof Preferences, unknown>>
   return {
     locale: typeof raw.locale === 'string' ? raw.locale : defaultPreferences.locale,
+    style: raw.style === 'aero' ? raw.style : defaultPreferences.style,
     theme: raw.theme === 'light' || raw.theme === 'dark' ? raw.theme : defaultPreferences.theme,
     animations: typeof raw.animations === 'boolean' ? raw.animations : defaultPreferences.animations,
   }
