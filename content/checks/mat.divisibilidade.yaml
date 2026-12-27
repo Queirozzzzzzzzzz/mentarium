@@ -1,11 +1,11 @@
-content: 'a32a118b601d'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: 'a98781321fd0'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
   fitas: [6, 6]
   engrenagens: [5, 5]
-  resto-de-potencia: [5, 2]
+  resto-de-potencia: [1, 3]
   zeros-do-fatorial: [51, 53]

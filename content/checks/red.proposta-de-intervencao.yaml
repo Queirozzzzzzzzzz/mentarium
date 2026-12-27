@@ -1,9 +1,9 @@
-content: 'e6fa8176a5f2'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: 'f300794e48cf'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
-  mais-completa: [escolas, escolas]
-  o-que-falta: [meio, meio]
+  mais-completa: [C, A]
+  o-que-falta: [B, D]

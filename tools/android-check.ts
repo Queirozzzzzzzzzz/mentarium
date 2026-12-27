@@ -1,11 +1,13 @@
 /**
  * Installs the APK on the connected Android device or emulator, turns on airplane mode and uses the app.
- * Usage: node tools/android-check.ts <apk> <output folder>. Needs `adb`. Erases the app's data on that device.
+ * Usage: node tools/android-check.ts <apk> <output folder> [benchmark.js]. Needs `adb`. Erases the app's data on that device.
+ * The benchmark comes from tools/benchmark.ts.
  */
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, statSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import type { Timing } from './simulation/benchmark.ts'
 
-const [apk, out] = process.argv.slice(2)
+const [apk, out, benchmark] = process.argv.slice(2)
 if (!apk || !out) throw new Error('Usage: node tools/android-check.ts <apk> <output folder>')
 mkdirSync(out, { recursive: true })
 
@@ -41,13 +43,13 @@ const closeKeyboard = async () => { if (await until(keyboardShown, Boolean, 3000
 const isInFront = () => /(topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*mentarium/.test(attempt('dumpsys activity activities'))
 
 /** Runs JavaScript in the app's page, through the debugging port that only debug builds open. */
-async function evaluate<T>(expression: string): Promise<T> {
+async function evaluate<T>(expression: string, ms = 10_000): Promise<T> {
   adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid()}`)
   const pages = await (await fetch('http://127.0.0.1:9333/json')).json() as { type: string; webSocketDebuggerUrl: string }[]
   const socket = new WebSocket(pages.find((page) => page.type === 'page')!.webSocketDebuggerUrl)
   try {
     return await new Promise<T>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('The page did not answer')), 10_000)
+      const timer = setTimeout(() => reject(new Error('The page did not answer')), ms)
       socket.onerror = () => reject(new Error('Could not talk to the page'))
       socket.onopen = () => socket.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true, userGesture: true } }))
       socket.onmessage = ({ data }) => {
@@ -189,6 +191,13 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   note(`Cold start until the first frame: ${times.sort((a, b) => a - b)[1]} ms (median of 3)`)
   await kept(); await sleep(3000)
   note(`Memory in Aero: ${Math.round(Number(/TOTAL(?: PSS:)?\s+(\d+)/.exec(shell(`dumpsys meminfo ${id}`))?.[1]) / 1024)} MB, app process only`)
+
+  if (benchmark) {
+    const { expected, ...engine } = await evaluate<Timing & { expected: number }>(readFileSync(benchmark, 'utf8'), 240_000)
+    note(`Engine with one year of study (${engine.events} events, ${engine.megabytes.toFixed(1)} MB, ${engine.concepts} concepts): choosing takes ${engine.median.toFixed(1)} ms (median), ${engine.worst.toFixed(1)} ms (worst). Reading the whole log takes ${Math.round(engine.replay)} ms`)
+    check('choosing the next activity takes less than 100 ms', engine.worst < 100, engine.worst)
+    check('the engine makes the same choices as on a computer', engine.fingerprint === expected, engine)
+  }
 }
 
 const log = adb('logcat', '-d')

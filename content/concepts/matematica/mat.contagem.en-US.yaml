@@ -1,4 +1,4 @@
-matches: "c8cfd143d28c"
+matches: "f225bcd22c18"
 title: Counting principles
 objectives:
   ordem: Decide whether order and repetition matter, and count the cases
@@ -39,7 +39,7 @@ items:
       In a laboratory, each pair of computers must be connected by its own cable. How many cables are needed for [[n]] computers?
     hint: The cable from A to B is the same as the one from B to A.
     solution: |-
-      Each computer connects to [[u]] others. The product, [[dobro]], counts each cable twice, once per end. Divide by 2.
+      Each of the [[n]] computers connects to [[u]] others. The product \([[n]] \cdot [[u]] = [[dobro]]\) counts each cable twice, once per end. Divide by 2.
   comissao:
     prompt: |-
       A department has [[f]] physicists and [[m]] mathematicians. How many four-person committees have at least one physicist?
@@ -51,4 +51,4 @@ items:
       A robot moves on a square grid, always one unit to the right or one unit up. It starts at \((0, 0)\) and must reach \(([[a]], [[b]])\) without passing through the point \(([[c]], [[d]])\), which is blocked. How many paths are possible?
     hint: How many paths go through the blocked point?
     solution: |-
-      A full path has [[passos]] steps, of which [[a]] are to the right: there are [[todos]] paths. Those that go through the blocked point combine [[ate]] routes to it with [[depois]] routes from there to the destination. Multiply these two numbers and subtract from the total.
+      A full path has [[passos]] steps. Just choose which [[a]] of them go to the right: there are \(\binom{[[passos]]}{[[a]]} = [[todos]]\) paths. Those that go through the blocked point combine [[ate]] routes to it with [[depois]] routes from there to the destination. Multiply these two numbers and subtract from the total.

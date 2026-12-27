@@ -1,4 +1,4 @@
-matches: "f184a0d41d57"
+matches: "eb23d4fe5ab2"
 title: Inference in English texts
 objectives:
   finalidade: Identify why a text was written and what it asks of the reader
@@ -8,7 +8,7 @@ explanations:
     To infer is to put clues together, like seeing a wet umbrella and concluding that it is raining. You do not need to translate every word. Look for who is speaking, to whom and why, and see which explanation makes **all** the clues fit.
     Beware of the option that repeats a word from the text: it catches the eye but may say something else.
   preciso: |-
-    A good inference passes two tests. First: which part of the text supports it? If you cannot point to it, the idea came from you, not from the text. Second: does any part contradict it? Markers such as *while*, *so* and *already* signal simultaneity, consequence and a broken expectation, and they often hold the main clue.
+    A good inference passes two tests. First: which part of the text supports it? If you cannot point to it, the idea came from you, not from the text. Second: does any part contradict it? Markers such as *while*, *so* and *already* can signal simultaneity, consequence and a broken expectation, and they often hold the main clue.
 examples:
   aviso:
     prompt: 'A sign in a café says: "Our Wi-Fi is on a break. Talk to each other!" What does it tell people, and in what tone?'
@@ -25,7 +25,7 @@ items:
     prompt: What is the main purpose of the message?
     options:
       alternativa: To announce shorter hours and point to another place to study in the evening
-      centro: To invite readers to the opening of a community centre
+      centro: To invite readers to the opening of a community center
       cartao: To ask readers to renew their library card
       queixa: To answer readers' complaints about the lack of light
     solution: |-
@@ -39,4 +39,4 @@ items:
       atraso: Because it helps her not to be late for dinner
       dinheiro: Because she thinks the repair is too expensive
     solution: |-
-      The watch is "broken", so "works" does not refer to telling the time. The next line explains: it reminds her of who "used to" be late for dinner. The one who was late was that person, not the grandmother. The price of the repair does not appear in the text.
+      The watch is "broken", so "works" does not refer to telling the time. The next line explains: it reminds her of someone who "used to" be late for dinner. The one who was late was that person, not the grandmother. The price of the repair does not appear in the text.

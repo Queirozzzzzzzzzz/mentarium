@@ -1,4 +1,4 @@
-matches: "ad5bfc8fab15"
+matches: "db4d1e7c08c1"
 title: Divisibility and remainders
 objectives:
   mdc-mmc: Use the greatest common divisor and the least common multiple
@@ -6,7 +6,7 @@ objectives:
 explanations:
   intuicao: |-
     If you want to **split** different things into equal pieces, look for a common divisor. If you want to know when different cycles **coincide again**, look for a common multiple. The divisor is less than or equal to the given numbers, and the multiple is greater than or equal to them.
-    Remainders of powers repeat in cycles, like the days of the week. Find the cycle, and only the position within it matters.
+    Remainders of powers end up repeating in cycles, like the days of the week. Sometimes the first few fall outside the cycle. Find the cycle and, within it, only the position matters.
   preciso: |-
     For positive \(a\) and \(b\), \(\text{gcd}(a, b) \cdot \text{lcm}(a, b) = a \cdot b\). The remainder of a product is the remainder of the product of the remainders, so you can reduce at every step.
     The exponent of a prime \(p\) in \(n!\) is \(\left\lfloor \frac{n}{p} \right\rfloor + \left\lfloor \frac{n}{p^2} \right\rfloor + \left\lfloor \frac{n}{p^3} \right\rfloor + \cdots\), because multiples of \(p^2\) contribute one extra factor, those of \(p^3\) another, and so on.
@@ -30,10 +30,10 @@ misconceptions:
 items:
   fitas:
     prompt: |-
-      A tailor has two ribbons, one of [[a]] and the other of [[b]]. They want to cut both into equal pieces, as long as possible, with nothing left over. How long will each piece be?
+      A dressmaker has two ribbons, one of [[a]] and the other of [[b]], and wants to cut both into equal pieces, as long as possible, with nothing left over. How long will each piece be?
     hint: The length of the piece must divide both measurements.
     solution: |-
-      The length we want is the greatest common divisor of the two measurements. The first ribbon gives [[p]] pieces and the second, [[q]]. Since these two numbers have no common divisor other than 1, no longer piece is possible.
+      The length we want is the greatest common divisor of the two measurements. The first is [[p]] times [[g]] and the second is [[q]] times [[g]]. Since [[p]] and [[q]] have no common divisor other than 1, no longer piece is possible.
   engrenagens:
     prompt: |-
       Two gears are meshed. The smaller has [[a]] teeth and the larger has [[b]]. One tooth on each is marked at the point of contact. How many full turns does the smaller gear make until the two marks meet again at that point?
@@ -46,7 +46,7 @@ items:
     solution: |-
       The remainders of the powers of 3 divided by 7 are 3, 2, 6, 4, 5, 1, and then they repeat. The cycle has length 6. Since \([[n]] = 6 \cdot [[q]] + [[r]]\), the remainder is the same as that of \(3^{[[r]]} = [[pot]]\).
   zeros-do-fatorial:
-    prompt: How many zeros are there at the end of the number \([[n]]!\)?
+    prompt: How many zeros does the number \([[n]]!\) end with?
     hint: Each final zero needs a factor of 10, that is, a 2 and a 5. Which of them is rarer?
     solution: |-
       There are more than enough factors of 2, so just count the factors of 5. Multiples of 5 contribute [[c1]], those of 25 contribute another [[c2]] and those of 125 another [[c3]]. Add the three numbers.

@@ -24,6 +24,10 @@ test.each([
   ['src/platform/x.ts', "import '@capacitor/app'"],
 ])('%s may contain %s', async (file, code) => expect(await rules(file, code)).toEqual([]))
 
+test.each([['Math.exp(1)', 'no-restricted-properties'], ['Math.random()', 'no-restricted-properties'], ['2 ** 0.5', 'no-restricted-syntax']])('the engine may not use %s', async (code, rule) => {
+  expect(await rules('src/engine/x.ts', `export const x = ${code}`)).toContain(rule)
+})
+
 test.each(['export const X = () => <p>Olá</p>', 'export const X = () => <img alt="Tree" />'])('literal interface text is rejected: %s', async (code) => {
   expect(await rules('src/ui/X.tsx', code)).toContain('no-restricted-syntax')
 })

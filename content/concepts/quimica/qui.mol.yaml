@@ -2,7 +2,7 @@ format: '1.0'
 id: qui.mol
 area: quimica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 14
 prerequisites: [{ id: mat.razao, level: foundation }]
 objectives: [converter, composicao]
@@ -36,7 +36,7 @@ items:
   - id: atomos-de-hidrogenio
     family: atomos-na-formula
     objective: composicao
-    level: fuvest
+    level: enem_advanced
     context: familiar
     type: numeric
     minutes: 3
@@ -49,7 +49,7 @@ items:
   - id: hidrato
     family: formula-de-hidrato
     objective: composicao
-    level: fuvest
+    level: enem_advanced
     context: unfamiliar
     type: numeric
     minutes: 6

@@ -32,13 +32,13 @@ items:
       Alguns airbags foram projetados para inflar com a decomposição da azida de sódio, \(\mathrm{2\,NaN_3 \rightarrow 2\,Na + 3\,N_2}\). A massa molar de \(\mathrm{NaN_3}\) é [[M]]. Que quantidade de matéria de \(\mathrm{N_2}\) se forma na decomposição de [[m]] dessa substância?
     hint: Quantos mols de gás correspondem a cada 2 mol de azida?
     solution: |-
-      São [[n]] de \(\mathrm{NaN_3}\). Pela equação, 2 mol de azida produzem 3 mol de gás, então multiplique por \(\frac{3}{2}\).
+      A amostra tem [[n]] de \(\mathrm{NaN_3}\). Pela equação, 2 mol de azida produzem 3 mol de gás, então multiplique por \(\frac{3}{2}\).
   amonia:
     prompt: |-
       Na síntese \(\mathrm{N_2 + 3\,H_2 \rightarrow 2\,NH_3}\), misturam-se [[a]] de \(\mathrm{N_2}\) e [[b]] de \(\mathrm{H_2}\). A massa molar da amônia é [[M]]. Qual é a massa máxima de amônia que pode se formar?
     hint: Qual dos reagentes acaba primeiro?
     solution: |-
-      Para consumir [[b]] de \(\mathrm{H_2}\) bastam [[precisa]] de \(\mathrm{N_2}\), menos do que os [[a]] disponíveis. O hidrogênio é o limitante. Formam-se no máximo [[n]] de amônia. Multiplique pela massa molar.
+      Para consumir [[b]] de \(\mathrm{H_2}\), a quantidade necessária de \(\mathrm{N_2}\) é [[precisa]], menor que a disponível, [[a]]. O hidrogênio é o limitante. Formam-se no máximo [[n]] de amônia. Multiplique pela massa molar.
   minerio:
     prompt: |-
       Um lote de [[m]] de minério contém [[p]]% em massa de \(\mathrm{Fe_2O_3}\). O ferro é obtido por \(\mathrm{Fe_2O_3 + 3\,CO \rightarrow 2\,Fe + 3\,CO_2}\), com rendimento de [[y]]%. As massas molares são [[F]] para \(\mathrm{Fe_2O_3}\) e [[E]] para o ferro. Que massa de ferro se obtém do lote?

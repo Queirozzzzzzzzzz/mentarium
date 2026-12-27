@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { describe, expect, test } from 'vitest'
 import { buildPacks, checkContent, conceptFingerprint, type Code } from '../../../tools/content/check.ts'
 import { loadContent, type RawContent } from '../../../tools/content/load.ts'
+import { instantiate } from '../../../src/exercises/instance.ts'
 import { base, choice, draft, rawOf, type Draft } from './fixture.ts'
 
 const root = join(import.meta.dirname, '../../..')
@@ -16,10 +17,13 @@ const second = (edit: (draft: Draft) => void = () => undefined): Draft => {
   return made
 }
 const official = { id: 'enem-2020-1', exam: 'enem', year: 2020, booklet: 'azul', question: 1, url: 'https://example.org/', accessed: '2026-01-01', license: 'terms', answer: 'A', answer_source: 'https://example.org/', lang: 'pt-BR', concepts: ['mat.teste'], text: 'x' }
+const single = () => { const made = draft(); made.structure.items[0].params = { x: { in: [2] } }; made.structure.status = 'cross_checked'; return made }
+/** Records hold the letters printed on the sheets. The right option of the fixture is `a`. */
+const letters = (made: Draft) => [1, 2].map((seed) => 'ABCDE'[instantiate(checkContent(rawOf(made)).concepts[0]!.items.find(({ id }) => id === 'escolha')!, seed).optionOrder.indexOf('a')]!)
 const review = (more: object = {}) => {
   const { concepts } = checkContent(rawOf(draft()))
   const key = [1, 2].map(() => 0)
-  return { content: conceptFingerprint(concepts[0]!), solver: 'x', date: '2026-01-01', independent: true, answers: { soma: key, escolha: ['a', 'a'] }, facts: true, translation: true, ...more }
+  return { content: conceptFingerprint(concepts[0]!), solver: 'x', date: '2026-01-01', independent: true, answers: { soma: key, escolha: letters(draft()) }, facts: true, translation: true, ...more }
 }
 
 /** Each entry breaks one thing. Every check must be able to fail. */
@@ -84,13 +88,12 @@ describe('content checks', () => {
 })
 
 describe('cross-checking', () => {
-  const single = () => { const made = draft(); made.structure.items[0].params = { x: { in: [2] } }; made.structure.status = 'cross_checked'; return made }
-  const record = (made: Draft, more: object = {}) => ({ content: conceptFingerprint(checkContent(rawOf(made)).concepts[0]!), solver: 'x', date: '2026-01-01', independent: true, answers: { soma: [3, 3], escolha: ['a', 'a'] }, facts: true, translation: true, ...more })
+  const record = (made: Draft, more: object = {}) => ({ content: conceptFingerprint(checkContent(rawOf(made)).concepts[0]!), solver: 'x', date: '2026-01-01', independent: true, answers: { soma: [3, 3], escolha: letters(made) }, facts: true, translation: true, ...more })
   const withRecord = (more: object = {}, edit: (made: Draft) => void = () => undefined) => { const made = single(); made.reviews = { 'mat.teste': record(made, more) }; edit(made); return rawOf(made) }
   test('accepts an independent, complete record', () => { expect(codes(withRecord())).toEqual([]) })
   test.each([
     ['by the author', { independent: false }], ['with unchecked facts', { facts: false }], ['with an uncompared translation', { translation: false }],
-    ['with another answer', { answers: { soma: [3, 4], escolha: ['a', 'a'] } }], ['with a missing answer', { answers: { soma: [3, 3] } }],
+    ['with another answer', { answers: { soma: [3, 4], escolha: letters(single()) } }], ['with a missing answer', { answers: { soma: [3, 3] } }], ['with the id of an option', { answers: { soma: [3, 3], escolha: ['a', 'a'] } }],
   ])('refuses a record %s', (_name, more) => { expect(codes(withRecord(more))).toEqual(['not-cross-checked']) })
   test('expires when the concept changes', () => { expect(codes(withRecord({}, ({ pt }) => { pt.title = 'Outro' }))).toEqual(['not-cross-checked']) })
 })

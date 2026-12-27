@@ -2,7 +2,7 @@ format: '1.0'
 id: red.proposta-de-intervencao
 area: redacao
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 16
 objectives: [reconhecer, escrever]
 relevance: { enem: { value: 1, basis: inep-cartilha-2025 } }

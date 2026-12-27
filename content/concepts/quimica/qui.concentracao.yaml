@@ -2,7 +2,7 @@ format: '1.0'
 id: qui.concentracao
 area: quimica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 14
 prerequisites: [{ id: qui.mol, level: enem }, { id: mat.razao, level: foundation }]
 objectives: [definir, misturar]

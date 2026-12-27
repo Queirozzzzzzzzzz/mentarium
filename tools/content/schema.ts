@@ -114,7 +114,7 @@ export const reviewSchema = z.strictObject({
   date,
   /** True only for a solver who had never seen the answers. */
   independent: z.boolean(),
-  /** Answers to versions 1 and 2 of every item that the app can check. */
+  /** Answers to versions 1 and 2 of every item that the app can check. Options are the letters on the sheet. */
   answers: z.record(id, z.array(z.union([z.number(), z.string(), z.array(z.number())]))),
   facts: z.boolean(),
   translation: z.boolean(),

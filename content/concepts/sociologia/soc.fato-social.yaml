@@ -2,7 +2,7 @@ format: '1.0'
 id: soc.fato-social
 area: sociologia
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 11
 objectives: [reconhecer, analisar]
 relevance: { enem: { value: 0.6, basis: editorial }, fuvest: { value: 0.2, basis: editorial } }

@@ -1,7 +1,7 @@
 title: Razão e proporção
 objectives:
   direta: Resolver problemas em que duas grandezas crescem na mesma razão
-  inversa: Reconhecer e resolver problemas em que uma grandeza cresce enquanto a outra diminui
+  inversa: Reconhecer e resolver problemas em que uma grandeza cai à metade quando a outra dobra
 explanations:
   intuicao: |-
     Uma receita dobrada usa o dobro de **tudo**. O que se conserva não é a diferença entre as quantidades, e sim a razão: quantos gramas por pessoa. Descubra o valor de uma unidade e multiplique.
@@ -9,7 +9,7 @@ explanations:
     Duas grandezas são **diretamente proporcionais** quando o quociente \(\frac{y}{x}\) é constante, e **inversamente proporcionais** quando o produto \(x \cdot y\) é constante.
     Antes de calcular, decida qual das duas coisas fica constante. É essa decisão, e não a conta, que resolve o problema.
   teste: |-
-    Faça o teste do dobro: se eu dobrar uma grandeza, o que acontece com a outra? Dobrou: direta. Caiu à metade: inversa. Outra coisa: não há proporção, e a regra de três não vale.
+    Faça o teste do dobro: se eu dobrar uma grandeza, o que acontece com a outra? Dobrou: direta. Caiu à metade: inversa. Outra coisa: não há proporção direta nem inversa, e a regra de três simples não vale.
 examples:
   bombas:
     prompt: Seis torneiras iguais enchem um tanque em 4 horas. Em quanto tempo oito torneiras enchem o mesmo tanque?
@@ -20,7 +20,7 @@ examples:
       - 'Conferência: mais torneiras, menos tempo. Três é menor que quatro, como esperado.'
 misconceptions:
   diferenca: Compara pela diferença entre as quantidades, em vez da razão
-  sempre-direta: Usa proporção direta quando as grandezas são inversas
+  sempre-direta: Usa proporção direta quando as grandezas são inversamente proporcionais
 items:
   receita:
     prompt: Uma receita para [[a]] pessoas usa [[b]] de farinha. Quanta farinha é necessária para [[c]] pessoas?
@@ -28,14 +28,14 @@ items:
     solution: Cada pessoa corresponde a [[unidade]]. Para [[c]] pessoas, multiplique esse valor por [[c]].
   tinta:
     prompt: |-
-      A tinta A mistura 2 partes de azul com 3 de branco. A tinta B mistura 3 partes de azul com 5 de branco. Qual delas é mais azulada?
+      A tinta A mistura 3 partes de azul com 1 de branco. A tinta B mistura 5 partes de azul com 3 de branco. Qual delas é mais azulada?
     options:
       a: A tinta A
-      b: A tinta B, porque leva mais partes de azul
-      iguais: As duas são iguais, porque em ambas há mais branco do que azul
-      depende: Não é possível saber sem conhecer o volume total de cada mistura
+      b: A tinta B
+      iguais: As duas são igualmente azuladas
+      depende: Depende do volume preparado de cada uma
     solution: |-
-      Compare a fração de azul no total. Em A, \(\frac{2}{5} = [[0.4]]\). Em B, \(\frac{3}{8} = [[0.375]]\). A tinta A é mais azulada, e o volume preparado não altera isso.
+      Compare a fração de azul no total. Em A, \(\frac{3}{4} = [[0.75]]\). Em B, \(\frac{5}{8} = [[0.625]]\). A tinta A é mais azulada, e o volume preparado não altera isso. Nas duas há 2 partes de azul a mais que de branco, mas essa diferença pesa mais em 4 partes do que em 8.
   maquinas:
     prompt: Com [[a]] máquinas iguais, uma encomenda fica pronta em [[h]]. Quanto tempo levariam [[b]] máquinas do mesmo tipo?
     hint: O trabalho total, em horas de máquina, não muda.

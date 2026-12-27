@@ -2,7 +2,7 @@ format: '1.0'
 id: his.brasil.abolicao
 area: historia
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 14
 objectives: [processo, documento]
 relevance: { enem: { value: 0.8, basis: editorial }, fuvest: { value: 0.7, basis: editorial } }
@@ -42,7 +42,7 @@ items:
   - id: aurea-silencio
     family: limites-da-fonte
     objective: documento
-    level: fuvest
+    level: enem_advanced
     context: unfamiliar
     type: choice
     minutes: 4
@@ -51,9 +51,9 @@ items:
   - id: explicar-1888
     family: explicar-processo
     objective: processo
-    level: fuvest
+    level: enem_advanced
     context: familiar
     type: open
     minutes: 8
     rubric: [gradual, sujeitos, relacao]
-sources: [lei-2040-1871, lei-3353-1888, an-abolicao]
+sources: [lei-2040-1871, lei-3270-1885, lei-3353-1888, an-abolicao]

@@ -30,7 +30,7 @@ items:
     solution: |-
       O narrador fala em primeira pessoa e diz ser "um defunto autor", para quem a sepultura ("campa") foi "outro berço": a vida de autor começou ali. Ele nega ser "um autor defunto", isto é, um escritor que depois morreu. Machado criou esse narrador e não se confunde com ele.
   contos-de-reis:
-    prompt: Que efeito resulta de medir o amor em "quinze meses e onze contos de réis"?
+    prompt: Que efeito resulta de medir o amor em "quinze mezes e onze contos de réis" (uma grande soma em dinheiro)?
     hint: Compare as duas medidas ligadas pelo "e".
     options:
       interesse: A ironia de sugerir que o amor durou enquanto houve dinheiro

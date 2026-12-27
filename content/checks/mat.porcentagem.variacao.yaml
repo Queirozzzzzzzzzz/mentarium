@@ -1,11 +1,11 @@
-content: 'e70a70a5d2ae'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: 'f193e719ae80'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
   desconto-sucessivo: [160.0, 256.0]
-  sobe-e-desce: [menor, menor]
+  sobe-e-desce: [C, D]
   preco-original: [280.0, 200.0]
   poder-de-compra: [37.5, 50.0]

@@ -9,21 +9,21 @@ One TypeScript codebase for web, desktop, Android and, later, iOS. No backend.
 | App | React 19, Vite 8, `vite-plugin-pwa` | Static hosting, offline support |
 | Language | TypeScript 6.0.x | On 2026-12-27, `typescript-eslint` required `<6.1`, which rules out TypeScript 7 |
 | Storage | IndexedDB through `idb` | Few stores and simple queries, so Dexie is unnecessary |
-| Spaced repetition | `ts-fsrs` behind our own interface | Maintained, MIT, replaceable |
+| Spaced repetition | `ts-fsrs`, behind `src/engine/memory.ts` | Maintained, MIT, replaceable. Only its FSRS-6 formulas are used, about 5 kB |
 | Maths | KaTeX; small custom SVG plotter | Avoids a heavy graphing library |
 | Content | YAML compiled to JSON, validated with Zod | In JSON, an unescaped `\frac` silently becomes a form feed |
 | Android | Capacitor 9 around the same web build | See [Platforms](#platforms) |
 | Languages | Small typed `src/i18n` module and the browser's `Intl` | Two languages need no library; missing messages become type errors |
-| Tests | Vitest, fast-check, Playwright, axe | Unit, property, end-to-end, accessibility |
+| Tests | Vitest, Playwright, axe | Unit, property, end-to-end, accessibility. Random histories come from our own seeded generator, so no property-testing library is needed |
 
-Versions are pinned exactly. `idb`, `ts-fsrs` and fast-check are added in the phase that first needs them. YAML, Zod and KaTeX are used only while building for now, so they add nothing to the app. KaTeX will ship from Phase 4, to draw formulas. There is no state library or router: the app has few screens, and React's built-ins are enough.
+Versions are pinned exactly. `idb` is added in Phase 4, which first needs it. That phase is also the first to ship `ts-fsrs` to students, with its license. YAML, Zod and KaTeX are used only while building for now, so they add nothing to the app. KaTeX will ship from Phase 4, to draw formulas. There is no state library or router: the app has few screens, and React's built-ins are enough.
 
 ## Modules
 
 ```
 content/          curriculum, exam blueprints, sources (data only)
 tools/            content compiler, validators, student simulator
-src/core          events, clock, seeded random numbers, shared utilities
+src/core          events, clock, seeded random numbers, exact maths
 src/engine        mastery, diagnosis, retention, scheduler
 src/knowledge     knowledge graph, content loading
 src/exercises     templates, answer checking
@@ -46,6 +46,7 @@ Folders appear when first needed. Dependency rules, enforced by `eslint.config.j
 - `design`, `i18n` and `platform` import nothing from the project, and `persistence` never imports the interface.
 - Only `ui` and `design` import React.
 - Only `ui` imports `i18n`. Other modules return ids and values, never display text.
+- `engine` may not use functions that browsers round differently, such as `Math.exp`: see [ADAPTIVE_ENGINE](ADAPTIVE_ENGINE.md#the-same-plan-everywhere).
 - `world` reads engine results. The engine never reads `world`, so gamification can be switched off safely.
 
 ## Platforms
@@ -140,6 +141,14 @@ First measurements, on 2026-12-27, with the two sample activities:
 | Debug APK | 12.2 MB | Not shrunk. A release build should be smaller |
 | Memory in Aero | 85–128 MB | App process only, without the WebView's separate process |
 | Cold start | 0.8–2.6 s | Until the first frame, not until the home screen is usable |
+
+Choosing the next activity, on 2026-12-27, with one simulated year of study (10,820 events, 2.4 MB, 300 concepts):
+
+| Where | Median | Worst |
+|---|---|---|
+| Computer (Node) | 0.6 ms | 1.3 ms |
+| Computer (Chromium, slowed six times) | 4 ms | 33 ms |
+| Android emulators, in CI | Not measured yet | Not measured yet |
 
 The Android figures come from emulators on a server, so they only reveal large changes. **Nothing has been measured on a real phone.**
 
@@ -327,7 +336,7 @@ The preference lives in each profile's settings, changed by a discreet selector.
 | Yearly Android target updates | One maintenance update a year, following Capacitor releases |
 | Play policies or review delay publication | The PWA never depends on Play |
 | Live blur is slow on weak phones | Pre-rendered blur (see [VISUAL_IDENTITY](VISUAL_IDENTITY.md)) |
-| Replaying years of events is slow | Snapshots; measured in Phase 9 |
+| Replaying years of events is slow | One year takes about 0.1 s on a computer, and 1.7 s in a browser slowed six times. Snapshots from Phase 4; three years measured in Phase 9 |
 | Studying in English does not train reading exams in Portuguese | Official items and simulations stay in Portuguese; settings explain this |
 | Exam rules change | Exams are versioned data, not code |
 | Incorrect educational content | Validation pipeline (see [CONTENT_FORMAT](CONTENT_FORMAT.md)) |

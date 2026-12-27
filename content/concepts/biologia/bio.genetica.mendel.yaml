@@ -2,7 +2,7 @@ format: '1.0'
 id: bio.genetica.mendel
 area: biologia
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 15
 prerequisites: [{ id: mat.razao, level: foundation }]
 objectives: [segregacao, condicionada]

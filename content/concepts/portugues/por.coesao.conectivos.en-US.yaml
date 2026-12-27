@@ -1,4 +1,4 @@
-matches: "0f2ffeee3c42"
+matches: "b4fb8d58a8e8"
 title: Connectives and relations between ideas
 objectives:
   relacao: Identify the relation a connective establishes and its effect on the argument
@@ -30,7 +30,7 @@ items:
       portanto: Portanto
       caso: Caso
     solution: |-
-      More cycle lanes would lead us to expect more cyclists, and that did not happen. The relation is a contrast with an expectation. "Embora" expresses this relation and goes with the subjunctive "tenha".
+      More bike lanes would lead us to expect more cyclists, and that did not happen. The relation is a contrast with an expectation. "Embora" expresses this relation and goes with the subjunctive "tenha". "Caso" also takes the subjunctive, but it would express a condition, and the sentence is about a fact.
   ordem-e-peso:
     prompt: |-
       Two reports on the same candidate: (1) "Ela tem pouca experiência, mas aprende rápido." (2) "Ela aprende rápido, mas tem pouca experiência." Which one tends to count against hiring her?
@@ -59,4 +59,4 @@ items:
       conformidade: conformity, and is equivalent to "de acordo com o que"
       conclusao: conclusion, and is equivalent to "portanto"
     solution: |-
-      The closed bridge is the reason for crossing by boat, and "já que" replaces "como" without changing the meaning. In other sentences the same word would have another value: "nada como um peixe" is comparison, and "fiz como você pediu" is conformity.
+      The closed bridge is the reason for crossing by boat, and "já que" replaces "como" without changing the meaning. In other sentences the same word would have another value: "ele nada como um peixe" is comparison, and "fiz como você pediu" is conformity.

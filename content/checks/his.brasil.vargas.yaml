@@ -1,10 +1,10 @@
-content: '676c6fe1759e'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: 'caa4349a8a09'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
-  clt-excluidos: [parcial, parcial]
-  sindicato: [tutela, tutela]
-  direitos-e-greve: [ambos, ambos]
+  clt-excluidos: [B, C]
+  sindicato: [D, A]
+  direitos-e-greve: [C, D]

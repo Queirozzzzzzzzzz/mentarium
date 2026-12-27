@@ -1,11 +1,11 @@
-content: 'f1461ad19595'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: '08c7c21fd6d0'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
   ervilhas: [200, 200]
-  proximo-filho: [quarto, quarto]
+  proximo-filho: [B, A]
   diibrido: [60, 60]
-  irmaos-afetados: [nono, nono]
+  irmaos-afetados: [C, D]

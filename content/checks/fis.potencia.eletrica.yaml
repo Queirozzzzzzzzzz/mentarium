@@ -1,11 +1,11 @@
-content: '2bc25ea827dd'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: '928febd6d390'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
   chuveiro: [66.0, 26.4]
-  geladeira: [geladeira, geladeira]
+  geladeira: [C, C]
   tensao-menor: [250, 300]
   linha: [2000, 3600]

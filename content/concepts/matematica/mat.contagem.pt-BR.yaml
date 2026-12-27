@@ -24,7 +24,7 @@ examples:
       - 'Subtraia: \(900 - 648 = 252\).'
 misconceptions:
   repeticao: Permite repetir um elemento quando o enunciado proíbe
-  ordem: Conta como diferentes grupos que só mudam na ordem
+  ordem: Conta como distintos os grupos que só diferem na ordem
   conta-dupla: Fixa um elemento que cumpre a condição e conta o mesmo grupo várias vezes
 items:
   codigos:
@@ -38,7 +38,7 @@ items:
       Em um laboratório, cada par de computadores deve ser ligado por um cabo próprio. Quantos cabos são necessários para [[n]] computadores?
     hint: O cabo de A para B é o mesmo que o de B para A.
     solution: |-
-      Cada computador se liga a outros [[u]]. O produto, [[dobro]], conta cada cabo duas vezes, uma por extremidade. Divida por 2.
+      Cada um dos [[n]] computadores se liga a outros [[u]]. O produto \([[n]] \cdot [[u]] = [[dobro]]\) conta cada cabo duas vezes, uma por extremidade. Divida por 2.
   comissao:
     prompt: |-
       Um departamento tem [[f]] físicos e [[m]] matemáticos. Quantas comissões de quatro pessoas têm pelo menos um físico?
@@ -47,7 +47,7 @@ items:
       Há \(\binom{[[n]]}{4} = [[todas]]\) comissões no total e \(\binom{[[m]]}{4} = [[sem]]\) formadas só por matemáticos. Subtraia. Escolher um físico e completar com três pessoas quaisquer contaria mais de uma vez as comissões com vários físicos.
   malha:
     prompt: |-
-      Um robô anda sobre uma malha quadriculada, sempre uma unidade para a direita ou uma para cima. Ele parte de \((0, 0)\) e deve chegar a \(([[a]]; [[b]])\) sem passar pelo ponto \(([[c]]; [[d]])\), que está bloqueado. Quantos caminhos são possíveis?
+      Um robô anda sobre uma malha quadriculada, sempre uma unidade para a direita ou uma para cima. Ele parte de \((0, 0)\) e deve chegar a \(([[a]], [[b]])\) sem passar pelo ponto \(([[c]], [[d]])\), que está bloqueado. Quantos caminhos são possíveis?
     hint: Quantos caminhos passam pelo ponto bloqueado?
     solution: |-
-      Um caminho completo tem [[passos]] passos, dos quais [[a]] são para a direita: são [[todos]] caminhos. Os que passam pelo bloqueio combinam [[ate]] trajetos até ele com [[depois]] trajetos dali até o destino. Multiplique esses dois números e subtraia do total.
+      Um caminho completo tem [[passos]] passos. Basta escolher quais [[a]] deles são para a direita: são \(\binom{[[passos]]}{[[a]]} = [[todos]]\) caminhos. Os que passam pelo bloqueio combinam [[ate]] trajetos até ele com [[depois]] trajetos dali até o destino. Multiplique esses dois números e subtraia do total.

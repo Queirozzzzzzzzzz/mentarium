@@ -2,7 +2,7 @@ format: '1.0'
 id: ing.inferencia
 area: ingles
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 11
 objectives: [finalidade, inferir]
 relevance: { enem: { value: 0.9, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.7, basis: editorial } }
@@ -15,12 +15,12 @@ passages:
     lang: en
     source: original
     text: |-
-      Dear members, the reading room will close at 5 p.m. this week while we repair the lights. We know many of you study here in the evening, so the community centre next door has kindly offered its hall until 10 p.m. Please bring your library card. We hope to have you back with us on Monday, with a much brighter view of your books.
+      Dear members, the reading room will close at 5 p.m. this week while we repair the lights. We know many of you study here in the evening, so the community center next door has kindly offered its hall until 10 p.m. Please bring your library card. We hope to have you back with us on Monday, with a much brighter view of your books.
   relogio:
     lang: en
     source: original
     text: |-
-      My grandmother keeps a broken watch in her kitchen drawer. When I offered to have it fixed, she laughed. "It already works," she said. "It reminds me of who used to be late for dinner." I closed the drawer and set the table for two.
+      My grandmother keeps a broken watch in her kitchen drawer. When I offered to have it fixed, she laughed. "It already works," she said. "It reminds me of someone who used to be late for dinner." I closed the drawer and set the table for two.
 items:
   - id: finalidade
     family: finalidade-do-texto

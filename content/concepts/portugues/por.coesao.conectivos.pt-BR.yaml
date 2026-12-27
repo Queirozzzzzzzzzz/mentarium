@@ -29,7 +29,7 @@ items:
       portanto: Portanto
       caso: Caso
     solution: |-
-      Mais ciclovias fariam esperar mais ciclistas, e isso não ocorreu. A relação é de contraste com uma expectativa. "Embora" expressa essa relação e combina com o subjuntivo "tenha".
+      Mais ciclovias fariam esperar mais ciclistas, e isso não ocorreu. A relação é de contraste com uma expectativa. "Embora" expressa essa relação e combina com o subjuntivo "tenha". "Caso" também aceita o subjuntivo, mas indicaria uma condição, e a frase trata de um fato.
   ordem-e-peso:
     prompt: |-
       Dois pareceres sobre a mesma candidata: (1) "Ela tem pouca experiência, mas aprende rápido." (2) "Ela aprende rápido, mas tem pouca experiência." Qual deles tende a desfavorecer a contratação?
@@ -58,4 +58,4 @@ items:
       conformidade: conformidade, e equivale a "de acordo com o que"
       conclusao: conclusão, e equivale a "portanto"
     solution: |-
-      A interdição é o motivo da travessia de barco, e "já que" substitui "como" sem alterar o sentido. Em outras frases a mesma palavra teria outro valor: "nada como um peixe" é comparação, e "fiz como você pediu" é conformidade.
+      A interdição é o motivo da travessia de barco, e "já que" substitui "como" sem alterar o sentido. Em outras frases a mesma palavra teria outro valor: "ele nada como um peixe" é comparação, e "fiz como você pediu" é conformidade.

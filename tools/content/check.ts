@@ -296,10 +296,12 @@ function checkReview(concept: Concept, raw: unknown, add: Add) {
     if (item.type === 'open' || item.type === 'essay') continue
     const given = review.answers[item.id] ?? []
     for (const seed of [1, 2]) {
-      const answer = given[seed - 1]
+      const written = given[seed - 1]
+      // Sheets show the options as letters, because their ids can hint at the answer.
+      const answer = item.type === 'choice' ? instantiate(item, seed).optionOrder['ABCDE'.indexOf(String(written))] : written
       let correct = false
       try { correct = answer !== undefined && checkAnswer(item, instantiate(item, seed), answer).correct } catch { /* Reported below. */ }
-      if (!correct) fail(`${item.id}, version ${seed}: the second solution (${JSON.stringify(answer)}) disagrees with the answer key`)
+      if (!correct) fail(`${item.id}, version ${seed}: the second solution (${JSON.stringify(written)}) disagrees with the answer key`)
     }
   }
   if (needed && !review.independent) fail('The second solution came from someone who knew the answers')

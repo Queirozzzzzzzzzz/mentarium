@@ -2,7 +2,7 @@ format: '1.0'
 id: bio.ecologia.energia
 area: biologia
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 13
 prerequisites: [{ id: mat.razao, level: foundation }]
 objectives: [fluxo, piramides]
@@ -36,15 +36,15 @@ items:
   - id: oceano
     family: piramide-invertida
     objective: piramides
-    level: fuvest
+    level: enem_advanced
     context: unfamiliar
     type: choice
     minutes: 4
-    options: [{ id: renovacao, correct: true }, { id: energia-invertida, misconception: biomassa-energia }, { id: cria-energia, misconception: energia-cicla }, { id: erro, misconception: biomassa-energia }]
+    options: [{ id: renovacao, correct: true }, { id: energia-invertida, misconception: biomassa-energia }, { id: cria-energia }, { id: erro, misconception: biomassa-energia }]
   - id: dieta
     family: alimento-por-area
     objective: piramides
-    level: fuvest
+    level: enem_advanced
     context: familiar
     type: numeric
     minutes: 4
@@ -52,4 +52,4 @@ items:
     let: { vezes: 100 / e }
     answer: n * 100 / e
     bounds: [100, 1000]
-sources: [openstax-ecossistemas]
+sources: [openstax-ecossistemas, openstax-ciclos]

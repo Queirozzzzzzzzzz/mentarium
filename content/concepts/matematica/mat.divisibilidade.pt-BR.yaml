@@ -5,7 +5,7 @@ objectives:
 explanations:
   intuicao: |-
     Se você quer **repartir** coisas diferentes em pedaços iguais, procura um divisor comum. Se quer saber quando ciclos diferentes **voltam a coincidir**, procura um múltiplo comum. O divisor é menor ou igual aos números dados, e o múltiplo é maior ou igual a eles.
-    Restos de potências se repetem em ciclos, como os dias da semana. Encontre o ciclo e só a posição dentro dele importa.
+    Restos de potências acabam se repetindo em ciclos, como os dias da semana. Às vezes os primeiros restos ficam fora do ciclo. Encontre o ciclo e, dentro dele, só a posição importa.
   preciso: |-
     Vale \(\text{mdc}(a, b) \cdot \text{mmc}(a, b) = a \cdot b\), para \(a\) e \(b\) positivos. O resto de um produto é o resto do produto dos restos, e por isso se pode reduzir a cada passo.
     O expoente de um primo \(p\) em \(n!\) é \(\left\lfloor \frac{n}{p} \right\rfloor + \left\lfloor \frac{n}{p^2} \right\rfloor + \left\lfloor \frac{n}{p^3} \right\rfloor + \cdots\), pois os múltiplos de \(p^2\) contribuem com um fator a mais, os de \(p^3\) com outro, e assim por diante.
@@ -32,7 +32,7 @@ items:
       Uma costureira tem duas fitas, uma de [[a]] e outra de [[b]]. Quer cortar ambas em pedaços iguais, do maior tamanho possível, sem sobras. Qual será o comprimento de cada pedaço?
     hint: O tamanho do pedaço precisa dividir as duas medidas.
     solution: |-
-      O tamanho procurado é o maior divisor comum das duas medidas. A primeira fita rende [[p]] pedaços e a segunda, [[q]]. Como esses dois números não têm divisor comum além de 1, não há pedaço maior.
+      O tamanho procurado é o maior divisor comum das duas medidas. A primeira é [[p]] vezes [[g]] e a segunda é [[q]] vezes [[g]]. Como [[p]] e [[q]] não têm divisor comum além de 1, não há pedaço maior.
   engrenagens:
     prompt: |-
       Duas engrenagens estão encaixadas. A menor tem [[a]] dentes e a maior tem [[b]]. Um dente de cada uma recebe uma marca no ponto de contato. Quantas voltas completas a engrenagem menor dá até que as duas marcas voltem a se encontrar nesse ponto?
@@ -45,7 +45,7 @@ items:
     solution: |-
       Os restos das potências de 3 por 7 são 3, 2, 6, 4, 5, 1, e depois se repetem. O ciclo tem comprimento 6. Como \([[n]] = 6 \cdot [[q]] + [[r]]\), o resto é o mesmo de \(3^{[[r]]} = [[pot]]\).
   zeros-do-fatorial:
-    prompt: Com quantos zeros termina o número \([[n]]!\)?
+    prompt: O número \([[n]]!\) termina com quantos zeros?
     hint: Cada zero final exige um fator 10, isto é, um 2 e um 5. Qual deles é mais raro?
     solution: |-
       Há fatores 2 de sobra, então basta contar os fatores 5. Os múltiplos de 5 contribuem com [[c1]], os de 25 contribuem com mais [[c2]] e os de 125 com mais [[c3]]. Some os três números.

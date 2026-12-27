@@ -7,7 +7,7 @@ explanations:
     Potência é **ritmo**: quanta energia passa a cada segundo. Energia é **total**: o ritmo multiplicado pelo tempo. Um aparelho de potência alta usado por pouco tempo pode gastar menos que um de potência baixa ligado o dia todo. A conta de luz cobra a energia.
   preciso: |-
     A potência elétrica é \(P = UI\) e a energia é \(E = P\,\Delta t\). O quilowatt-hora é a energia de 1000 W durante 1 h: use quilowatts e horas.
-    Em um resistor de resistência constante, \(P = RI^2 = \frac{U^2}{R}\), em que \(U\) é a tensão **entre os terminais desse resistor**, e não a da fonte. A potência varia com o quadrado da tensão.
+    Em um resistor de resistência constante, \(P = RI^2 = \frac{U^2}{R}\), em que \(U\) é a tensão **entre os terminais desse resistor**, que nem sempre é a da fonte. A potência varia com o quadrado da tensão.
 examples:
   lampada:
     prompt: Uma lâmpada de 20 W fica acesa 5 horas por dia. Quanta energia ela consome em 30 dias?
@@ -28,14 +28,14 @@ items:
     solution: O chuveiro funciona [[mensal]] por mês, com potência de [[kw]]. O consumo é o produto desses dois valores.
   geladeira:
     prompt: |-
-      Em uma casa, um chuveiro de [[5500]] W fica ligado meia hora por dia. Uma geladeira tem potência média de 150 W ao longo das 24 horas do dia. Qual dos dois consome mais energia por dia?
+      Em uma casa, um chuveiro de [[4400]] W fica ligado 15 minutos por dia. Uma geladeira tem potência média de 60 W ao longo das 24 horas do dia. Qual dos dois consome mais energia por dia?
     options:
       geladeira: A geladeira
       chuveiro: O chuveiro, porque sua potência é muito maior
       iguais: Os dois consomem a mesma energia
       falta: Não é possível saber sem conhecer a tensão da rede
     solution: |-
-      O chuveiro consome \([[5.5]] \cdot [[0.5]] = [[2.75]]\) kWh por dia. A geladeira consome \([[0.15]] \cdot 24 = [[3.6]]\) kWh. O tempo de uso compensa a potência menor. A tensão não é necessária, porque as potências já são conhecidas.
+      O chuveiro consome \([[4.4]] \cdot [[0.25]] = [[1.1]]\) kWh por dia. A geladeira consome \([[0.06]] \cdot 24 = [[1.44]]\) kWh. O tempo de uso compensa a potência menor. A tensão não é necessária, porque as potências já são conhecidas.
   tensao-menor:
     prompt: |-
       Um aquecedor é um resistor fabricado para dissipar [[P]] quando ligado a [[U]]. Que potência ele dissipa se for ligado a [[u]], supondo que a resistência não mude?

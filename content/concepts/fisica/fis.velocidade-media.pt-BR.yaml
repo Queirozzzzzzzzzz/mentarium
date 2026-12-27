@@ -32,11 +32,11 @@ items:
       Duas câmeras registram a passagem de um carro em pontos de uma rodovia separados por [[d]]. O intervalo entre os registros é de [[t]]. Qual foi a velocidade escalar média do carro, em quilômetros por hora?
     hint: Quantos quilômetros ele percorreria em uma hora nesse ritmo?
     solution: |-
-      O carro percorreu cerca de [[porminuto]]. Uma hora tem 60 minutos, então multiplique por 60 a razão entre a distância e o tempo.
+      Em média, o carro andou a cerca de [[porminuto]]. Uma hora tem 60 minutos, então multiplique por 60 a razão entre a distância e o tempo.
   metades:
     prompt: |-
-      Um caminhão percorre a primeira metade de uma estrada a [[v1]] e a segunda metade a [[v2]]. Qual é a velocidade escalar média no trajeto completo?
-    hint: Chame de D cada metade e escreva o tempo gasto em cada uma.
+      Um carro percorre a primeira metade de uma estrada a [[v1]] e a segunda metade a [[v2]]. Qual é a velocidade escalar média no trajeto completo?
+    hint: Chame de \(D\) o comprimento de cada metade e escreva o tempo gasto em cada uma.
     solution: |-
       Se cada metade mede \(D\), o tempo total é \(\frac{D}{v_1} + \frac{D}{v_2}\) e a distância é \(2D\). O comprimento se cancela: \(v_m = \frac{2 v_1 v_2}{v_1 + v_2}\), com \(v_1 + v_2\) igual a [[soma]]. O valor é menor que a média simples, porque o trecho lento dura mais.
   drone:

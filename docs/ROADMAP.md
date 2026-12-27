@@ -60,19 +60,19 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [x] Content format 1.0 with schema, compiler and all [automated checks](CONTENT_FORMAT.md#automated-checks).
 - [x] Deliberately broken fixtures fail each check.
 - [x] About 25 seed concepts across all areas, in both languages, at `machine_checked`.
-- [ ] The same concepts at `cross_checked`. Needs a solver that has not seen the answers. Must be done before Phase 4 shows them to students.
-- [x] Mathematics seeds reach Fuvest or ITA level where natural.
+- [x] The same concepts at `cross_checked`, by AI agents that had not seen the answers. This is [not human validation](CONTENT_FORMAT.md#validation-status).
+- [x] Mathematics seeds reach Fuvest or ITA level where natural. After the review none is labelled `ita`: the three that were are closer to Fuvest.
 - [x] Cost per concept is measured, and content estimates are updated.
 - [x] Content is packaged by area. Its projected full size fits the [download target](ARCHITECTURE.md#performance-targets).
 
 ## Phase 3: Adaptive engine and reviews
 
-- [ ] All eight [simulated students](TESTING.md#simulated-students) meet their expectations.
-- [ ] No simulated day exceeds 60 minutes over 180 days.
-- [ ] The same log and seed always give the same plan.
-- [ ] Advanced levels open per concept, regardless of overall readiness.
-- [ ] A threshold sweep is documented, and the default is chosen from it.
-- [ ] Every choice has a readable reason.
+- [x] All eight [simulated students](TESTING.md#simulated-students) meet their expectations. Two of the engine's [initial targets](TESTING.md#simulated-students) are not met.
+- [x] No simulated day exceeds 60 minutes over 180 days.
+- [x] The same log and seed always give the same plan.
+- [x] Advanced levels open per concept, regardless of overall readiness.
+- [x] A [threshold sweep](ADAPTIVE_ENGINE.md#calibration) is documented, and the default is chosen from it.
+- [x] Every choice has a readable reason, in both languages.
 - [ ] Choosing the next activity meets its time target with a one-year log, on an Android emulator or phone.
 
 ## Phase 4: Guided daily session

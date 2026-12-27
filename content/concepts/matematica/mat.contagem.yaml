@@ -2,13 +2,13 @@ format: '1.0'
 id: mat.contagem
 area: matematica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 15
 objectives: [ordem, restricao]
 relevance: { enem: { value: 0.7, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.7, basis: editorial } }
 matrix: [enem.mt.H2, enem.mt.H3]
 explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
-examples: [{ id: podio, level: enem }, { id: pelo-menos, level: ita }]
+examples: [{ id: podio, level: enem }, { id: pelo-menos, level: fuvest }]
 misconceptions: [{ id: repeticao, repair: intuicao }, { id: ordem, repair: intuicao }, { id: conta-dupla, repair: preciso }]
 items:
   - id: codigos
@@ -38,7 +38,7 @@ items:
   - id: comissao
     family: complementar
     objective: restricao
-    level: ita
+    level: fuvest
     context: familiar
     type: numeric
     minutes: 4
@@ -50,7 +50,7 @@ items:
   - id: malha
     family: caminhos-em-malha
     objective: restricao
-    level: ita
+    level: fuvest
     context: unfamiliar
     type: numeric
     minutes: 6

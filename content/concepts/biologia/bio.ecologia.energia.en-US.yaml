@@ -1,4 +1,4 @@
-matches: "df481f87d338"
+matches: "57f4bb70adb8"
 title: Energy in ecosystems
 objectives:
   fluxo: Follow energy through the trophic levels and tell it apart from matter
@@ -8,10 +8,10 @@ explanations:
     An animal does not keep everything it eats. Much of the energy is used for living and spreads out as heat, and part of the food is never absorbed. Only what becomes body is available to the next level. At each level, a fraction of the previous fraction remains.
   preciso: |-
     Energy usually enters as light, passes through producers and consumers and leaves as heat: it is a one-way **flow**. Nutrients, by contrast, **cycle**, because decomposers return them to the environment.
-    The fraction transferred between levels varies. The value of 10% is a common approximation, not a law. The energy pyramid measures the flow over a period, so it is never inverted. The biomass pyramid shows the mass present at one moment and can be inverted.
+    The fraction transferred between levels varies. Many exercises use 10%, which is an approximation, not a law. The energy pyramid measures the flow over a period. Because some energy is lost at every transfer, it is never inverted. The biomass pyramid shows the mass present at one moment and can be inverted.
 examples:
   gaviao:
-    prompt: In a chain grass → grasshopper → toad → hawk, suppose each level uses 10% of the energy of the previous one. What fraction of the energy in the grass reaches the hawk?
+    prompt: In a chain grass → grasshopper → toad → hawk, suppose each level incorporates 10% of the energy of the previous one. What fraction of the energy in the grass reaches the hawk?
     steps:
       - 'Count the transfers, not the living things: grass to grasshopper, grasshopper to toad, toad to hawk. There are three.'
       - 'In each transfer, \(\frac{1}{10}\) remains.'
@@ -24,7 +24,7 @@ misconceptions:
 items:
   dois-niveis:
     prompt: |-
-      In an ecosystem, producers make [[E]] available per square metre per year. Suppose each trophic level incorporates [[e]]% of the energy of the previous level. How much energy, per square metre per year, do the **secondary** consumers incorporate?
+      In an ecosystem, producers make [[E]] available per square meter per year. Suppose each trophic level incorporates [[e]]% of the energy of the previous level. How much energy, per square meter per year, do the **secondary** consumers incorporate?
     hint: How many transfers are there between the producers and these consumers?
     solution: Primary consumers incorporate [[primeiro]]. Secondary consumers incorporate [[e]]% of that amount.
   terrario:
@@ -52,4 +52,4 @@ items:
       A certain area of grain, used to feed cattle, supplies enough meat to meet the energy needs of [[n]] people. Suppose the cattle turn [[e]]% of the energy in the grain into meat, and that people use both foods equally well. How many people would the same area supply if they ate the grain directly?
     hint: What share of the energy in the grain reached the people who ate the meat?
     solution: |-
-      The meat holds only [[e]]% of the energy in the grain. So the grain holds [[vezes]] times the energy of the meat and supplies [[vezes]] times as many people as [[n]].
+      The meat holds only [[e]]% of the energy in the grain. So the grain holds [[vezes]] times the energy of the meat. Multiply [[n]] by [[vezes]].

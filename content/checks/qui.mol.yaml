@@ -1,11 +1,11 @@
-content: 'b5923b487062'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: 'e300495f5fb6'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
   glicose: [0.5, 0.25]
-  mais-moleculas: [h2, h2]
+  mais-moleculas: [D, B]
   atomos-de-hidrogenio: [10, 2]
   hidrato: [10, 10]

@@ -4,13 +4,13 @@ objectives:
   piramides: Interpretar pirâmides de energia e de biomassa
 explanations:
   intuicao: |-
-    Um animal não guarda tudo o que come. Boa parte da energia é usada para viver e se dispersa como calor, e parte do alimento nem chega a ser aproveitada. Só o que vira corpo fica disponível para o próximo nível. A cada nível, sobra uma fração da fração anterior.
+    Um animal não guarda tudo o que come. Boa parte da energia é usada para viver e se dispersa como calor, e parte do alimento nem chega a ser absorvida. Só o que vira corpo fica disponível para o próximo nível. A cada nível, sobra uma fração da fração anterior.
   preciso: |-
     A energia entra em geral como luz, passa pelos produtores e consumidores e sai como calor: é um **fluxo** em um só sentido. Os nutrientes, ao contrário, **circulam**, porque os decompositores os devolvem ao ambiente.
-    A fração transferida entre níveis varia. O valor de 10% é uma aproximação comum, não uma lei. A pirâmide de energia mede o fluxo durante certo período, e por isso nunca se inverte. A de biomassa mostra a massa presente em um instante e pode se inverter.
+    A fração transferida entre níveis varia. Muitos exercícios usam 10%, que é uma aproximação, e não uma lei. A pirâmide de energia mede o fluxo durante certo período. Como parte da energia se perde a cada passagem, ela nunca se inverte. A de biomassa mostra a massa presente em um instante e pode se inverter.
 examples:
   gaviao:
-    prompt: Em uma cadeia capim → gafanhoto → sapo → gavião, supõe-se que cada nível aproveite 10% da energia do anterior. Que fração da energia do capim chega ao gavião?
+    prompt: Em uma cadeia capim → gafanhoto → sapo → gavião, supõe-se que cada nível incorpore 10% da energia do anterior. Que fração da energia do capim chega ao gavião?
     steps:
       - 'Conte as passagens, não os seres vivos: capim para gafanhoto, gafanhoto para sapo, sapo para gavião. São três.'
       - 'Em cada passagem resta \(\frac{1}{10}\).'
@@ -51,4 +51,4 @@ items:
       Certa área de plantação de grãos, usada para alimentar gado, fornece carne suficiente para suprir a energia de [[n]] pessoas. Suponha que o gado converta em carne [[e]]% da energia dos grãos e que as pessoas aproveitem igualmente bem os dois alimentos. Quantas pessoas a mesma área supriria se elas comessem os grãos diretamente?
     hint: Que parte da energia dos grãos chegou às pessoas que comeram a carne?
     solution: |-
-      A carne contém só [[e]]% da energia dos grãos. Os grãos, portanto, contêm [[vezes]] vezes a energia da carne e suprem um número de pessoas [[vezes]] vezes o de [[n]].
+      A carne contém só [[e]]% da energia dos grãos. Os grãos, portanto, contêm [[vezes]] vezes a energia da carne. Multiplique [[n]] por [[vezes]].

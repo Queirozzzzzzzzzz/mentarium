@@ -1,4 +1,4 @@
-matches: "0d83c640e242"
+matches: "1877e46f0c14"
 title: The mole and molar mass
 objectives:
   converter: Convert mass to amount of substance and compare samples
@@ -8,7 +8,7 @@ explanations:
     A mole is a word for a number, like "dozen". A dozen grapes and a dozen watermelons have the same count and very different masses. Molar mass tells you how much a "dozen" of each substance weighs. In equal masses, there are more units of the lighter substance.
   preciso: |-
     One mole contains \([[6.02214076]] \times 10^{23}\) entities. The amount of substance is \(n = \frac{m}{M}\), with \(M\) in g/mol.
-    The subscripts in a formula count atoms per molecule: 1 mol of \(\mathrm{H_2O}\) has 2 mol of hydrogen atoms and 1 mol of oxygen atoms.
+    The subscripts in a formula count atoms per molecule (or per formula unit, in ionic compounds): 1 mol of \(\mathrm{H_2O}\) has 2 mol of hydrogen atoms and 1 mol of oxygen atoms.
 examples:
   agua:
     prompt: How many moles of molecules are there in 54 g of water? Use molar masses H = 1 g/mol and O = 16 g/mol.
@@ -28,12 +28,12 @@ items:
     solution: Divide the mass of the sample by the molar mass. Since [[m]] is less than the mass of 1 mol, the result is less than 1.
   mais-moleculas:
     prompt: |-
-      Three balloons hold equal masses of different gases: hydrogen (\(\mathrm{H_2}\), 2 g/mol), water vapour (\(\mathrm{H_2O}\), 18 g/mol) and carbon dioxide (\(\mathrm{CO_2}\), 44 g/mol). Which balloon has the most molecules?
+      Three balloons hold equal masses of different gases: hydrogen (\(\mathrm{H_2}\), 2 g/mol), water vapor (\(\mathrm{H_2O}\), 18 g/mol) and carbon dioxide (\(\mathrm{CO_2}\), 44 g/mol). Which balloon has the most molecules?
     options:
       h2: The hydrogen one
       co2: The carbon dioxide one, because its molecules are larger
       iguais: All three have the same number, because the masses are equal
-      agua: The water vapour one
+      agua: The water vapor one
     solution: For the same mass, there are more molecules when each one has less mass. Hydrogen has the lowest molar mass.
   atomos-de-hidrogenio:
     prompt: |-
@@ -43,7 +43,7 @@ items:
       The sample has [[n]] of molecules. Each molecule of \(\mathrm{H_2O}\) has 2 hydrogen atoms, so multiply by 2.
   hidrato:
     prompt: |-
-      A crystal of hydrated sodium carbonate, \(\mathrm{Na_2CO_3} \cdot x\,\mathrm{H_2O}\), has a mass of [[total]]. After being heated until all the water is lost, [[seco]] of \(\mathrm{Na_2CO_3}\) remain. The molar masses are [[S]] for \(\mathrm{Na_2CO_3}\) and [[A]] for water. What is the value of \(x\)?
-    hint: How many moles of water left? How many moles of salt stayed?
+      A crystal of hydrated sodium carbonate, \(\mathrm{Na_2CO_3} \cdot x\,\mathrm{H_2O}\), has a mass of [[total]]. After being heated until all the water is lost, [[seco]] of \(\mathrm{Na_2CO_3}\) remains. The molar masses are [[S]] for \(\mathrm{Na_2CO_3}\) and [[A]] for water. What is the value of \(x\)?
+    hint: How many moles of water were driven off? How many moles of salt stayed?
     solution: |-
-      [[agua]] of water left, which is [[na]]. [[n]] of \(\mathrm{Na_2CO_3}\) remained. The value of \(x\) is the ratio between the two amounts.
+      The crystal lost [[agua]] of water, that is, [[na]]. What remained was [[n]] of \(\mathrm{Na_2CO_3}\). To find \(x\), divide the amount of water by the amount of salt.

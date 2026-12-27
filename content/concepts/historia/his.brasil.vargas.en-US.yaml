@@ -1,4 +1,4 @@
-matches: "a6532cf52962"
+matches: "f7dac6e060d0"
 title: The Vargas Era, rights and control
 objectives:
   direitos: Identify the rights created between 1930 and 1945 and who was left out
@@ -7,7 +7,7 @@ explanations:
   intuicao: |-
     Under Vargas, two things happened together: urban workers gained rights in law, and the State began to control their organizations. Looking only at the first turns rights into a gift from the ruler. Looking only at the second hides real gains, which workers were already demanding.
   preciso: |-
-    The Electoral Code of 1932 introduced the secret ballot and recognized as voters citizens over 21, without distinction of sex, but it excluded people who could not read and write. The Constitution of 1937, from the Estado Novo, declared strikes an "anti-social resource" and gave legal representation only to unions recognized by the State. The labour code (CLT) of 1943 brought labour laws together but, as a rule, did not apply to domestic and rural workers.
+    The Electoral Code of 1932 introduced the secret ballot and recognized as voters citizens over 21, without distinction of sex, but it excluded people who could not read and write. The Constitution of 1937, imposed by Vargas in the coup that opened the Estado Novo dictatorship and dissolved Congress, declared strikes an "anti-social" means of action and gave legal representation only to unions recognized by the State. The labor code (CLT) of 1943 brought labor laws together but, as a rule, did not apply to domestic and rural workers.
     So always ask: which right was created, for whom and under what control?
 examples:
   voto-1932:
@@ -17,14 +17,14 @@ examples:
       - 'Look for exclusions in other articles: the same code barred people who could not read and write, and beggars, from registering.'
       - 'Conclude: the right was extended, but it did not become universal.'
 misconceptions:
-  so-doacao: Sees labour rights only as a gift from the ruler
+  so-doacao: Sees labor rights only as a gift from the ruler
   universal: Assumes that a law granting rights reached everyone
   sindicato-livre: Reads the declaration of union freedom without noticing the reservation that limits it
 items:
   clt-excluidos:
-    prompt: The passage is from the original version of the Consolidation of Labour Laws, of 1943. What does it allow us to conclude?
+    prompt: The passage is from the original version of the Consolidation of Labor Laws, of 1943. What does it allow us to conclude?
     options:
-      parcial: Labour protection left out, as a rule, an important part of the workers
+      parcial: Labor protection left out, as a rule, an important part of the workers
       todos: The law guaranteed the same rights to every worker in the country
       campo: The law was made to serve rural workers first
       domesticos: The law banned paid domestic work
@@ -32,20 +32,20 @@ items:
       The article states that the rules do not apply to domestic employees or to rural workers, unless expressly determined. The CLT extended rights, but unequally. The text does not ban these kinds of work: it just leaves them without that protection.
   direitos-e-greve:
     prompt: |-
-      The passage is from the Constitution of 1937. Six years later, the same government brought labour laws together in the CLT. What do the two facts, taken together, indicate about the labour policy of the period?
+      The passage is from the Constitution of 1937. Six years later, the same government brought labor laws together in the CLT. What do the two facts, taken together, indicate about the labor policy of the period?
     options:
-      ambos: The State granted workers legal protection and, at the same time, restricted their collective action
+      ambos: The State recognized protection for workers in law and, at the same time, restricted their collective action
       doacao: Rights were a gift from the government, since workers demanded nothing
       greve-livre: Strikes came to be accepted as a legitimate form of negotiation
-      sem-direitos: No labour right was recognized in law during the period
+      sem-direitos: No labor right was recognized in law during the period
     solution: |-
       The Constitution treats strikes as harmful, and the CLT organizes rights in law. Both measures belong to the same policy: conflicts between employers and employees were to be settled within the State, not through direct pressure from workers.
   sindicato:
     prompt: The passage is from the Constitution of 1937. What relationship between the State and the unions does it establish?
     options:
       tutela: Freedom is declared, but only the union recognized by the State represents the workers
-      autonomia: Unions begin to act without any interference from the State
+      autonomia: Freedom is declared, and any union may legally represent the workers
       proibicao: Every workers' association is banned
-      ausente: The State stops getting involved in labour relations
+      ausente: The State recognizes the unions but stops intervening in labor relations
     solution: |-
-      The first sentence declares association free. The second begins with "only, however" and changes the practical effect: without official recognition, the union does not legally represent the category. This is how the text combines a formal freedom with State control.
+      The first sentence declares association free. The second begins with "only, however" and changes the practical effect: without official recognition, the union does not legally represent the workers of that occupation. This is how the text combines a formal freedom with State control.

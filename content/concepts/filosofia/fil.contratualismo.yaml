@@ -2,7 +2,7 @@ format: '1.0'
 id: fil.contratualismo
 area: filosofia
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 13
 objectives: [comparar, aplicar]
 relevance: { enem: { value: 0.75, basis: editorial }, fuvest: { value: 0.3, basis: editorial } }

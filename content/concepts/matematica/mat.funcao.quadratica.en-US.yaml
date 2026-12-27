@@ -1,12 +1,12 @@
-matches: "38be0b0fce22"
+matches: "3ed3e890cfd5"
 title: Quadratic functions
 objectives:
   vertice: Model situations with a maximum or minimum and use the vertex
-  parametro: Discuss roots and sign when there is a parameter
+  parametro: Analyze roots and sign when there is a parameter
 explanations:
   intuicao: |-
-    A parabola is symmetric. Its highest or lowest point lies **halfway** between two inputs that give the same result, in particular between the roots. So to find the maximum, find the roots and take their average.
-    At the roots the function is zero. At the vertex it reaches its maximum or minimum. These are different questions. The climb is not constant either: the curve rises quickly at first and slowly near the top.
+    A parabola is symmetric. Its highest or lowest point lies **halfway** between two inputs that give the same result, in particular between the roots. So when there are real roots, their average tells you **where** the maximum or minimum is. The value of the function there is a second step.
+    At the roots the function is zero. At the vertex it reaches its maximum or minimum. These are different questions. The climb is not constant either: in a parabola that opens downward, the curve rises quickly at first and slowly near the top.
   preciso: |-
     In \(f(x) = ax^2 + bx + c\), with \(a \neq 0\), completing the square gives \(f(x) = a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a}\), with \(\Delta = b^2 - 4ac\). The vertex is at \(x_v = -\frac{b}{2a}\).
     There are two real roots if \(\Delta > 0\), one double root if \(\Delta = 0\) and none if \(\Delta < 0\). Between the roots, the sign of \(f\) is opposite to that of \(a\). In strict inequalities, the roots are left out.
@@ -14,17 +14,17 @@ examples:
   cercado:
     prompt: With 40 m of fence, what is the largest rectangular area that can be enclosed?
     steps:
-      - 'Choose the variable: one side measures \(x\). The two different sides add up to 20, so the other measures \(20 - x\).'
+      - 'Choose the variable: one side measures \(x\). Two adjacent sides add up to 20, half the fence, so the other measures \(20 - x\).'
       - 'Write the area: \(A(x) = x(20 - x)\), which is zero at \(x = 0\) and at \(x = 20\).'
       - 'The maximum is halfway between the roots: \(x = 10\).'
-      - 'The maximum area is \(10 \cdot 10 = 100\) square metres. The best rectangle is a square.'
+      - 'The maximum area is \(10 \cdot 10 = 100\) square meters. The best rectangle is a square.'
   sinal:
     prompt: For which real values of \(m\) does \(x^2 + mx + 4 > 0\) hold for every real \(x\)?
     steps:
-      - The parabola opens upwards. It stays above the axis when it does not touch it, that is, when \(\Delta < 0\).
+      - The parabola opens upward. It stays above the axis when it does not touch it, that is, when \(\Delta < 0\).
       - 'Calculate: \(\Delta = m^2 - 16\).'
       - 'Now \(m\) is the variable of another quadratic inequality: \(m^2 - 16 < 0\).'
-      - 'Between the roots, \(-4 < m < 4\). At \(m = 4\) the parabola touches the axis, and the strict inequality fails.'
+      - 'Between the roots, \(-4 < m < 4\). At \(m = 4\) and at \(m = -4\) the parabola touches the axis, and the strict inequality fails.'
 misconceptions:
   raiz-por-vertice: Answers with a root when the question is about the vertex
   linear: Assumes the height grows at a constant pace up to the top
@@ -35,19 +35,19 @@ items:
       A shop sells [[q]] T-shirts a week at [[p]] each. For every real taken off the price, it sells [[k]] more T-shirts a week. What discount, in reais, makes the weekly revenue as large as possible?
     hint: Write the revenue as price times quantity. At which discounts would it be zero?
     solution: |-
-      With a discount \(x\), the revenue is \(([[p]] - x)([[q]] + [[k]]x)\), with the price in reais. It is zero at \(x = [[p]]\) and at \(x = -[[r]]\). The maximum is halfway between these roots, that is, half of [[soma]].
+      With a discount \(x\), the revenue is \(([[p]] - x)([[q]] + [[k]]x)\), with the price in reais. It is zero at \(x = [[p]]\) and at \(x = -[[r]]\) (a negative discount would be a price increase). The maximum is halfway between these roots. They add up to [[soma]], and the discount we want is half of that.
   arco:
     prompt: |-
-      The arch of a bridge is a parabola with a span of [[L]] at the base and a maximum height of [[H]] at the centre. How high is the arch above a point of the base that is [[d]] from one of the ends?
+      The arch of a bridge is a parabola with a span of [[L]] at the base and a maximum height of [[H]] at the center. How high is the arch above a point of the base that is [[d]] from one of the ends?
     hint: Put the origin at one end. What are the roots?
     solution: |-
-      With the origin at one end, \(h(x) = a\,x\,(L - x)\), where \(L\) is the span. At the centre, [[meio]] from the end, the height is [[H]], which gives \(a = \frac{4H}{L^2}\), where \(H\) is the maximum height. Substitute the distances [[d]] and [[resto]] to the two ends.
+      With the origin at one end, \(h(x) = a\,x\,(L - x)\), where \(L\) is the span. At the center, [[meio]] from the end, the height is [[H]]. Calling this maximum height \(H\), \(H = a \cdot \frac{L}{2} \cdot \frac{L}{2}\), so \(a = \frac{4H}{L^2}\). Substitute the distances [[d]] and [[resto]] to the two ends.
   sem-raizes:
     prompt: |-
       For how many integer values of \(m\) does the equation \(x^2 - 2mx + m + [[k]] = 0\) have no real roots?
     hint: The discriminant is a quadratic expression in m.
     solution: |-
-      The condition is \(\frac{\Delta}{4} = m^2 - m - [[k]] < 0\). The roots of this expression in \(m\) are [[baixo]] and [[alto]], so \([[baixo]] < m < [[alto]]\). The ends are left out: the integers run from [[primeiro]] to [[a]].
+      The discriminant is \(\Delta = 4m^2 - 4(m + [[k]])\). Dividing by 4, the condition \(\Delta < 0\) becomes \(m^2 - m - [[k]] < 0\). The roots of this expression in \(m\) are [[baixo]] and [[alto]], so \([[baixo]] < m < [[alto]]\). The ends are left out: the integers run from [[primeiro]] to [[a]].
   minimo-com-vinculo:
     prompt: |-
       The real numbers \(x\) and \(y\) satisfy \(3x + 4y = [[c]]\). What is the smallest possible value of \(x^2 + y^2\)?

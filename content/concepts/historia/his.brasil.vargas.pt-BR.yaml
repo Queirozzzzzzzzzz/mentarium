@@ -6,7 +6,7 @@ explanations:
   intuicao: |-
     No governo Vargas, duas coisas aconteceram juntas: trabalhadores urbanos ganharam direitos na lei, e o Estado passou a controlar suas organizações. Olhar só para a primeira transforma direitos em presente do governante. Olhar só para a segunda esconde conquistas reais, que os trabalhadores já reivindicavam.
   preciso: |-
-    O Código Eleitoral de 1932 instituiu o voto secreto e reconheceu como eleitor o cidadão maior de 21 anos, sem distinção de sexo, mas excluiu os analfabetos. A Constituição de 1937, do Estado Novo, declarou a greve "recurso anti-social" e deu representação legal apenas ao sindicato reconhecido pelo Estado. A CLT, de 1943, reuniu as leis trabalhistas, mas não se aplicava, em regra, a empregados domésticos e trabalhadores rurais.
+    O Código Eleitoral de 1932 instituiu o voto secreto e reconheceu como eleitor o cidadão maior de 21 anos, sem distinção de sexo, mas excluiu os analfabetos. A Constituição de 1937, imposta por Vargas no golpe que abriu a ditadura do Estado Novo e dissolveu o Congresso, declarou a greve "recurso anti-social" e deu representação legal apenas ao sindicato reconhecido pelo Estado. A CLT, de 1943, reuniu as leis trabalhistas, mas não se aplicava, em regra, a empregados domésticos e trabalhadores rurais.
     Por isso, pergunte sempre: que direito foi criado, para quem e sob qual controle?
 examples:
   voto-1932:
@@ -33,7 +33,7 @@ items:
     prompt: |-
       O trecho é da Constituição de 1937. Seis anos depois, o mesmo governo reuniu as leis trabalhistas na CLT. O que os dois fatos, juntos, indicam sobre a política trabalhista do período?
     options:
-      ambos: O Estado concedia proteção legal ao trabalhador e, ao mesmo tempo, restringia sua ação coletiva
+      ambos: O Estado reconhecia em lei a proteção ao trabalhador e, ao mesmo tempo, restringia sua ação coletiva
       doacao: Os direitos foram um presente do governo, pois os trabalhadores nada reivindicavam
       greve-livre: A greve passou a ser aceita como forma legítima de negociação
       sem-direitos: Nenhum direito trabalhista foi reconhecido em lei no período
@@ -43,8 +43,8 @@ items:
     prompt: O trecho é da Constituição de 1937. Que relação entre Estado e sindicatos ele estabelece?
     options:
       tutela: A liberdade é declarada, mas só representa os trabalhadores o sindicato que o Estado reconhece
-      autonomia: Os sindicatos passam a atuar sem nenhuma interferência do Estado
+      autonomia: A liberdade é declarada, e qualquer sindicato pode representar legalmente os trabalhadores
       proibicao: Toda associação de trabalhadores fica proibida
-      ausente: O Estado deixa de se envolver nas relações de trabalho
+      ausente: O Estado reconhece os sindicatos, mas deixa de intervir nas relações de trabalho
     solution: |-
       A primeira frase declara a associação livre. A segunda começa com "somente, porém" e muda o efeito prático: sem reconhecimento oficial, o sindicato não representa legalmente a categoria. É assim que o texto combina uma liberdade formal com controle estatal.

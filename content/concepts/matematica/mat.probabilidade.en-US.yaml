@@ -1,15 +1,15 @@
-matches: "7a95c1e4cee2"
+matches: "856b98dfb266"
 title: Probability
 objectives:
   compostos: Calculate probabilities of events in sequence and of "at least one"
   condicional: Recalculate probabilities when there is new information
 explanations:
   intuicao: |-
-    Imagine repeating the situation with many people and count heads. Probability is the fraction of favourable cases within the group that is **still possible**.
+    Imagine repeating the situation with many people and count how many end up in each case. Probability is the fraction of favorable cases within the group that is **still possible**.
     New information changes the group. "Among the sick, how many test positive?" and "among those who test positive, how many are sick?" use different groups and can have very different answers.
   preciso: |-
     For two events, \(P(A \cap B) = P(A) \cdot P(B \mid A)\). Only when they are independent does \(P(B \mid A) = P(B)\) hold. Without replacement, the second draw depends on the first.
-    Conditional probability is \(P(A \mid B) = \frac{P(A \cap B)}{P(B)}\). For "at least one", use \(1 - P(\text{none})\). Adding the probabilities counts the case where both happen twice.
+    Conditional probability is \(P(A \mid B) = \frac{P(A \cap B)}{P(B)}\), with \(P(B) > 0\). For "at least one", use \(1 - P(\text{none})\). Adding the probabilities counts the case where both happen twice.
 examples:
   moedas:
     prompt: Three fair coins are tossed. What is the probability of getting at least one head?
@@ -37,9 +37,9 @@ items:
   teste-medico:
     prompt: |-
       A disease affects [[p]]% of a population. A test is positive for [[s]]% of sick people and also for [[f]]% of healthy people. A person chosen at random from this population tests positive. What is the probability that they are sick?
-    hint: Imagine 10 thousand people and count how many get a positive result.
+    hint: Imagine ten thousand people and count how many get a positive result.
     solution: |-
-      Out of 10 thousand people, [[doentes]] are sick, and [[vp]] of them test positive. Among the [[sadios]] healthy people, there are [[fp]] false positives. That makes [[pos]] positives in all, and the probability asked for is \(\frac{[[vp]]}{[[pos]]}\). It is much lower than [[s]]%, because healthy people are far more numerous.
+      Out of ten thousand people, [[doentes]] are sick, and [[vp]] of them test positive. Among the [[sadios]] healthy people, there are [[fp]] false positives. That makes [[pos]] positives in all, and the probability asked for is \(\frac{[[vp]]}{[[pos]]}\). It is much lower than [[s]]%, because healthy people are far more numerous.
   jogo-alternado:
     prompt: |-
       Ana and Bia take turns drawing a card from a box with [[k]] cards, only one of which wins. The card drawn goes back into the box before the next turn. The first to draw the winning card wins the game, and Ana starts. What is the probability that Ana wins?

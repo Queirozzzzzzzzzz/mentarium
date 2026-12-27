@@ -2,7 +2,7 @@ format: '1.0'
 id: fis.energia.mecanica
 area: fisica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 15
 prerequisites: [{ id: mat.razao, level: enem }]
 objectives: [conservacao, dissipacao]
@@ -34,7 +34,7 @@ items:
   - id: trenzinho
     family: energia-dissipada
     objective: dissipacao
-    level: fuvest
+    level: enem_advanced
     context: familiar
     type: numeric
     minutes: 4
@@ -47,7 +47,7 @@ items:
   - id: lancador
     family: mola-e-altura
     objective: conservacao
-    level: fuvest
+    level: enem_advanced
     context: unfamiliar
     type: numeric
     minutes: 4

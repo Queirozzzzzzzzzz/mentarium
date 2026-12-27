@@ -2,7 +2,7 @@ format: '1.0'
 id: fis.potencia.eletrica
 area: fisica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 14
 prerequisites: [{ id: mat.razao, level: enem }]
 objectives: [consumo, circuito]
@@ -33,7 +33,7 @@ items:
     context: unfamiliar
     type: choice
     minutes: 3
-    options: [{ id: geladeira, correct: true }, { id: chuveiro, misconception: potencia-energia }, { id: iguais }, { id: falta, misconception: potencia-energia }]
+    options: [{ id: geladeira, correct: true }, { id: chuveiro, misconception: potencia-energia }, { id: iguais }, { id: falta }]
   - id: tensao-menor
     family: potencia-e-tensao
     objective: circuito

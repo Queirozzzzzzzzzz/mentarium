@@ -2,7 +2,7 @@
 
 Pure, deterministic functions. Input: event log, content, configuration, current time, random seed. Output: the next activity and the reason for it.
 
-All numbers here are **initial, configurable hypotheses**. They live in one versioned config file and change only with evidence from simulation or real use (see [Calibration](#calibration)).
+All numbers here are **initial, configurable hypotheses**. They live in [`src/engine/config.ts`](../src/engine/config.ts) and change only with evidence from simulation or real use (see [Calibration](#calibration)). The numbers below were chosen with simulated students, not real ones.
 
 ## Levels
 
@@ -20,17 +20,19 @@ P(correct | θ) = c + (1 − c) / (1 + exp(−a(θ − b)))
 
 - `b`: item difficulty, starting from its level.
 - `a`: how sharply the item separates ability.
-- `c`: chance of guessing. About 1/5 for five options, near 0 for numeric answers.
+- `c`: chance of guessing. A little above 1 in the number of options, since a good guesser rules some out. Near 0 for numeric answers.
 
 Why this model: it expresses uncertainty, discounts lucky guesses, needs no training data from other students, and can be explained.
 
 Evidence is weighted down when:
 
 - Hints or worked steps were used.
-- The same item or template family was seen recently.
+- The same item or template family was seen recently. The weight recovers over 21 days. While a question would prove too little, the engine asks another one or waits.
 - The student graded their own open answer.
 
-New concepts start from a wide estimate, nudged by related concepts. A nudge alone never establishes mastery. After teaching, uncertainty widens, because ability may have changed.
+New concepts start from a wide estimate, which follows what the student has shown in the same area. This alone never establishes mastery.
+
+After teaching, the estimate rises and becomes less certain. How much it rises is learned from each student: the first answer after every lesson corrects the **lesson effect**, within limits. Without it, the engine believed that lessons had worked for students who learn slowly.
 
 ## Mastery states
 
@@ -51,8 +53,10 @@ Mastery through direct evidence also gives partial support to its prerequisites.
 
 A level is available for a concept when:
 
-1. The previous level of that same concept is mastered.
-2. The prerequisites that level needs are met.
+1. The easier levels of that same concept are probably sufficient (probability of at least 0.65). Requiring full mastery first made students prove the obvious.
+2. The prerequisites of the concept are mastered, or probably sufficient.
+
+So a first check asks the hardest level that the student probably already manages, plus one. Success there also proves the easier levels. After a lesson, its own level is checked before moving up.
 
 Overall ENEM readiness is never a condition. Availability does not mean selection: the scheduler still has to find the activity worth its time.
 
@@ -60,7 +64,7 @@ Example: strong maths, weak humanities. Most time goes to humanities, maths appe
 
 ## Choosing the next activity
 
-After every activity, candidates (probe, explanation, example, exercise, review, essay task, assessment) are scored:
+After every activity, candidates (probe, explanation, example, exercise, review) are scored:
 
 ```
 score = (exam gain + retention + information + depth) / expected minutes × fit
@@ -81,13 +85,15 @@ Rules:
 - **60 active minutes per day is a hard limit.** Never start an activity unlikely to fit. At the limit, save and stop.
 - Each area is sampled at least every **21 days**, so weaknesses cannot hide.
 - If nothing is worth the remaining time, end the session early.
-- Every choice stores its score breakdown, shown on request as "Por que isto agora?".
+- Every choice stores one reason and its score breakdown. Each reason has a message in both languages, which Phase 4 shows on request as "Por que isto agora?".
+- What is mastered is only reviewed. A lesson always follows a wrong answer.
+- After three failed attempts at teaching, a concept rests until the next day, then for 2, 4, 8 days and so on, up to 30. Its time goes to other concepts.
 
 ### Session shapes
 
 - **Mixed** (default): recall, new learning, practice, consolidation, in whatever proportion scores best.
 - **Deep work**: up to the full 60 minutes on an essay or complex problem. Limited to about **1 in 5** sessions unless evidence supports more.
-- **Assessment**: a section or short simulation. Full-length simulations are only started by the student.
+- **Assessment**: a section or short simulation, added with exam content in Phase 7. Full-length simulations are only started by the student.
 
 ### Active time
 
@@ -113,19 +119,43 @@ Possible causes: missing prerequisite, misconception, interpretation, calculatio
 
 1. Wrong options and common wrong answers carry misconception tags.
 2. The engine keeps a probability for each cause.
-3. If two causes would need different help, one short probe separates them.
-4. If still unclear, it records "causa incerta" and uses a general explanation.
-5. After two failed interventions, it switches teaching strategy.
+3. If a doubtful prerequisite is a likely cause, one question checks it. If it fails, it is taught first.
+4. A recognised misconception gets the explanation written to repair it.
+5. Otherwise the cause is uncertain, and a general explanation is used.
+6. A mistake on something probably known is treated as a slip: another question comes before any lesson.
+7. After two failed interventions, it switches teaching strategy.
+
+Telling interpretation, calculation and attention errors apart does not change the help yet. The estimate is kept, but it rests on little evidence.
+
+## The same plan everywhere
+
+- The same log, content, configuration and time give the same plan, on any device.
+- Browsers may round `Math.exp`, `Math.log` and powers differently. The first version of the engine gave different results in Node and Chromium because of this. The engine now uses [`src/core/exact.ts`](../src/core/exact.ts), and lint forbids the others. FSRS uses them internally, but rounds every result to 8 decimals.
+- CI replays one simulated year on Android emulators and compares every choice with the computer's.
 
 ## Calibration
 
-- Simulated students with known true ability measure false mastery, missed mastery and wasted time (see [TESTING](TESTING.md)).
-- The 0.85 threshold is swept from 0.75 to 0.95, and the trade-off is recorded before any change.
+Simulated students with a known true ability measure the engine. See [TESTING](TESTING.md#simulated-students) for the students and how to run them.
+
+**Threshold sweep**, on 2026-12-27: eight students, 180 days, two random seeds, 300 invented concepts. Averages:
+
+| Threshold | False mastery when claimed | False at the end | Known but not confirmed | Knowledge per hour | Still true after 90 days |
+|---|---|---|---|---|---|
+| 0.75 | 5.2% | 4.7% | 28% | 0.38 | 88% |
+| 0.80 | 4.5% | 2.8% | 31% | 0.38 | 91% |
+| **0.85** | **2.4%** | **2.5%** | **35%** | **0.38** | **93%** |
+| 0.90 | 2.0% | 1.4% | 39% | 0.37 | 95% |
+| 0.95 | 0.7% | 0.5% | 45% | 0.37 | 98% |
+
+**0.85 stays the default.** It halves false claims compared with 0.80, at no cost in learning. Higher values leave more true knowledge unconfirmed, which means asking again about what is already known.
+
 - In real use, delayed review results show whether "mastered" held up.
 - Config changes are versioned, noted in PROGRESS, and applied by replaying the log.
 
 ## Limitations
 
 - With one student, item difficulty begins as an author's estimate.
-- Simulated students test the logic, not whether the teaching works.
+- Simulated students test the logic, not whether the teaching works. Their learning and forgetting are invented, and the settings were chosen on them.
+- **About a third of simulated time goes to levels the student already knows**, beyond the two questions needed to show it. Mostly this is practice after a lesson has worked but before the evidence is enough. The original target was 5%. Lessons on known levels take about 6%.
+- For students already at or above ENEM level, choosing questions at random gave more simulated knowledge per hour than the engine. In this model any hard question teaches, even one never explained, and the engine spends time on confirming and reviewing. Whether this is true of people is unknown.
 - No numeric exam score is predicted until a method is validated. The app shows readiness indicators.

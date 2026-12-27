@@ -2,7 +2,7 @@ format: '1.0'
 id: mat.funcao.afim
 area: matematica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 14
 prerequisites: [{ id: mat.razao, level: foundation }]
 objectives: [modelar, comparar]
@@ -35,23 +35,23 @@ items:
     let: { yp: b + m*p, yq: b + m*q, dif: yq - yp, dt: q - p }
     answer: b + m * r
     bounds: [50, 300]
-    wrong: [{ value: yp / p * r, misconception: proporcional }]
+    wrong: [{ value: yp / p * r, misconception: proporcional }, { value: yq / q * r, misconception: proporcional }]
   - id: dois-planos
     family: ponto-de-encontro
     objective: comparar
-    level: fuvest
+    level: enem_advanced
     context: familiar
     type: numeric
     minutes: 3
-    params: { a: { from: 20, to: 50, step: 10, format: brl }, extra: { from: 1, to: 3, step: 1 }, y: { in: [20, 30, 40, 60] }, n: { in: [1, 2], format: brl } }
-    let: { m: { value: n + extra / 2, format: brl }, b: { value: a + extra / 2 * y, format: brl }, fixo: { value: b - a, format: brl }, porhora: { value: m - n, format: brl } }
+    params: { a: { from: 40, to: 100, step: 20, format: brl }, extra: { in: [5, 10] }, y: { in: [6, 8, 10, 12] }, n: { in: [20, 25], format: brl } }
+    let: { m: { value: n + extra, format: brl }, b: { value: a + extra * y, format: brl }, fixo: { value: b - a, format: brl }, poraula: { value: m - n, format: brl } }
     answer: (b - a) / (m - n)
-    bounds: [10, 100]
+    bounds: [4, 20]
     wrong: [{ value: (b - a) / m }]
   - id: escala-inventada
     family: ponto-fixo
     objective: comparar
-    level: fuvest
+    level: enem_advanced
     context: unfamiliar
     type: numeric
     minutes: 4

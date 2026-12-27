@@ -11,11 +11,11 @@ explanations:
     To return to the initial value, **divide** by the factor. Taking off the same rate does not undo an increase, because the base has changed.
 examples:
   aumento-e-desconto:
-    prompt: A product that costs R$ 50 goes up 20% and then gets a 10% discount. What is the final price?
+    prompt: A product that costs R$50 goes up 20% and then gets a 10% discount. What is the final price?
     steps:
       - 'Write each change as a factor: \([[1.20]]\) and \([[0.90]]\).'
       - 'Multiply the factors: \([[1.20]] \cdot [[0.90]] = [[1.08]]\). The total change is an increase of 8%, not 10%.'
-      - 'Apply it to the price: \(50 \cdot [[1.08]] = 54\). The final price is R$ 54.'
+      - 'Apply it to the price: \(50 \cdot [[1.08]] = 54\). The final price is R$54.'
 misconceptions:
   soma-percentuais: Adds successive percentages, as if they all applied to the initial value
   mesma-base: Treats percentages of different bases as if they had the same base

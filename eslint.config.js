@@ -22,6 +22,15 @@ export default defineConfig(
     rules: forbid(['react', 'react-dom', '**/ui/**', '**/design/**', '**/platform/**', '**/i18n/**', '**/persistence/**'], 'Domain modules are pure: no interface, language or storage.'),
   },
 
+  // The same log must give the same plan on every device. See src/core/exact.ts.
+  {
+    files: ['src/engine/**'],
+    rules: {
+      'no-restricted-properties': ['error', ...['exp', 'expm1', 'log', 'log2', 'log10', 'log1p', 'pow', 'tanh', 'random'].map((property) => ({ object: 'Math', property, message: 'Browsers may disagree on it. Use src/core/exact.ts.' }))],
+      'no-restricted-syntax': ['error', { selector: 'BinaryExpression[operator="**"]', message: 'Browsers may disagree on it. Use src/core/exact.ts.' }],
+    },
+  },
+
   // All visible text comes from the message catalogs.
   {
     files: ['src/ui/**/*.tsx', 'src/design/**/*.tsx'],

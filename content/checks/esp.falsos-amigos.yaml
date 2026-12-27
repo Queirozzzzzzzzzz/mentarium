@@ -1,9 +1,9 @@
-content: 'd7d01e8863ad'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: '61fc9e47b703'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
-  jantar: [deliciosa, deliciosa]
-  formulario: [sobrenome, sobrenome]
+  jantar: [A, A]
+  formulario: [D, C]

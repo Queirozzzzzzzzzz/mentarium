@@ -1,10 +1,10 @@
-content: '92b8434cc51b'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: '6fec70c1165b'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
-  ventre-livre: [limites, limites]
-  ingles-ver: [repressao, repressao]
-  aurea-silencio: [texto, texto]
+  ventre-livre: [A, A]
+  ingles-ver: [B, B]
+  aurea-silencio: [A, A]

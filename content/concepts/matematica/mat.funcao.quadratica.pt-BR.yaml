@@ -4,8 +4,8 @@ objectives:
   parametro: Discutir raízes e sinal quando há um parâmetro
 explanations:
   intuicao: |-
-    A parábola é simétrica. O ponto mais alto, ou mais baixo, fica **no meio** entre duas entradas que dão o mesmo resultado, em particular entre as raízes. Por isso, para achar o máximo, basta conhecer as raízes e tirar a média.
-    Nas raízes a função vale zero. No vértice ela vale o máximo ou o mínimo. São perguntas diferentes. A subida também não é constante: a curva sobe depressa no começo e devagar perto do topo.
+    A parábola é simétrica. O ponto mais alto, ou mais baixo, fica **no meio** entre duas entradas que dão o mesmo resultado, em particular entre as raízes. Por isso, quando há raízes reais, a média delas diz **onde** está o máximo ou o mínimo. O valor da função nesse ponto se calcula depois.
+    Nas raízes a função vale zero. No vértice ela vale o máximo ou o mínimo. São perguntas diferentes. A subida também não é constante: em uma parábola voltada para baixo, a curva sobe depressa no começo e devagar perto do topo.
   preciso: |-
     Em \(f(x) = ax^2 + bx + c\), com \(a \neq 0\), completar quadrados dá \(f(x) = a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a}\), com \(\Delta = b^2 - 4ac\). O vértice está em \(x_v = -\frac{b}{2a}\).
     Há duas raízes reais se \(\Delta > 0\), uma raiz dupla se \(\Delta = 0\) e nenhuma se \(\Delta < 0\). Entre as raízes, o sinal de \(f\) é contrário ao de \(a\). Nas desigualdades estritas, as raízes ficam de fora.
@@ -13,7 +13,7 @@ examples:
   cercado:
     prompt: Com 40 m de cerca, qual é a maior área retangular que se pode cercar?
     steps:
-      - 'Escolha a variável: um lado mede \(x\). Os dois lados diferentes somam 20, então o outro mede \(20 - x\).'
+      - 'Escolha a variável: um lado mede \(x\). Dois lados vizinhos somam 20, metade da cerca, então o outro mede \(20 - x\).'
       - 'Escreva a área: \(A(x) = x(20 - x)\), que vale zero em \(x = 0\) e em \(x = 20\).'
       - 'O máximo está no meio das raízes: \(x = 10\).'
       - 'A área máxima é \(10 \cdot 10 = 100\) metros quadrados. O melhor retângulo é um quadrado.'
@@ -23,7 +23,7 @@ examples:
       - A parábola abre para cima. Ela fica sempre acima do eixo quando não o toca, isto é, quando \(\Delta < 0\).
       - 'Calcule: \(\Delta = m^2 - 16\).'
       - 'Agora \(m\) é a variável de outra inequação quadrática: \(m^2 - 16 < 0\).'
-      - 'Entre as raízes, \(-4 < m < 4\). Em \(m = 4\) a parábola toca o eixo, e a desigualdade estrita falha.'
+      - 'Entre as raízes, \(-4 < m < 4\). Em \(m = 4\) e em \(m = -4\) a parábola toca o eixo, e a desigualdade estrita falha.'
 misconceptions:
   raiz-por-vertice: Responde com uma raiz quando a pergunta é sobre o vértice
   linear: Supõe que a altura cresce em ritmo constante até o topo
@@ -34,19 +34,19 @@ items:
       Uma loja vende [[q]] camisetas por semana a [[p]] cada. Para cada real de desconto no preço, vende [[k]] camisetas a mais por semana. Que desconto, em reais, torna máxima a receita semanal?
     hint: Escreva a receita como produto de preço e quantidade. Em quais descontos ela seria zero?
     solution: |-
-      Com desconto \(x\), a receita é \(([[p]] - x)([[q]] + [[k]]x)\), com preço em reais. Ela é zero em \(x = [[p]]\) e em \(x = -[[r]]\). O máximo fica no meio dessas raízes, isto é, na metade de [[soma]].
+      Com desconto \(x\), a receita é \(([[p]] - x)([[q]] + [[k]]x)\), com preço em reais. Ela é zero em \(x = [[p]]\) e em \(x = -[[r]]\) (um desconto negativo seria um aumento de preço). O máximo fica no meio dessas raízes. A soma delas é [[soma]], e o desconto procurado é a metade disso.
   arco:
     prompt: |-
-      O arco de uma ponte é uma parábola com vão de [[L]] na base e altura máxima de [[H]] no centro. Qual é a altura do arco em um ponto da base situado a [[d]] de uma das extremidades?
+      O arco de uma ponte é uma parábola com vão de [[L]] na base e altura máxima de [[H]] no centro. Qual é a altura do arco acima de um ponto da base situado a [[d]] de uma das extremidades?
     hint: Coloque a origem em uma extremidade. Quais são as raízes?
     solution: |-
-      Com a origem em uma extremidade, \(h(x) = a\,x\,(L - x)\), em que \(L\) é o vão. No centro, a [[meio]] da extremidade, a altura é [[H]], e isso determina \(a = \frac{4H}{L^2}\), em que \(H\) é a altura máxima. Substitua as distâncias [[d]] e [[resto]] até as duas extremidades.
+      Com a origem em uma extremidade, \(h(x) = a\,x\,(L - x)\), em que \(L\) é o vão. No centro, a [[meio]] da extremidade, a altura é [[H]]. Chamando de \(H\) essa altura máxima, \(H = a \cdot \frac{L}{2} \cdot \frac{L}{2}\), e daí \(a = \frac{4H}{L^2}\). Substitua as distâncias [[d]] e [[resto]] até as duas extremidades.
   sem-raizes:
     prompt: |-
       Para quantos valores inteiros de \(m\) a equação \(x^2 - 2mx + m + [[k]] = 0\) não tem raízes reais?
     hint: O discriminante é uma expressão quadrática em m.
     solution: |-
-      A condição é \(\frac{\Delta}{4} = m^2 - m - [[k]] < 0\). As raízes dessa expressão em \(m\) são [[baixo]] e [[alto]], portanto \([[baixo]] < m < [[alto]]\). Os extremos ficam de fora: os inteiros vão de [[primeiro]] a [[a]].
+      O discriminante é \(\Delta = 4m^2 - 4(m + [[k]])\). Dividindo por 4, a condição \(\Delta < 0\) vira \(m^2 - m - [[k]] < 0\). As raízes dessa expressão em \(m\) são [[baixo]] e [[alto]], portanto \([[baixo]] < m < [[alto]]\). Os extremos ficam de fora: os inteiros vão de [[primeiro]] a [[a]].
   minimo-com-vinculo:
     prompt: |-
       Os números reais \(x\) e \(y\) satisfazem \(3x + 4y = [[c]]\). Qual é o menor valor possível de \(x^2 + y^2\)?

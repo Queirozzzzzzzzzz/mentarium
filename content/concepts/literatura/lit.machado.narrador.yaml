@@ -2,7 +2,7 @@ format: '1.0'
 id: lit.machado.narrador
 area: literatura
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 13
 objectives: [narrador, ironia]
 relevance: { enem: { value: 0.6, basis: editorial }, fuvest: { value: 0.8, basis: editorial } }

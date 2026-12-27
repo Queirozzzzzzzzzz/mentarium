@@ -9,7 +9,7 @@ You open it, click **Start studying**, and follow along for at most 60 minutes. 
 ![Modern style: a white card on a quiet light background](docs/screenshots/modern-desktop-home-day-en-US.jpg)
 ![Frutiger Aero style: a glass card over a sunny lake, green hills and white futuristic buildings](docs/screenshots/aero-desktop-home-day-en-US.jpg)
 
-> **Status: design preview. A first set of study content exists, but the learning engine that will use it does not yet.** See [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Status: design preview. A first set of study content and the learning engine exist, but no screen uses them yet.** See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Principles
 

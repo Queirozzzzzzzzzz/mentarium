@@ -4,11 +4,11 @@ objectives:
   condicional: Recalcular probabilidades a partir de uma informação nova
 explanations:
   intuicao: |-
-    Imagine repetir a situação com muitas pessoas e conte cabeças. Probabilidade é a fração dos casos favoráveis dentro do grupo que **ainda é possível**.
+    Imagine repetir a situação com muitas pessoas e conte quantas ficam em cada caso. Probabilidade é a fração dos casos favoráveis dentro do grupo que **ainda é possível**.
     Uma informação nova muda o grupo. "Entre os doentes, quantos têm teste positivo?" e "entre os positivos, quantos estão doentes?" usam grupos diferentes e podem ter respostas muito diferentes.
   preciso: |-
     Para dois eventos, \(P(A \cap B) = P(A) \cdot P(B \mid A)\). Só quando são independentes vale \(P(B \mid A) = P(B)\). Sem reposição, a segunda retirada depende da primeira.
-    A probabilidade condicional é \(P(A \mid B) = \frac{P(A \cap B)}{P(B)}\). Para "pelo menos um", use \(1 - P(\text{nenhum})\). Somar as probabilidades conta duas vezes o caso em que ambos ocorrem.
+    A probabilidade condicional é \(P(A \mid B) = \frac{P(A \cap B)}{P(B)}\), com \(P(B) > 0\). Para "pelo menos um", use \(1 - P(\text{nenhum})\). Somar as probabilidades conta duas vezes o caso em que ambos ocorrem.
 examples:
   moedas:
     prompt: Lançam-se três moedas honestas. Qual é a probabilidade de sair pelo menos uma cara?
@@ -38,7 +38,7 @@ items:
       Uma doença atinge [[p]]% de uma população. Um teste dá positivo em [[s]]% das pessoas doentes e também em [[f]]% das pessoas sadias. Uma pessoa escolhida ao acaso nessa população tem resultado positivo. Qual é a probabilidade de que esteja doente?
     hint: Imagine 10 mil pessoas e conte quantas recebem resultado positivo.
     solution: |-
-      Em 10 mil pessoas há [[doentes]] doentes, dos quais [[vp]] têm resultado positivo. Entre os [[sadios]] sadios, há [[fp]] positivos falsos. São [[pos]] positivos ao todo, e a probabilidade pedida é \(\frac{[[vp]]}{[[pos]]}\). Ela é bem menor que [[s]]%, porque os sadios são muito mais numerosos.
+      Em 10 mil pessoas há [[doentes]] doentes, dos quais [[vp]] têm resultado positivo. Entre os [[sadios]] sadios, há [[fp]] falsos positivos. São [[pos]] positivos ao todo, e a probabilidade pedida é \(\frac{[[vp]]}{[[pos]]}\). Ela é bem menor que [[s]]%, porque os sadios são muito mais numerosos.
   jogo-alternado:
     prompt: |-
       Ana e Bia retiram, alternadamente, um cartão de uma caixa com [[k]] cartões, dos quais só um é premiado. O cartão retirado volta para a caixa antes da próxima jogada. Vence quem tirar primeiro o premiado, e Ana começa. Qual é a probabilidade de Ana vencer?

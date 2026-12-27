@@ -1,11 +1,11 @@
-content: '26bd99fd5c0d'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: 'f946c46c1fe6'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
-  apesar: [embora, embora]
-  ordem-e-peso: [segunda, segunda]
-  reescrever: [ainda-que, ainda-que]
-  como-dois-valores: [causa, causa]
+  apesar: [A, A]
+  ordem-e-peso: [A, C]
+  reescrever: [B, B]
+  como-dois-valores: [D, B]

@@ -23,7 +23,7 @@ items:
   distancia:
     prompt: Em um mapa na escala 1:[[S]], a distância em linha reta entre duas cidades é de [[d]]. Qual é a distância real, em quilômetros?
     hint: Quantos quilômetros cada centímetro do mapa representa?
-    solution: A distância real é [[real]]. Como 1 km tem 100 mil centímetros, divida por 100 mil.
+    solution: 'No terreno, cada comprimento é [[S]] vezes o do mapa: a distância real é [[d]] vezes [[S]], isto é, [[real]]. Como 1 km tem 100 mil centímetros, divida por 100 mil.'
   qual-mapa:
     prompt: |-
       Uma prefeitura precisa de um mapa, em uma folha comum, que mostre ruas, quadras e praças de um bairro. Qual escala é a mais adequada?
@@ -38,4 +38,4 @@ items:
     prompt: Em um mapa na escala 1:[[S]], uma reserva florestal ocupa [[a]]. Qual é a área real da reserva, em quilômetros quadrados?
     hint: Qual é a área real de um quadradinho de 1 cm de lado?
     solution: |-
-      Cada centímetro representa [[lado]] km, então um quadrado de 1 cm de lado representa \([[lado]]^2 = [[quad]]\) quilômetro quadrado. Multiplique pela área medida no mapa.
+      Cada centímetro representa [[lado]] km, então um quadrado de 1 cm de lado representa \([[lado]]^2 = [[quad]]\) km². Multiplique pela área medida no mapa.

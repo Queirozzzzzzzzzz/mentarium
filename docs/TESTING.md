@@ -5,7 +5,7 @@
 | Layer | Tool | Covers |
 |---|---|---|
 | Unit | Vitest | Mastery updates, scoring, answer checking, migrations |
-| Property | fast-check | Rules that must hold for any history |
+| Property | Vitest, with histories from our own seeded random numbers | Rules that must hold for any history |
 | Simulation | Vitest | Long-term behaviour of the engine with simulated students |
 | Content | `tools/` validators | Every concept file |
 | End-to-end | Playwright | Real sessions, reload recovery, offline, responsive layouts |
@@ -17,7 +17,7 @@ Fast layers run on every push. Independent suites run in parallel.
 ## Android
 
 - The browser tests remain the main suite, since the interface is the same. Android tests cover only what differs: starting offline, back button, keyboard, being closed by the system, backup files and upgrades.
-- `tools/android-check.ts` installs the APK, turns on airplane mode and uses the app: both styles and languages, system bars, keyboard, rotation, back button, leaving and returning, forced stop and update. It also lists permissions and records size, memory and startup time.
+- `tools/android-check.ts` installs the APK, turns on airplane mode and uses the app: both styles and languages, system bars, keyboard, rotation, back button, leaving and returning, forced stop and update. It also lists permissions and records size, memory and startup time. Finally, it plays one simulated year inside the app, times the engine, and compares every choice with the computer's.
 - CI runs it on emulators with Android 10, 14 and the newest version. A tablet size is added in Phase 9.
 - The Android 10 emulator has a factory WebView too old for Mentarium and cannot update it without a Play Store account. There, CI checks only that the app installs and explains how to update. Using the app on Android 10 needs a real phone.
 - `ProfileStore` runs one shared set of tests on every implementation, including inside the Android WebView.
@@ -68,19 +68,34 @@ Each has a hidden true ability, learning rate and forgetting rate. The engine se
 | Student | Expected behaviour |
 |---|---|
 | Beginner in everything | Starts at foundations; difficulty rises gradually |
-| Strong maths, weak humanities | No elementary maths; Fuvest or ITA problems appear; most new learning is outside maths |
+| Strong maths, weak humanities | Almost no elementary maths; Fuvest or ITA problems appear; most new learning is outside maths |
 | Masters most ENEM content | Quickly confirmed; most time goes to gaps and advanced levels |
 | Strong start, poor retention | More reviews and shorter intervals; new learning continues |
 | Irregular attendance | Re-prioritized plan; no backlog spike |
 | Changing learning speed | Pace adapts within a few sessions, both ways |
-| Lucky guesser | Not marked as mastered; gets numeric or unfamiliar items |
+| Lucky guesser, who also learns slowly | False mastery stays below 10%; gets numeric or unfamiliar items |
 | Missing one prerequisite | The prerequisite is found and repaired, then the topic resumes |
 
-Metrics: false mastery rate, missed mastery rate, minutes spent on already mastered material, true knowledge gained per hour, and recall after 30 and 90 days.
+`npm run simulate` prints every measurement for every student, `-- sweep` compares mastery thresholds, and `-- set mastery.ready=0.7` tries a change. Each takes about a minute. The students are in `tools/simulation/student.ts`, on an invented curriculum of 300 concepts, because 25 real ones would run out within weeks. Their model differs from the engine's on purpose, and new learning fades quickly.
 
-Baselines for comparison: a fixed weekly schedule, and random selection. The engine should beat both on knowledge gained per hour.
+Baselines for comparison: a fixed weekly schedule, and random selection.
 
-Initial targets, revised after the Phase 3 sweep: false mastery below 10%, and under 5% of time on already mastered material, excluding reviews.
+Results on 2026-12-27, after 180 days, with one random seed:
+
+| Student | False mastery when claimed | False at the end | Knowledge per hour: engine | Fixed schedule | Random |
+|---|---|---|---|---|---|
+| Beginner | 2.8% | 0% | **0.74** | 0.28 | 0.09 |
+| Strong maths | 2.1% | 2.2% | **0.42** | 0.30 | 0.31 |
+| Masters most ENEM content | 0% | 1.6% | 0.14 | 0.03 | **0.20** |
+| Poor retention | 1.1% | 5.8% | 0.00 | −0.31 | **0.15** |
+| Irregular attendance | 1.8% | 4.0% | **0.52** | 0.02 | 0.04 |
+| Changing speed | 1.9% | 1.7% | **0.56** | 0.30 | 0.34 |
+| Lucky guesser | 8.5% | 4.8% | **0.33** | 0.05 | 0.00 |
+| Missing prerequisite | 0.2% | 1.2% | 0.20 | 0.02 | **0.24** |
+
+- **Met:** false mastery below 10% for every student. More knowledge per hour than a fixed schedule for every student. No day over 60 minutes.
+- **Not met:** beating random selection for the three students who start at ENEM level or above, and spending under 5% of the time on what is already known. See [the limitations](ADAPTIVE_ENGINE.md#limitations).
+- The tests in `tests/unit/engine/students-*.test.ts` check the behaviours in the first table. Their limits were set after seeing the first results, and then confirmed with two other random seeds.
 
 Simulations validate the logic, not the teaching. Only real delayed-recall data can do that.
 

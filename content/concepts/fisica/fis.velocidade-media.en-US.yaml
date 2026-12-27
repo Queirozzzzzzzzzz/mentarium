@@ -1,4 +1,4 @@
-matches: "ae1c52cb26c2"
+matches: "9c085c9f9739"
 title: Average speed
 objectives:
   media: Calculate average speed with the total time and consistent units
@@ -8,14 +8,14 @@ explanations:
     Average speed answers: at what constant pace would I cover **the same route in the same total time**? Stops count, because the clock does not stop.
     It is not the average of the speeds. Whoever goes slowly spends more time on the slow stretch, and that stretch weighs more in the result.
   preciso: |-
-    Average speed is \(v_m = \frac{d}{\Delta t}\), where \(d\) is the total distance travelled and \(\Delta t\) is the total time. Average velocity, on the other hand, uses displacement, and is zero when you return to the starting point.
+    Average speed is \(v_m = \frac{d}{\Delta t}\), where \(d\) is the total distance traveled and \(\Delta t\) is the total time. Average velocity, on the other hand, uses displacement, and is zero when you return to the starting point.
     Since 1 km has 1000 m and 1 h has 3600 s, to go from m/s to km/h multiply by \([[3.6]]\).
 examples:
   subida:
     prompt: A person walks 6 km at 3 km/h and comes back along the same path at 6 km/h. What is the average speed for the whole route?
     steps:
-      - 'Calculate the time going: \(6 \div 3 = 2\) h.'
-      - 'Calculate the time returning: \(6 \div 6 = 1\) h.'
+      - 'Calculate the time for the outward trip: \(6 \div 3 = 2\) h.'
+      - 'Calculate the time for the return trip: \(6 \div 6 = 1\) h.'
       - 'Use the totals: 12 km in 3 h gives 4 km/h.'
       - 'The result is closer to 3 than to 6, because the person spent more time on the slow stretch.'
 misconceptions:
@@ -30,19 +30,19 @@ items:
     solution: The whole journey lasted [[total]], including the stop. Divide [[d]] by that time.
   cameras:
     prompt: |-
-      Two cameras record a car passing points of a motorway that are [[d]] apart. The interval between the records is [[t]]. What was the car's average speed, in kilometres per hour?
-    hint: How many kilometres would it cover in one hour at that pace?
+      Two cameras record a car passing points on a highway that are [[d]] apart. The time between the two recordings is [[t]]. What was the car's average speed, in kilometers per hour?
+    hint: How many kilometers would it cover in one hour at that pace?
     solution: |-
-      The car covered about [[porminuto]]. One hour has 60 minutes, so multiply the ratio between distance and time by 60.
+      On average, the car moved at about [[porminuto]]. One hour has 60 minutes, so multiply the ratio between distance and time by 60.
   metades:
     prompt: |-
-      A lorry covers the first half of a road at [[v1]] and the second half at [[v2]]. What is its average speed for the complete route?
-    hint: Call each half D and write the time spent on each one.
+      A car covers the first half of a road at [[v1]] and the second half at [[v2]]. What is its average speed for the complete route?
+    hint: Call the length of each half \(D\) and write the time spent on each one.
     solution: |-
       If each half measures \(D\), the total time is \(\frac{D}{v_1} + \frac{D}{v_2}\) and the distance is \(2D\). The length cancels out: \(v_m = \frac{2 v_1 v_2}{v_1 + v_2}\), with \(v_1 + v_2\) equal to [[soma]]. The value is lower than the simple average, because the slow stretch lasts longer.
   drone:
     prompt: |-
-      Two trains, [[d]] apart, travel towards each other at [[v1]] and [[v2]]. At the same moment, a drone leaves one of them at [[w]] and flies back and forth between the trains, without stopping, until they meet. What total distance does the drone cover?
+      Two trains, [[d]] apart, travel toward each other at [[v1]] and [[v2]]. At the same moment, a drone leaves one of them at [[w]] and flies back and forth between the trains, without stopping, until they meet. What total distance does the drone cover?
     hint: Do not add up the trips back and forth. For how long does the drone fly?
     solution: |-
       The trains approach each other at [[soma]], so they meet after [[t]]. The drone flies for all that time at [[w]]. The distance is the speed multiplied by the time, with no need to add up each trip.

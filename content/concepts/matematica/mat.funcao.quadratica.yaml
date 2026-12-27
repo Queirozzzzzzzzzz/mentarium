@@ -2,14 +2,14 @@ format: '1.0'
 id: mat.funcao.quadratica
 area: matematica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 16
 prerequisites: [{ id: mat.funcao.afim, level: enem }]
 objectives: [vertice, parametro]
 relevance: { enem: { value: 0.75, basis: editorial }, fuvest: { value: 0.75, basis: editorial }, ita: { value: 0.7, basis: editorial } }
 matrix: [enem.mt.H20, enem.mt.H21]
 explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
-examples: [{ id: cercado, level: enem }, { id: sinal, level: ita }]
+examples: [{ id: cercado, level: enem }, { id: sinal, level: fuvest }]
 misconceptions: [{ id: raiz-por-vertice, repair: intuicao }, { id: linear, repair: intuicao }, { id: fronteira, repair: preciso }]
 items:
   - id: receita-maxima
@@ -41,7 +41,7 @@ items:
   - id: sem-raizes
     family: discriminante-com-parametro
     objective: parametro
-    level: ita
+    level: fuvest
     context: familiar
     type: numeric
     minutes: 5
@@ -53,7 +53,7 @@ items:
   - id: minimo-com-vinculo
     family: minimo-com-vinculo
     objective: vertice
-    level: ita
+    level: fuvest
     context: unfamiliar
     type: numeric
     minutes: 6

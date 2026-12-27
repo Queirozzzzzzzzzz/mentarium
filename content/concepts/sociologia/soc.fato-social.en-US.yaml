@@ -2,12 +2,12 @@ matches: "c2936a56e8d4"
 title: Durkheim's social facts
 objectives:
   reconhecer: Recognize the characteristics of a social fact
-  analisar: Use the concept to analyse everyday customs and pressures
+  analisar: Use the concept to analyze everyday customs and pressures
 explanations:
   intuicao: |-
-    Try breaking a custom: going to a wedding in pyjamas, for example. Nobody stops you by force, but the looks and comments weigh on you. That force existed before you and does not depend on your will. Those who follow the custom barely notice it. It shows itself when someone resists.
+    Try breaking a custom: going to a wedding in pajamas, for example. Nobody stops you by force, but the looks and comments weigh on you. That force existed before you and does not depend on your will. Those who follow the custom barely notice it. It shows itself when someone resists.
   preciso: |-
-    For Durkheim, social facts are ways of acting, thinking and feeling that are **external** to the individual and have a power of **coercion** by which they impose themselves. They are also **general** within a group, but being frequent is not enough: everyone sleeps, and sleeping is a biological fact. The sanction may be legal, like a fine, or diffuse, like mockery.
+    For Durkheim, social facts are ways of acting, thinking and feeling that are **external** to the individual and have a power of **coercion** by which they impose themselves on the individual. They are also **general** within a group, but being frequent is not enough: everyone sleeps, and sleeping is a biological fact. The sanction may be legal, like a fine, or diffuse, like mockery.
 examples:
   luto:
     prompt: In a certain community, a family is expected to wear black after a death. Is this a social fact?

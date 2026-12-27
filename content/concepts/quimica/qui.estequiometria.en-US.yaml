@@ -1,4 +1,4 @@
-matches: "8aaa2ff45aa5"
+matches: "edc14e8a7c48"
 title: Stoichiometry
 objectives:
   proporcao: Relate amounts of reactants and products through the balanced equation
@@ -30,10 +30,10 @@ items:
     solution: The sample has [[n]] of methane. Each mole of methane forms 1 mol of \(\mathrm{CO_2}\). Multiply that amount by [[B]].
   airbag:
     prompt: |-
-      Some airbags were designed to inflate through the decomposition of sodium azide, \(\mathrm{2\,NaN_3 \rightarrow 2\,Na + 3\,N_2}\). The molar mass of \(\mathrm{NaN_3}\) is [[M]]. What amount of \(\mathrm{N_2}\), in moles, forms when [[m]] of this substance decompose?
+      Some airbags were designed to inflate through the decomposition of sodium azide, \(\mathrm{2\,NaN_3 \rightarrow 2\,Na + 3\,N_2}\). The molar mass of \(\mathrm{NaN_3}\) is [[M]]. What amount of \(\mathrm{N_2}\), in moles, forms when [[m]] of this substance decomposes?
     hint: How many moles of gas correspond to every 2 mol of azide?
     solution: |-
-      There are [[n]] of \(\mathrm{NaN_3}\). From the equation, 2 mol of azide produce 3 mol of gas, so multiply by \(\frac{3}{2}\).
+      The sample has [[n]] of \(\mathrm{NaN_3}\). From the equation, 2 mol of azide produce 3 mol of gas, so multiply by \(\frac{3}{2}\).
   amonia:
     prompt: |-
       In the synthesis \(\mathrm{N_2 + 3\,H_2 \rightarrow 2\,NH_3}\), [[a]] of \(\mathrm{N_2}\) and [[b]] of \(\mathrm{H_2}\) are mixed. The molar mass of ammonia is [[M]]. What is the maximum mass of ammonia that can form?

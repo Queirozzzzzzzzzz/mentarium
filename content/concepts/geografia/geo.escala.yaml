@@ -2,7 +2,7 @@ format: '1.0'
 id: geo.escala
 area: geografia
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 11
 prerequisites: [{ id: mat.razao, level: foundation }]
 objectives: [medir, comparar]

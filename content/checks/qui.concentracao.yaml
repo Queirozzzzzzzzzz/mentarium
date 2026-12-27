@@ -1,9 +1,9 @@
-content: '6ea1c575227a'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: '424b708cf46e'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
   soro: [25.0, 50.0]
   salina: [48.0, 40.0]

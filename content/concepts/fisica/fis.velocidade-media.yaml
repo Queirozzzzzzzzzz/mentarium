@@ -2,7 +2,7 @@ format: '1.0'
 id: fis.velocidade-media
 area: fisica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 12
 prerequisites: [{ id: mat.razao, level: foundation }]
 objectives: [media, trechos]

@@ -1,7 +1,7 @@
 /**
  * Works with the files in content/.
  *   npm run content                 checks everything and reports sizes
- *   npm run content -- sheet <id>   prints a concept as a sheet without answers, to be solved again
+ *   npm run content -- sheet <id>   prints a concept without answers, to be solved again: version 1 in Portuguese, version 2 in English
  *   npm run content -- stamp <id>   records that the English text matches the current Portuguese text
  */
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -31,13 +31,12 @@ if (command === 'stamp') {
     for (const concept of concepts.filter(({ id }) => ids.includes(id) || ids.includes('all'))) {
       console.log(`\n##### ${concept.id}   content: ${conceptFingerprint(concept)}`)
       for (const [id, passage] of Object.entries(concept.passages)) console.log(`[passage ${id}, ${passage.lang}] ${passage.text}`)
-      for (const item of concept.items) for (const seed of [1, 2]) {
-        if (seed === 2 && Object.keys(item.params).length === 0 && item.type !== 'choice') continue
+      for (const item of concept.items) for (const [seed, locale] of [[1, 'pt-BR'], [2, 'en-US']] as const) {
         const { values, optionOrder } = instantiate(item, seed)
-        const text = concept.text['pt-BR'].items[item.id]!
-        const show = (value: string) => readText(value, values, shownIn(item), 'pt-BR').map((piece) => piece.value).join('').trim()
+        const text = concept.text[locale].items[item.id]!
+        const show = (value: string) => readText(value, values, shownIn(item), locale).map((piece) => piece.value).join('').trim()
         console.log(`\n--- ${item.id} #${seed} (${item.type}${item.passage ? `, passage ${item.passage}` : ''})\n${show(text.prompt)}`)
-        if (item.type === 'choice') for (const id of optionOrder) { const option = item.options.find((o) => o.id === id)!; console.log(`  [${id}] ${option.value === undefined ? show(text.options![id]!) : showNumber(evaluate(option.value, values), option, 'pt-BR')}`) }
+        if (item.type === 'choice') for (const [i, id] of optionOrder.entries()) { const option = item.options.find((o) => o.id === id)!; console.log(`  ${'ABCDE'[i]}) ${option.value === undefined ? show(text.options![id]!) : showNumber(evaluate(option.value, values), option, locale)}`) }
         if (item.type === 'numeric') console.log(`  answer in: ${item.unit ?? 'number'}, decimals: ${item.decimals}`)
         if (item.type === 'multistep') for (const step of item.steps) console.log(`  (${step.id}, ${step.unit ?? 'number'}, decimals: ${step.decimals}) ${show(text.steps![step.id]!)}`)
       }

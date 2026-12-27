@@ -4,11 +4,11 @@ objectives:
   condicionada: Calcular probabilidades quando já se sabe algo sobre o fenótipo
 explanations:
   intuicao: |-
-    Cada indivíduo tem duas versões de um gene e passa **uma** delas a cada filho, ao acaso, como quem lança uma moeda. O traço recessivo só aparece quando as duas moedas "caem" na versão recessiva. Por isso ele pode sumir em uma geração e voltar na seguinte.
+    Cada indivíduo tem duas cópias de um gene, que podem ser de versões iguais ou diferentes, chamadas **alelos**. Ele passa **uma** delas a cada filho, ao acaso, como quem lança uma moeda. O traço recessivo só aparece quando as duas moedas "caem" na versão recessiva. Por isso ele pode sumir em uma geração e voltar na seguinte.
     O traço dominante aparece com uma ou duas cópias. Quem o exibe pode carregar a versão recessiva sem mostrar.
   preciso: |-
     No cruzamento \(Aa \times Aa\), os genótipos esperados são \(\frac{1}{4}\,AA\), \(\frac{1}{2}\,Aa\) e \(\frac{1}{4}\,aa\), e os fenótipos ficam em 3 para 1. Cada filho é um evento independente dos anteriores.
-    Para genes que se segregam de modo independente, multiplicam-se as proporções de cada um. Se já se sabe que um filho desse casal **não** é \(aa\), restam três casos igualmente prováveis, e a probabilidade de ele ser \(Aa\) é \(\frac{2}{3}\).
+    Para genes que se segregam de modo independente, multiplicam-se as proporções de cada um. Se já se sabe que um filho desse casal **não** é \(aa\), restam três casos igualmente prováveis: \(AA\), \(Aa\) com o \(A\) vindo do pai e \(Aa\) com o \(A\) vindo da mãe. A probabilidade de ele ser \(Aa\) é \(\frac{2}{3}\).
 examples:
   cruzamento-teste:
     prompt: Uma planta alta (característica dominante) é cruzada com uma baixa. Metade dos descendentes é baixa. Qual é o genótipo da planta alta?
@@ -37,7 +37,7 @@ items:
       metade: 1/2
       tres-quartos: 3/4
     solution: |-
-      A criança com albinismo recebeu um alelo recessivo de cada lado, então o casal é \(Aa \times Aa\). A cada gestação a probabilidade é \(\frac{1}{4}\), seja qual for o resultado das anteriores.
+      A criança com albinismo recebeu um alelo recessivo de cada lado. Como nenhum dos genitores tem albinismo, o casal é \(Aa \times Aa\). A cada gestação a probabilidade é \(\frac{1}{4}\), seja qual for o resultado das anteriores.
   diibrido:
     prompt: |-
       Em ervilhas, semente lisa é dominante sobre rugosa e semente amarela é dominante sobre verde, com genes que se segregam de modo independente. Do cruzamento entre duas plantas heterozigotas para os dois genes obtêm-se [[n]] sementes. Quantas devem ser lisas e verdes, em média?
@@ -53,4 +53,4 @@ items:
       quarto: 1/4
       sexto: 1/6
     solution: |-
-      Os genitores de cada pessoa são \(Aa \times Aa\), pois tiveram um filho \(aa\). Como cada pessoa é saudável, o caso \(aa\) está excluído, e a probabilidade de que seja \(Aa\) é \(\frac{2}{3}\). Para o filho ter a doença, as duas precisam ser \(Aa\) e ambas transmitir \(a\): \(\frac{2}{3} \cdot \frac{2}{3} \cdot \frac{1}{4} = \frac{1}{9}\).
+      Os genitores de cada pessoa são \(Aa \times Aa\), pois não têm a doença e tiveram um filho \(aa\). Como cada pessoa é saudável, o caso \(aa\) está excluído, e a probabilidade de que seja \(Aa\) é \(\frac{2}{3}\). Para o filho ter a doença, as duas precisam ser \(Aa\) e ambas transmitir \(a\): \(\frac{2}{3} \cdot \frac{2}{3} \cdot \frac{1}{4} = \frac{1}{9}\).

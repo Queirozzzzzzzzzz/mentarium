@@ -1,9 +1,9 @@
-content: 'a9ef18374e21'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: 'e32aa4d249ba'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
-  por-que-pactuar: [hobbes, hobbes]
-  governo-viola: [locke, locke]
+  por-que-pactuar: [A, C]
+  governo-viola: [D, B]

@@ -2,7 +2,7 @@ format: '1.0'
 id: his.brasil.vargas
 area: historia
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 14
 objectives: [direitos, controle]
 relevance: { enem: { value: 0.8, basis: editorial }, fuvest: { value: 0.7, basis: editorial } }
@@ -15,7 +15,7 @@ passages:
     lang: pt-BR
     source: clt-1943
     text: |-
-      Art. 7º Os preceitos constantes da presente Consolidação, salvo quando for, em cada caso, expressamente determinado em contrário, não se aplicam : a) aos empregados domésticos, [...] b) aos trabalhadores rurais, [...]
+      Art. 7º Os preceitos constantes da presente Consolidação, salvo quando for, em cada caso, expressamente determinado em contrário, não se aplicam: a) aos empregados domésticos, [...] b) aos trabalhadores rurais, [...]
   sindicato:
     lang: pt-BR
     source: constituicao-1937

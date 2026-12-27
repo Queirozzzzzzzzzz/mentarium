@@ -1,11 +1,11 @@
-content: '889af056c14f'
-solver: Claude (same author; numbers solved again by separate computation from the sheet)
+content: '4c0a8f854606'
+solver: Claude agent that had never seen the content, given only the sheet
 date: 2026-12-27
-independent: false
-facts: false
-translation: false
+independent: true
+facts: true
+translation: true
 answers:
   receita: [750, 320]
-  tinta: [a, a]
+  tinta: [C, C]
   maquinas: [4, 60]
   reservatorio: [3.0, 18.0]

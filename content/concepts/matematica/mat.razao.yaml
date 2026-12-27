@@ -2,7 +2,7 @@ format: '1.0'
 id: mat.razao
 area: matematica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 12
 objectives: [direta, inversa]
 relevance: { enem: { value: 0.95, basis: editorial }, fuvest: { value: 0.6, basis: editorial }, ita: { value: 0.3, basis: editorial } }
@@ -31,7 +31,7 @@ items:
     context: unfamiliar
     type: choice
     minutes: 2
-    options: [{ id: a, correct: true }, { id: b, misconception: diferenca }, { id: iguais, misconception: diferenca }, { id: depende }]
+    options: [{ id: a, correct: true }, { id: b }, { id: iguais, misconception: diferenca }, { id: depende }]
   - id: maquinas
     family: regra-de-tres-inversa
     objective: inversa

@@ -1,11 +1,11 @@
-matches: "d83ce3a3b77a"
+matches: "1e9d1541b5ab"
 title: Linear functions
 objectives:
   modelar: Write and use a function made of a fixed value plus a constant rate
   comparar: Compare two linear functions and find where they are equal
 explanations:
   intuicao: |-
-    Many situations have a **fixed** part and another that grows at a **constant** pace, like a base fare and a price per kilometre. The pace says how much changes at each step. The fixed part exists before the first step, so doubling the steps does not double the total.
+    Many situations have a **fixed** part and another that grows at a **constant** pace, like a base fare and a price per kilometer. The pace says how much changes at each step. The fixed part exists before the first step, so doubling the steps does not double the total.
   preciso: |-
     In \(f(x) = ax + b\), the coefficient \(a = \frac{f(x_2) - f(x_1)}{x_2 - x_1}\) is the rate of change, the same for any pair of points, and \(b = f(0)\). The graph is a straight line. Only when \(b = 0\) is there direct proportion.
 examples:
@@ -21,20 +21,21 @@ misconceptions:
   ignora-fixo: Forgets to separate the fixed part before using the rate
 items:
   corrida:
-    prompt: A ride app charges a fixed [[a]] plus [[c]] per kilometre. A ride cost [[t]]. How many kilometres long was it?
+    prompt: A ride app charges a fixed [[a]] plus [[c]] per kilometer. A ride cost [[t]]. How many kilometers long was it?
     hint: How much of the amount paid is for the distance alone?
-    solution: Remove the fixed part. That leaves [[v]] for the distance. Dividing by [[c]] per kilometre gives the length of the ride.
+    solution: Remove the fixed part. That leaves [[v]] for the distance. Dividing by [[c]] per kilometer gives the length of the ride.
   caixa-dagua:
     prompt: |-
-      A water tank fills at a constant pace. It already held some water when the tap was opened. After [[p]] minutes it held [[yp]] litres, and after [[q]] minutes it held [[yq]] litres. How many litres will it hold after [[r]] minutes?
+      A water tank fills at a constant pace. It already held some water when the faucet was opened. After [[p]] minutes it held [[yp]] liters, and after [[q]] minutes it held [[yq]] liters. How many liters will it hold after [[r]] minutes?
     hint: How much came in between the two measurements?
     solution: |-
-      Between the measurements, [[dt]] minutes passed and [[dif]] litres came in, which is [[m]] litres per minute. Going back to the start, the tank held [[b]] litres. Add to that what comes in during [[r]] minutes.
+      Between the measurements, [[dt]] minutes passed and [[dif]] liters came in, which is [[m]] liters per minute. Going back to the start, the tank held [[b]] liters. Add to that what comes in during [[r]] minutes.
   dois-planos:
     prompt: |-
-      Car park A charges [[a]] on entry plus [[m]] per hour. Car park B charges [[b]] on entry plus [[n]] per hour. After how many hours do they cost the same?
+      Gym A charges a [[a]] sign-up fee plus [[m]] per class. Gym B charges a [[b]] sign-up fee plus [[n]] per class. After how many classes do they cost the same?
+    hint: How much more does B charge at the start, and how much does it save per class?
     solution: |-
-      B charges [[fixo]] more on entry but saves [[porhora]] per hour. Divide the initial difference by the saving per hour. Beyond that point, B is cheaper.
+      B charges [[fixo]] more to sign up but saves [[poraula]] per class. Divide the initial difference by the saving per class. Beyond that point, B is cheaper.
   escala-inventada:
     prompt: |-
       A thermometer uses its own scale, in degrees X, which varies linearly with the Celsius scale. It reads [[a]] °X in melting ice (0 °C) and [[b]] °X in boiling water (100 °C). At what temperature do both scales show the same number?

@@ -141,6 +141,8 @@ Target per concept: 2–4 item families covering the levels it needs, with at le
 
 The compiler refuses `cross_checked` without a matching record in `content/checks/`: made by a solver who never saw the answers (`independent: true`), agreeing on two versions of every item, with facts and translation compared. Any later change to the concept makes the record expire. Open answers are compared by reading.
 
+**`cross_checked` is not human validation.** The 25 seed concepts were checked on 2026-12-27 by separate AI agents. Some solved every closed question from sheets without answers, twice, and matched the key each time. Others then reviewed facts, levels, teaching quality and translation, with the full content in view. They come from the same family of models as the author, so they can share its blind spots. No concept is `human_reviewed` yet: [PROGRESS](PROGRESS.md#for-human-review) lists what most needs a person.
+
 A second solution by the author is useful but is recorded as `independent: false`, and does not raise the status.
 
 Students see `cross_checked` and above, and the app shows the status. The student should not review their own upcoming items, because it spoils them. A "Reportar erro" button appears after each answer.

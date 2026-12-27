@@ -1,14 +1,14 @@
-matches: "2d3b77f9f27f"
+matches: "95217f775390"
 title: Social contract theory in Hobbes, Locke and Rousseau
 objectives:
   comparar: Tell apart the reasons each author gives to justify the State
-  aplicar: Use the three theories to analyse a political situation
+  aplicar: Use the three theories to analyze a political situation
 explanations:
   intuicao: |-
-    Social contract thinkers run a thought experiment: imagine life without a State. What problem appears? The answer defines what government is for. If the problem is violence, government exists to give security. If it is the lack of an impartial judge, it exists to protect rights. If it is dependence between unequals, it exists so that everyone decides together.
+    Social contract thinkers run a thought experiment: imagine life without a State. What problem appears? The answer defines what the State is for. If the problem is violence, the State exists to give security. If it is the lack of an impartial judge, it exists to protect rights. If it is dependence between unequals, it exists so that everyone decides together.
     The contract is a justification, not the account of a meeting that really took place.
   preciso: |-
-    For **Hobbes**, without a common power people live in a war of all against all. They give up their right to a strong sovereign in exchange for security.
+    For **Hobbes**, without a common power people live in a war of all against all. They hand over to a strong sovereign the right to govern themselves, in exchange for security.
     For **Locke**, natural rights to life, liberty and property already exist. Government is set up to preserve them and loses legitimacy when it violates them.
     For **Rousseau**, each person places themselves under the direction of the **general will**. The people are sovereign, and to obey the law they give themselves is to be free.
 examples:
@@ -25,7 +25,7 @@ misconceptions:
 items:
   por-que-pactuar:
     prompt: |-
-      A philosopher holds that, without a common power that everyone fears, people live in a war of each against all, and so they accept to obey a sovereign. Which idea is at stake?
+      A philosopher holds that, without a common power that everyone fears, people live in a war of each against all, and so they agree to obey a sovereign. Which idea is at stake?
     options:
       hobbes: That of Hobbes, for whom the State is justified by security
       locke: That of Locke, for whom the State is justified by the protection of natural rights
@@ -35,7 +35,7 @@ items:
       The war of all against all and the sovereign who commands respect are central to Hobbes. The argument does not narrate a historical fact: it shows what there would be without the common power, in order to justify obedience.
   governo-viola:
     prompt: |-
-      An elected government starts to take citizens' goods without law or trial. A group claims that, because of this, the government has lost its legitimacy, since it was created precisely to protect rights that people already had. Which theory does this argument rest on most directly?
+      An elected government starts to take citizens' property without law or trial. A group claims that, because of this, the government has lost its legitimacy, since it was created precisely to protect rights that people already had. Which theory does this argument rest on most directly?
     options:
       locke: Locke's
       hobbes: Hobbes's

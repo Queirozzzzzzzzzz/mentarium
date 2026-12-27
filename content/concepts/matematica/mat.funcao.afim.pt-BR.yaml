@@ -31,9 +31,10 @@ items:
       Entre as medições passaram [[dt]] minutos e entraram [[dif]] litros, o que dá [[m]] litros por minuto. Voltando ao início, a caixa tinha [[b]] litros. Some a esse valor o que entra em [[r]] minutos.
   dois-planos:
     prompt: |-
-      O estacionamento A cobra [[a]] de entrada mais [[m]] por hora. O estacionamento B cobra [[b]] de entrada mais [[n]] por hora. Com quantas horas os dois custam o mesmo?
+      A academia A cobra [[a]] de matrícula mais [[m]] por aula. A academia B cobra [[b]] de matrícula mais [[n]] por aula. Com quantas aulas as duas custam o mesmo?
+    hint: Quanto B cobra a mais no início, e quanto economiza a cada aula?
     solution: |-
-      B cobra [[fixo]] a mais na entrada, mas economiza [[porhora]] por hora. Divida a diferença inicial pela economia por hora. Depois desse ponto, B é mais barato.
+      B cobra [[fixo]] a mais na matrícula, mas economiza [[poraula]] por aula. Divida a diferença inicial pela economia por aula. Depois desse ponto, B é mais barata.
   escala-inventada:
     prompt: |-
       Um termômetro usa uma escala própria, em graus X, que varia linearmente com a escala Celsius. Ele marca [[a]] °X no gelo fundente (0 °C) e [[b]] °X na água em ebulição (100 °C). Em que temperatura as duas escalas mostram o mesmo número?

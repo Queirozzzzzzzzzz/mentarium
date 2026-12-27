@@ -30,7 +30,7 @@ items:
       governo: O governo deve tomar todas as medidas cabíveis para resolver, de forma definitiva, o grave problema da exclusão digital que hoje afeta tantos idosos no Brasil
       transporte: As prefeituras devem ampliar a frota de ônibus adaptados, por meio de novos contratos com as empresas, para que os idosos circulem pela cidade com mais segurança
     solution: |-
-      A primeira traz agente (prefeituras), ação (oficinas), meio (centros de convivência, monitores jovens) e efeito (autonomia), e atua sobre a causa apontada, a falta de aprendizado. Duas outras são intenções sem ação definida. A do transporte é detalhada, mas responde a outro problema.
+      A proposta das oficinas traz agente (prefeituras), ação (oferecer oficinas), meio e detalhamento (em centros de convivência, com monitores jovens) e efeito (autonomia), e atua sobre a causa apontada, a falta de aprendizado. Duas outras são intenções sem ação definida. A do transporte é detalhada, mas responde a outro problema.
   o-que-falta:
     prompt: |-
       Leia a proposta: "O Ministério da Saúde, órgão responsável pela política nacional de saúde, deve ampliar a vacinação de adolescentes, a fim de reduzir doenças evitáveis." Que elemento está ausente?
@@ -44,7 +44,7 @@ items:
       Há agente (o Ministério da Saúde, com um detalhe sobre sua função), ação (ampliar a vacinação) e efeito (reduzir doenças). Falta dizer como: por exemplo, por meio de equipes de vacinação nas escolas.
   escrever:
     prompt: |-
-      Um texto defende que o desperdício de alimentos nas feiras livres persiste porque os feirantes não têm para onde encaminhar, no fim do dia, os produtos que ainda podem ser consumidos. Escreva uma proposta de intervenção para concluir esse texto.
+      Um texto defende que o desperdício de alimentos nas feiras livres persiste porque os feirantes não têm para onde encaminhar, no fim do dia, os produtos que ainda podem ser consumidos. Escreva, em até oito linhas, uma proposta de intervenção para concluir esse texto. Inclua todos os elementos de uma proposta completa.
     rubric:
       acao: Diz com clareza o que deve ser feito
       agente: Diz quem deve fazer

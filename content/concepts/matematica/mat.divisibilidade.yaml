@@ -2,13 +2,13 @@ format: '1.0'
 id: mat.divisibilidade
 area: matematica
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 16
 objectives: [mdc-mmc, restos]
 relevance: { enem: { value: 0.5, basis: editorial }, fuvest: { value: 0.5, basis: editorial }, ita: { value: 0.75, basis: editorial } }
 matrix: [enem.mt.H2, enem.mt.H3]
 explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
-examples: [{ id: ultimo-algarismo, level: ita }, { id: sinaleiras, level: enem }]
+examples: [{ id: ultimo-algarismo, level: fuvest }, { id: sinaleiras, level: enem }]
 misconceptions: [{ id: troca-mdc-mmc, repair: intuicao }, { id: ignora-potencias, repair: preciso }]
 items:
   - id: fitas
@@ -38,18 +38,18 @@ items:
   - id: resto-de-potencia
     family: ciclo-de-restos
     objective: restos
-    level: ita
+    level: fuvest
     context: familiar
     type: numeric
     minutes: 4
-    params: { n: { from: 101, to: 299, step: 9 } }
+    params: { n: { from: 101, to: 297, step: 7 } }
     let: { r: 'mod(n, 6)', q: 'floor(n / 6)', pot: '3^mod(n, 6)' }
     answer: mod(3^r, 7)
     bounds: [1, 6]
   - id: zeros-do-fatorial
     family: potencia-de-primo
     objective: restos
-    level: ita
+    level: fuvest
     context: unfamiliar
     type: numeric
     minutes: 5

@@ -4,13 +4,13 @@ objectives:
   misturar: Resolver diluições e misturas, com ou sem reação
 explanations:
   intuicao: |-
-    Concentração é quanto soluto há em cada litro de solução. Acrescentar ou retirar água muda o volume, **mas não o soluto**. Se metade da água evapora, a mesma quantidade de sal fica em metade do volume, e a concentração dobra: ela não aumenta apenas 50%.
+    Concentração é quanto soluto há em cada litro de solução. Acrescentar ou retirar água muda o volume, **mas não o soluto**. Se a evaporação reduz o volume da solução à metade, a mesma quantidade de sal fica em metade do volume, e a concentração dobra: ela não aumenta apenas 50%.
   preciso: |-
     A concentração em massa é \(C = \frac{m}{V}\), em g/L, e a concentração em quantidade de matéria é \(c = \frac{n}{V}\), em mol/L. O volume é o da solução, em **litros**: 1 L tem 1000 mL.
     Na diluição, o soluto se conserva: \(c_1 V_1 = c_2 V_2\), em que \(V_2\) é o volume final, e não a água acrescentada. Em misturas, some as quantidades de soluto, desconte o que reagiu e divida pelo volume **total**.
 examples:
   suco:
-    prompt: Um suco tem 60 g de açúcar em 300 mL. Qual será a concentração de açúcar, em g/L, se o volume for completado até 500 mL com água?
+    prompt: Um suco concentrado tem 60 g de açúcar em 300 mL. Qual será a concentração de açúcar, em g/L, se o volume for completado até 500 mL com água?
     steps:
       - 'A água não traz açúcar: continuam a existir 60 g.'
       - 'O volume final é 500 mL, isto é, meio litro.'
@@ -28,15 +28,15 @@ items:
     solution: São [[m]] em [[V]]. Para saber quanto há em 1 L, multiplique a razão entre massa e volume por 1000.
   salina:
     prompt: |-
-      Um tanque de salina recebe água do mar com [[c]] de sais dissolvidos. O sol evapora parte da água, e o volume da solução diminui [[p]]%, sem que nenhum sal se deposite. Qual é a nova concentração de sais?
+      Um tanque de salina recebe água do mar com [[c]] de sais dissolvidos. O sol evapora parte da água, e o volume da solução diminui [[p]]%, sem que nenhum sal se deposite. Qual é a nova concentração de sais, em g/L?
     hint: Imagine 1 L no início. Quanto sal e quanto volume restam?
     solution: |-
-      De cada litro inicial restam [[resta]]% do volume, com a mesma massa de sais. Divida [[c]] por [[fator]]. A concentração cresce mais que [[p]]%, porque a porcentagem se refere ao volume.
+      De cada litro inicial restam [[resta]]% do volume, com a mesma massa de sais. Divida [[c]] por [[fator]]. A concentração cresce mais que [[p]]%, porque a mesma massa de sais se divide agora por um volume menor que o inicial, e os [[p]]% foram calculados sobre o inicial.
   diluicao:
     prompt: |-
       Um técnico tem [[V]] de uma solução de \(\mathrm{NaOH}\) a [[a]]. Que volume de água deve acrescentar para que a concentração passe a ser [[b]]? Considere que os volumes se somam.
     hint: Encontre o volume final e pense no que já havia no frasco.
-    solution: O soluto se conserva, então o volume final é [[final]]. Desse volume, [[V]] já estavam no frasco. A diferença é a água.
+    solution: 'O soluto se conserva: a concentração cai de [[a]] para [[b]], e o volume cresce na mesma razão, até [[final]]. Desse volume, [[V]] já estavam no frasco. A diferença é a água.'
   neutralizacao:
     prompt: |-
       Misturam-se [[V]] de ácido clorídrico a [[a]] com [[W]] de hidróxido de sódio a [[b]]. Eles reagem segundo \(\mathrm{HCl + NaOH \rightarrow NaCl + H_2O}\). Qual é a concentração de \(\mathrm{HCl}\) que resta na mistura? Considere que os volumes se somam.

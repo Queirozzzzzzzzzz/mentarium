@@ -2,7 +2,7 @@ format: '1.0'
 id: por.coesao.conectivos
 area: portugues
 license: CC-BY-SA-4.0
-status: machine_checked
+status: cross_checked
 minutes: 12
 objectives: [relacao, reescrita]
 relevance: { enem: { value: 0.85, basis: editorial }, fuvest: { value: 0.75, basis: editorial }, ita: { value: 0.6, basis: editorial } }
@@ -30,7 +30,7 @@ items:
   - id: reescrever
     family: reescrita-equivalente
     objective: reescrita
-    level: fuvest
+    level: enem
     context: familiar
     type: choice
     minutes: 3
@@ -38,7 +38,7 @@ items:
   - id: como-dois-valores
     family: valor-no-contexto
     objective: reescrita
-    level: fuvest
+    level: enem
     context: unfamiliar
     type: choice
     minutes: 3

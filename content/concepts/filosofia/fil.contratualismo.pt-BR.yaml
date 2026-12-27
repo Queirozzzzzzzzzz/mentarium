@@ -4,15 +4,15 @@ objectives:
   aplicar: Usar as três teorias para analisar uma situação política
 explanations:
   intuicao: |-
-    Os contratualistas fazem um experimento mental: imagine a vida sem Estado. Que problema aparece? A resposta define para que serve o governo. Se o problema é a violência, o governo existe para dar segurança. Se é a falta de um juiz imparcial, existe para proteger direitos. Se é a dependência entre desiguais, existe para que todos decidam juntos.
+    Os contratualistas fazem um experimento mental: imagine a vida sem Estado. Que problema aparece? A resposta define para que serve o Estado. Se o problema é a violência, o Estado existe para dar segurança. Se é a falta de um juiz imparcial, existe para proteger direitos. Se é a dependência entre desiguais, existe para que todos decidam juntos.
     O contrato é uma justificativa, não o relato de uma reunião que de fato ocorreu.
   preciso: |-
-    Para **Hobbes**, sem um poder comum vive-se em guerra de todos contra todos. As pessoas cedem seu direito a um soberano forte em troca de segurança.
+    Para **Hobbes**, sem um poder comum vive-se em guerra de todos contra todos. As pessoas cedem a um soberano forte o direito de governar a si mesmas, em troca de segurança.
     Para **Locke**, já existem direitos naturais à vida, à liberdade e à propriedade. O governo é instituído para preservá-los e perde a legitimidade quando os viola.
     Para **Rousseau**, cada um se põe sob a direção da **vontade geral**. O povo é soberano, e obedecer à lei que ele mesmo se dá é ser livre.
 examples:
   identificar:
-    prompt: 'Um texto afirma: "Cada um de nós põe sua pessoa e todo o seu poder sob a direção suprema da vontade geral". De qual dos três autores é a ideia?'
+    prompt: 'Um texto afirma: "Cada um de nós põe em comum sua pessoa e todo o seu poder sob a direção suprema da vontade geral". De qual dos três autores é a ideia?'
     steps:
       - 'Procure a expressão central: "vontade geral".'
       - Ela não é a vontade de um soberano separado do povo, como em Hobbes.

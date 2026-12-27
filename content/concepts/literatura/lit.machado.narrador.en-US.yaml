@@ -1,4 +1,4 @@
-matches: "7e34212383b5"
+matches: "e048ac4f8928"
 title: Narrator and irony in Machado de Assis
 objectives:
   narrador: Tell author and narrator apart and assess the position of the one who tells the story
@@ -7,7 +7,7 @@ explanations:
   intuicao: |-
     When someone says "what a lovely day" in the middle of a storm, you understand the opposite, because you notice the mismatch. Machado's irony works like that. One word seems out of place, and that mismatch is the clue. Ask: what does the sentence let us see that the narrator does not say openly?
   preciso: |-
-    The **author** is the person who wrote the book. The **narrator** is a created figure, with interests and limits of their own. In *Memórias Póstumas de Brás Cubas*, the story is told by a dead character, who no longer fears the judgement of the living and mocks both himself and others.
+    The **author** is the person who wrote the book. The **narrator** is a created figure, with interests and limits of their own. In *Memórias Póstumas de Brás Cubas*, the story is told by a dead character, who no longer fears the judgment of the living and mocks both himself and others.
     **Irony** appears when the literal meaning and the suggested one clash. Noticing the joke is not enough: you must say what it criticizes.
 examples:
   defunto-autor:
@@ -31,7 +31,7 @@ items:
     solution: |-
       The narrator speaks in the first person and says he is "um defunto autor", for whom the grave ("campa") was "outro berço", another cradle: his life as an author began there. He denies being "um autor defunto", that is, a writer who later died. Machado created this narrator and is not the same person.
   contos-de-reis:
-    prompt: What effect comes from measuring love in "quinze meses e onze contos de réis" (fifteen months and eleven contos, a large sum of money)?
+    prompt: What effect comes from measuring love in "quinze mezes e onze contos de réis" (fifteen months and eleven contos, a large sum of money)?
     hint: Compare the two measures joined by "e".
     options:
       interesse: The irony of suggesting that love lasted as long as there was money

@@ -1,15 +1,15 @@
-matches: "9b9338b1fe27"
+matches: "e7365368e163"
 title: Mendel's laws
 objectives:
   segregacao: Predict ratios in crosses with one and two independent genes
   condicionada: Calculate probabilities when something about the phenotype is already known
 explanations:
   intuicao: |-
-    Each individual has two versions of a gene and passes **one** of them to each child, at random, like tossing a coin. The recessive trait only appears when both coins "land" on the recessive version. That is why it can vanish in one generation and return in the next.
+    Each individual has two copies of a gene, which may be the same version or different versions, called **alleles**. Each parent passes **one** of the two copies to each child, at random, like tossing a coin. The recessive trait only appears when both coins "land" on the recessive version. That is why it can vanish in one generation and return in the next.
     The dominant trait appears with one or two copies. Someone who shows it may carry the recessive version without showing it.
   preciso: |-
     In the cross \(Aa \times Aa\), the expected genotypes are \(\frac{1}{4}\,AA\), \(\frac{1}{2}\,Aa\) and \(\frac{1}{4}\,aa\), and the phenotypes are in a 3 to 1 ratio. Each child is an event independent of the previous ones.
-    For genes that assort independently, multiply the proportions of each one. If you already know that a child of this couple is **not** \(aa\), three equally likely cases remain, and the probability that the child is \(Aa\) is \(\frac{2}{3}\).
+    For genes that assort independently, multiply the proportions of each one. If you already know that a child of this couple is **not** \(aa\), three equally likely cases remain: \(AA\), \(Aa\) with the \(A\) from the father and \(Aa\) with the \(A\) from the mother. The probability that the child is \(Aa\) is \(\frac{2}{3}\).
 examples:
   cruzamento-teste:
     prompt: A tall plant (dominant trait) is crossed with a short one. Half of the offspring are short. What is the genotype of the tall plant?
@@ -38,7 +38,7 @@ items:
       metade: 1/2
       tres-quartos: 3/4
     solution: |-
-      The child with albinism received a recessive allele from each side, so the couple is \(Aa \times Aa\). In each pregnancy the probability is \(\frac{1}{4}\), whatever the previous outcomes.
+      The child with albinism received a recessive allele from each side. Since neither parent has albinism, the couple is \(Aa \times Aa\). In each pregnancy the probability is \(\frac{1}{4}\), whatever the previous outcomes.
   diibrido:
     prompt: |-
       In peas, round seeds are dominant over wrinkled ones and yellow seeds are dominant over green ones, with genes that assort independently. A cross between two plants heterozygous for both genes gives [[n]] seeds. How many are expected to be round and green, on average?
@@ -54,4 +54,4 @@ items:
       quarto: 1/4
       sexto: 1/6
     solution: |-
-      The parents of each person are \(Aa \times Aa\), since they had an \(aa\) child. Because each person is healthy, the \(aa\) case is ruled out, and the probability that they are \(Aa\) is \(\frac{2}{3}\). For the child to have the disease, both must be \(Aa\) and both must pass on \(a\): \(\frac{2}{3} \cdot \frac{2}{3} \cdot \frac{1}{4} = \frac{1}{9}\).
+      The parents of each person are \(Aa \times Aa\), since they do not have the disease and had an \(aa\) child. Because each person is healthy, the \(aa\) case is ruled out, and the probability that they are \(Aa\) is \(\frac{2}{3}\). For the child to have the disease, both must be \(Aa\) and both must pass on \(a\): \(\frac{2}{3} \cdot \frac{2}{3} \cdot \frac{1}{4} = \frac{1}{9}\).

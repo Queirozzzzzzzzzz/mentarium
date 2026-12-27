@@ -7,7 +7,7 @@ explanations:
     O mol é uma palavra para um número, como "dúzia". Uma dúzia de uvas e uma dúzia de melancias têm a mesma quantidade e massas bem diferentes. A massa molar diz quanto pesa uma "dúzia" de cada substância. Em massas iguais, há mais unidades da substância mais leve.
   preciso: |-
     Um mol contém \([[6.02214076]] \times 10^{23}\) entidades. A quantidade de matéria é \(n = \frac{m}{M}\), com \(M\) em g/mol.
-    Os índices da fórmula contam átomos por molécula: em 1 mol de \(\mathrm{H_2O}\) há 2 mol de átomos de hidrogênio e 1 mol de átomos de oxigênio.
+    Os índices da fórmula contam átomos por molécula (ou por fórmula unitária, nos compostos iônicos): em 1 mol de \(\mathrm{H_2O}\) há 2 mol de átomos de hidrogênio e 1 mol de átomos de oxigênio.
 examples:
   agua:
     prompt: Quantos mols de moléculas há em 54 g de água? Use massas molares H = 1 g/mol e O = 16 g/mol.
@@ -45,4 +45,4 @@ items:
       Um cristal de carbonato de sódio hidratado, \(\mathrm{Na_2CO_3} \cdot x\,\mathrm{H_2O}\), tem massa de [[total]]. Depois de aquecido até perder toda a água, restam [[seco]] de \(\mathrm{Na_2CO_3}\). As massas molares são [[S]] para \(\mathrm{Na_2CO_3}\) e [[A]] para a água. Qual é o valor de \(x\)?
     hint: Quantos mols de água saíram? Quantos mols de sal ficaram?
     solution: |-
-      Saíram [[agua]] de água, que são [[na]]. Restaram [[n]] de \(\mathrm{Na_2CO_3}\). O valor de \(x\) é a razão entre as duas quantidades.
+      O cristal perdeu [[agua]] de água, isto é, [[na]]. O que restou foi [[n]] de \(\mathrm{Na_2CO_3}\). Para achar \(x\), divida a quantidade de água pela de sal.

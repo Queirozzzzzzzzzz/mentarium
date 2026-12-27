@@ -1,4 +1,4 @@
-matches: "7115af2efcac"
+matches: "774a100f1684"
 title: False friends in Spanish
 objectives:
   contexto: Use context to understand words that look like Portuguese ones but mean something else
@@ -6,7 +6,7 @@ explanations:
   intuicao: |-
     Spanish and Portuguese are so close that a Portuguese speaker's brain fills in the meaning by itself. It almost always works. When the sentence sounds strange with the Portuguese meaning, suspect the word, not the sentence.
   preciso: |-
-    **False friends** have a similar form and a different meaning. Some cases, compared with Portuguese: *apellido* is a surname, while "apelido" is a nickname. *Exquisito* is something of exceptional quality, delicious, while "esquisito" is strange. *Largo* is long, while "largo" is wide. *Rato* is a short stretch of time, while "rato" is a mouse. *Vaso* is a container, such as a drinking glass, while "vaso" is often a vase.
+    **False friends** ("heterossemânticos" in Portuguese) have a similar form and a different meaning. Some cases, compared with Portuguese: *apellido* is a surname, while "apelido" is a nickname. *Exquisito* is something of exceptional quality, delicious, while "esquisito" is strange. *Largo* is long, while "largo" is wide. *Rato* is a short stretch of time, while "rato" is a mouse. *Vaso* is a drinking glass, while "vaso" is usually a vase or a plant pot.
     To check, try both meanings in the whole sentence and keep the one that fits the other clues.
 examples:
   rato:
@@ -15,7 +15,7 @@ examples:
       - 'With the Portuguese meanings, the sentence would be about a mouse and a wide road. Waiting "a mouse" makes no sense.'
       - '"Espérame" asks someone to wait, so "un rato" must be a length of time.'
       - '"Largo", said of a road that explains the wait, refers to length.'
-      - 'Meaning: "Wait for me a little, the road is long."'
+      - 'Meaning: "Wait for me a little while, the road is long."'
 misconceptions:
   parecido-igual: Gives the Spanish word the meaning of the similar Portuguese word
 items:
@@ -24,7 +24,7 @@ items:
     hint: Which meaning fits the way people reacted?
     options:
       deliciosa: It was delicious
-      estranha: It was strange
+      estranha: It was strange ("esquisita")
       demorada: It took a long time to be ready
       pouca: There was not enough for everyone
     solution: |-

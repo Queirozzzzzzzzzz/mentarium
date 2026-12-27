@@ -1,8 +1,8 @@
-matches: "35cb3d7c56d4"
+matches: "22336f2ae388"
 title: Ratio and proportion
 objectives:
   direta: Solve problems where two quantities grow in the same ratio
-  inversa: Recognize and solve problems where one quantity grows while the other shrinks
+  inversa: Recognize and solve problems where one quantity halves when the other doubles
 explanations:
   intuicao: |-
     Doubling a recipe doubles **everything**. What stays the same is not the difference between the amounts but the ratio: how many grams per person. Find the value of one unit, then multiply.
@@ -10,18 +10,18 @@ explanations:
     Two quantities are **directly proportional** when the quotient \(\frac{y}{x}\) is constant, and **inversely proportional** when the product \(x \cdot y\) is constant.
     Before calculating, decide which of the two stays constant. That decision, not the arithmetic, solves the problem.
   teste: |-
-    Use the doubling test: if I double one quantity, what happens to the other? It doubles: direct. It halves: inverse. Anything else: there is no proportion, and cross-multiplication does not apply.
+    Use the doubling test: if I double one quantity, what happens to the other? It doubles: direct. It halves: inverse. Anything else: there is neither direct nor inverse proportion, and simple cross-multiplication does not apply.
 examples:
   bombas:
-    prompt: Six identical taps fill a tank in 4 hours. How long do eight taps take to fill the same tank?
+    prompt: Six identical faucets fill a tank in 4 hours. How long do eight faucets take to fill the same tank?
     steps:
-      - With twice as many taps, the time halves. The quantities are inversely proportional.
-      - 'The product is constant: the tank needs \(6 \cdot 4 = 24\) tap-hours.'
-      - 'With eight taps: \(24 \div 8 = 3\) hours.'
-      - 'Check: more taps, less time. Three is less than four, as expected.'
+      - With twice as many faucets, the time halves. The quantities are inversely proportional.
+      - 'The product is constant: the tank needs \(6 \cdot 4 = 24\) faucet-hours.'
+      - 'With eight faucets: \(24 \div 8 = 3\) hours.'
+      - 'Check: more faucets, less time. Three is less than four, as expected.'
 misconceptions:
   diferenca: Compares by the difference between amounts instead of their ratio
-  sempre-direta: Uses direct proportion when the quantities are inverse
+  sempre-direta: Uses direct proportion when the quantities are inversely proportional
 items:
   receita:
     prompt: A recipe for [[a]] people uses [[b]] of flour. How much flour is needed for [[c]] people?
@@ -29,21 +29,21 @@ items:
     solution: Each person accounts for [[unidade]]. For [[c]] people, multiply that amount by [[c]].
   tinta:
     prompt: |-
-      Paint A mixes 2 parts of blue with 3 of white. Paint B mixes 3 parts of blue with 5 of white. Which one is bluer?
+      Paint A mixes 3 parts of blue with 1 of white. Paint B mixes 5 parts of blue with 3 of white. Which one is bluer?
     options:
       a: Paint A
-      b: Paint B, because it has more parts of blue
-      iguais: They are the same, because both have more white than blue
-      depende: It is impossible to know without the total volume of each mixture
+      b: Paint B
+      iguais: They are equally blue
+      depende: It depends on how much of each is prepared
     solution: |-
-      Compare the fraction of blue in the total. In A, \(\frac{2}{5} = [[0.4]]\). In B, \(\frac{3}{8} = [[0.375]]\). Paint A is bluer, and the volume prepared does not change that.
+      Compare the fraction of blue in the total. In A, \(\frac{3}{4} = [[0.75]]\). In B, \(\frac{5}{8} = [[0.625]]\). Paint A is bluer, and the volume prepared does not change that. Both have 2 more parts of blue than of white, but that difference counts for more in 4 parts than in 8.
   maquinas:
     prompt: With [[a]] identical machines, an order is ready in [[h]]. How long would [[b]] machines of the same type take?
     hint: The total work, in machine-hours, does not change.
     solution: The order needs [[total]] of machine work. Dividing by [[b]] machines gives the time.
   reservatorio:
     prompt: |-
-      To supply a neighbourhood, [[n]] identical pumps fill a reservoir in [[d]]. The city will build another one, with [[k]] times the capacity of the first, and use [[m]] pumps identical to the previous ones. How long will they take to fill it?
+      To supply a neighborhood, [[n]] identical pumps fill a reservoir in [[d]]. The city will build another one, with [[k]] times the capacity of the first, and use [[m]] pumps identical to the previous ones. How long will they take to fill it?
     hint: First work out how many pump-hours the new reservoir needs.
     solution: |-
       The first reservoir needs [[trabalho]] of pumping. The new one needs [[k]] times that: [[novo]]. Shared among [[m]] pumps, those hours give the time asked for.
