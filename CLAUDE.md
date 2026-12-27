@@ -1,0 +1,48 @@
+# Mentarium: guide for Claude Code
+
+Local-first adaptive tutor (ENEM, Fuvest, ITA) with an authentic Frutiger Aero look. Static PWA, no backend.
+
+## Resume here
+
+1. Read [docs/PROGRESS.md](docs/PROGRESS.md): current phase, next step, open questions.
+2. Read that phase's section in [docs/ROADMAP.md](docs/ROADMAP.md).
+3. Open other docs only when the task touches them:
+
+| Task | Doc |
+|---|---|
+| Modules, storage, stack | [ARCHITECTURE](docs/ARCHITECTURE.md) |
+| Mastery, scheduling, reviews | [ADAPTIVE_ENGINE](docs/ADAPTIVE_ENGINE.md) |
+| Why a teaching choice was made | [LEARNING_SCIENCE](docs/LEARNING_SCIENCE.md) |
+| Exam facts, weights, coverage | [CURRICULUM](docs/CURRICULUM.md) |
+| Writing content, licensing | [CONTENT_FORMAT](docs/CONTENT_FORMAT.md) |
+| Any UI work | [VISUAL_IDENTITY](docs/VISUAL_IDENTITY.md) |
+| XP, achievements, world | [GAMIFICATION](docs/GAMIFICATION.md) |
+| Tests, simulated students | [TESTING](docs/TESTING.md) |
+
+## Commands
+
+None yet. Phase 1 creates the npm scripts and must list them here.
+
+## Rules that must not be broken
+
+- Never schedule more than 60 active minutes per day, and never raise workload automatically.
+- Never make the student study what they have demonstrably mastered.
+- Never gate advanced material on overall ENEM readiness. Progress is per concept.
+- Engine code is pure and deterministic: clock and random seed are passed in; no DOM, React or storage imports.
+- The event log is the source of truth. Everything else must be rebuildable from it.
+- Every stored item belongs to one student profile. Profiles never share data.
+- App updates must preserve all student progress.
+- Engine numbers live in one config file and are hypotheses to test, not constants.
+- Never fabricate official questions, answer keys, citations or statistics.
+- Never show an estimate as an official score.
+- Never commit study data, backups, credentials or build output.
+
+## Conventions
+
+- UI and educational content in Brazilian Portuguese. Code and docs in English.
+- Prefer deleting to abstracting. Justify every new runtime dependency in ARCHITECTURE.
+- Write content one concept file at a time. Do not load the whole curriculum into context.
+- Each fact lives in one doc. Link to it instead of repeating it.
+- Commit per completed milestone, after checks pass. Never force-push.
+- Do not start the next phase without the owner's approval.
+- At the end of a session, update `docs/PROGRESS.md`.

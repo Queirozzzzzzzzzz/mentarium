@@ -1,0 +1,75 @@
+# Visual identity
+
+Frutiger Aero, circa 2004–2012: an optimistic future where technology and nature live in harmony. This is a core requirement, not a theme.
+
+## The test
+
+Shown without its name, a screen should read as "2009 utopian future", not "2020s app with blur". It needs at least four of these: open sky, living green, clear water, glossy depth, curved white architecture, aqua light.
+
+## Scene
+
+- Bright sky with soft clouds, green hills, clear water, and distant rounded white buildings.
+- Sunlight from the upper left, on every element of every screen.
+- Original layered SVG and CSS. CC0 photographs are allowed when their source and license are recorded.
+- No Microsoft or other copyrighted assets.
+
+## Glass and gloss
+
+What separates Aero from generic glassmorphism:
+
+- A sharp highlight across the upper half of the surface.
+- A bright inner edge and a thin darker outer edge.
+- Colour picked up from the scene, not plain white transparency.
+- Diagonal light streaks, a soft reflection below, and real thickness.
+
+Buttons are glossy and convex: they brighten on hover and press inward. The main button, **Começar estudo**, is the most tactile object on the screen.
+
+Blur is pre-rendered into the background, because live blur is slow on weak devices.
+
+## Colour
+
+Starting tokens, to be tuned at the Phase 1 checkpoint:
+
+| Role | Value |
+|---|---|
+| Sky | `#2E9BE6` → `#BFE8FB` |
+| Aqua | `#19B5D8` |
+| Leaf | `#6CBF2B` |
+| Deep green | `#2F7D32` |
+| Sunlight | `#FFF6CF` |
+| Surface | `#FFFFFF` → `#EAF6FC` |
+| Text | `#12324A` |
+
+Saturated colour belongs to the scenery. Study text sits on calm, nearly opaque surfaces.
+
+## Type
+
+A humanist sans serif in the spirit of the era. Candidates: Selawik and Open Sans. Confirm the license before bundling. Segoe UI and Frutiger are proprietary and not used. Body text is at least 17 px, with lines up to about 70 characters.
+
+## Screens
+
+- **Home:** one central glass card with the topic, estimated duration, progress and main button. Four small corner icons: Histórico, Progresso, Mundo, Configurações.
+- **Study:** the same place, softened. Lower background contrast, still scenery, one activity.
+- **Summary, history, progress, world:** the same materials and light.
+
+## Motion and sound
+
+- Slow clouds, water shimmer, a few bubbles, slight foliage movement.
+- Animate only `transform` and `opacity`. Pause when hidden or while studying.
+- All motion can be disabled, and reduced-motion preferences are followed automatically.
+- Optional nature sounds are off by default, with their own volume control.
+
+## Dark mode
+
+The same world on a clear night: moonlight, stars, soft bioluminescent aqua. Never neon or cyberpunk.
+
+## Accessibility
+
+- WCAG 2.2 AA contrast, measured against the lightest and darkest scenery behind the text.
+- Everything works by keyboard, with a visible aqua focus ring.
+- Colour is never the only signal.
+- Works from 360 px wide, at 200% zoom.
+
+## Avoid
+
+SaaS dashboards, flat minimalism, purple gradients, neon, floating blobs, emoji as icons, and decoration near study text.
