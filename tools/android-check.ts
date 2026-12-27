@@ -1,0 +1,201 @@
+/**
+ * Installs the APK on the connected Android device or emulator, turns on airplane mode and uses the app.
+ * Usage: node tools/android-check.ts <apk> <output folder>. Needs `adb`. Erases the app's data on that device.
+ */
+import { execFileSync } from 'node:child_process'
+import { mkdirSync, statSync, writeFileSync } from 'node:fs'
+
+const [apk, out] = process.argv.slice(2)
+if (!apk || !out) throw new Error('Usage: node tools/android-check.ts <apk> <output folder>')
+mkdirSync(out, { recursive: true })
+
+const id = 'io.github.queirozzzzzzzzzz.mentarium'
+const adb = (...args: string[]) => execFileSync('adb', args, { encoding: 'utf8', maxBuffer: 1e8 })
+const shell = (command: string) => adb('shell', command)
+const attempt = (command: string) => { try { return shell(command) } catch { return '' } }
+const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+const report: string[] = []
+let failures = 0
+const note = (text: string) => { report.push(text); console.log(text) }
+const check = (name: string, passed: boolean, detail: unknown = '') => {
+  if (!passed) failures++
+  note(`${passed ? 'ok  ' : 'FAIL'} ${name}${passed || detail === '' ? '' : `: ${JSON.stringify(detail)}`}`)
+}
+async function until<T>(read: () => T | Promise<T>, good: (value: T) => boolean, ms = 15_000): Promise<T> {
+  const end = Date.now() + ms
+  for (;;) {
+    const value = await read()
+    if (good(value) || Date.now() > end) return value
+    await sleep(250)
+  }
+}
+const screenshot = (name: string) => writeFileSync(`${out}/${name}.png`, execFileSync('adb', ['exec-out', 'screencap', '-p'], { maxBuffer: 1e8 }))
+const start = () => Number(/TotalTime: (\d+)/.exec(shell(`am start -W -n ${id}/.MainActivity`))?.[1])
+const pid = () => attempt(`pidof ${id}`).trim()
+/** Android's own tool is sometimes killed on slow emulators, so callers retry. */
+const viewTree = () => { attempt('rm -f /sdcard/view.xml'); attempt('uiautomator dump /sdcard/view.xml'); return attempt('cat /sdcard/view.xml') }
+const press = (key: string) => shell(`input keyevent ${key}`)
+const keyboardShown = () => /mInputShown=true/.test(attempt('dumpsys input_method'))
+const closeKeyboard = async () => { if (await until(keyboardShown, Boolean, 3000)) { press('KEYCODE_BACK'); await until(keyboardShown, (shown) => !shown) } }
+const isInFront = () => /(topResumedActivity|mResumedActivity|ResumedActivity)[^\n]*mentarium/.test(attempt('dumpsys activity activities'))
+
+/** Runs JavaScript in the app's page, through the debugging port that only debug builds open. */
+async function evaluate<T>(expression: string): Promise<T> {
+  adb('forward', 'tcp:9333', `localabstract:webview_devtools_remote_${pid()}`)
+  const pages = await (await fetch('http://127.0.0.1:9333/json')).json() as { type: string; webSocketDebuggerUrl: string }[]
+  const socket = new WebSocket(pages.find((page) => page.type === 'page')!.webSocketDebuggerUrl)
+  try {
+    return await new Promise<T>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('The page did not answer')), 10_000)
+      socket.onerror = () => reject(new Error('Could not talk to the page'))
+      socket.onopen = () => socket.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { expression, returnByValue: true, awaitPromise: true, userGesture: true } }))
+      socket.onmessage = ({ data }) => {
+        clearTimeout(timer)
+        const { result } = JSON.parse(String(data)) as { result: { result: { value: T }; exceptionDetails?: unknown } }
+        if (result.exceptionDetails) reject(new Error(JSON.stringify(result.exceptionDetails)))
+        else resolve(result.result.value)
+      }
+    })
+  } finally { socket.close() }
+}
+const see = async (expression: string, ms?: number) => Boolean(await until(() => evaluate(expression).catch(() => false), Boolean, ms))
+const buttonNamed = (names: string) => `[...document.querySelectorAll('button')].find((button) => /^(${names})$/.test(button.textContent))`
+const click = async (names: string) => { if (!await see(`!!${buttonNamed(names)}`)) throw new Error(`No button ${names}`); await evaluate(`${buttonNamed(names)}.click()`); await sleep(500) }
+const choose = async (name: string, index: number) => { await evaluate(`document.querySelectorAll('input[name=${name}]')[${index}].click()`); await sleep(300) }
+const language = async (value: string) => { await evaluate(`(() => { const select = document.querySelector('select'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(select, '${value}'); select.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(300) }
+const root = (key: string) => evaluate<string>(`document.documentElement.dataset.${key} ?? document.documentElement.${key}`)
+
+/** Where the page sits on the screen, and the frames of the system bars, in physical pixels. */
+async function edges() {
+  const [width, height] = /(\d+)x(\d+)/.exec(shell('wm size').split('\n').filter(Boolean).at(-1)!)!.slice(1).map(Number) as [number, number]
+  const view = await until(() => /class="android\.webkit\.WebView"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(viewTree()), Boolean, 40_000)
+  if (!view) throw new Error('Could not find the page on the screen')
+  const bars = [...attempt('dumpsys window').matchAll(/type=(statusBars|navigationBars|ITYPE_STATUS_BAR|ITYPE_NAVIGATION_BAR)[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]/g)]
+  const top = Math.max(0, ...bars.filter((bar) => /status/i.test(bar[1]!)).map((bar) => Number(bar[5])))
+  const bottom = Math.min(height, ...bars.filter((bar) => /navigation/i.test(bar[1]!) && Number(bar[5]) > Number(bar[3])).map((bar) => Number(bar[3])))
+  return { width, height, top, bottom, left: Number(view[1]), offset: Number(view[2]), scale: await evaluate<number>('devicePixelRatio') }
+}
+
+note(`Android ${shell('getprop ro.build.version.release').trim()} (API ${shell('getprop ro.build.version.sdk').trim()})`)
+const webView = /Current WebView package[^\n]*\(([^,]+), ([\d.]+)\)/.exec(shell('dumpsys webviewupdate'))
+note(`WebView ${webView?.[2] ?? 'unknown'}`)
+note(`APK ${(statSync(apk).size / 1e6).toFixed(2)} MB`)
+
+attempt(`pm uninstall ${id}`)
+attempt('settings put secure show_ime_with_hard_keyboard 1')
+attempt('settings put system accelerometer_rotation 0')
+// Slow emulators report that other apps, such as the launcher, stopped responding. Those windows would take our taps.
+attempt('settings put global hide_error_dialogs 1')
+attempt('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS')
+if (!attempt('cmd connectivity airplane-mode enable && echo done').includes('done')) { attempt('settings put global airplane_mode_on 1'); attempt('svc wifi disable'); attempt('svc data disable') }
+await until(() => attempt('ping -c 1 -W 1 8.8.8.8'), (reply) => !reply.includes('1 received'), 20_000)
+check('the device is offline', !attempt('ping -c 1 -W 1 8.8.8.8').includes('1 received'))
+adb('install', '-r', apk)
+const requested = /requested permissions:\n((?: {6}[^\n]+\n)*)/.exec(shell(`dumpsys package ${id}`))?.[1]?.trim().split(/\s*\n\s*/) ?? []
+check('only the private permission added by AndroidX is present', requested.every((name) => name.startsWith(`${id}.`)), requested)
+adb('logcat', '-c')
+
+if (Number(webView?.[2]?.split('.')[0]) < 111) {
+  start()
+  const shown = await until(viewTree, (xml) => xml.includes('Android System WebView'), 45_000)
+  check('an outdated WebView gets a clear message in both languages', shown.includes('Atualize o Android System WebView') && shown.includes('Update Android System WebView'))
+  screenshot('outdated-webview')
+} else {
+  start()
+  check('opens offline', await see(`!!${buttonNamed('Start studying|Começar estudo')}`, 60_000))
+  check('address is https://localhost', await evaluate('location.href') === 'https://localhost/', await evaluate('location.href'))
+  check('no service worker', await evaluate('navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then((list) => list.length === 0) : true'))
+  check('default style is Modern', await root('style') === 'modern')
+
+  for (const [locale, style, theme] of [['pt-BR', 0, 1], ['en-US', 0, 2], ['pt-BR', 1, 2], ['en-US', 1, 1]] as const) {
+    const name = `${['modern', 'aero'][style]}-${['auto', 'light', 'dark'][theme]}-${locale}`
+    await click('Settings|Configurações')
+    await language(locale); await choose('style', style); await choose('theme', theme)
+    screenshot(`${name}-settings`)
+    await click('Close|Fechar')
+    check(`${name} applies`, await root('lang') === locale && await root('style') === ['modern', 'aero'][style] && await root('theme') === ['auto', 'light', 'dark'][theme])
+    await sleep(700)
+    screenshot(`${name}-home`)
+    if (style === 1) check(`${name} scenery loads`, await see(`[...document.querySelectorAll('.scene img')].length === 2 && [...document.querySelectorAll('.scene img')].every((image) => image.naturalWidth > 0)`))
+    const edge = await edges()
+    const box = await evaluate<[number, number]>(`[document.querySelector('.wordmark').getBoundingClientRect().top, document.querySelector('.home__nav').getBoundingClientRect().bottom]`)
+    check(`${name} stays clear of the system bars`, edge.offset + box[0] * edge.scale >= edge.top && edge.offset + box[1] * edge.scale <= edge.bottom, { edge, box })
+    await click('Start studying|Começar estudo|Continue studying|Continuar estudo')
+    screenshot(`${name}-study`)
+    await click('Pause|Pausar')
+  }
+
+  // Typing with the real on-screen keyboard.
+  await click('Continue studying|Continuar estudo')
+  const edge = await edges()
+  const field = await evaluate<[number, number]>(`(() => { const box = document.querySelector('.field').getBoundingClientRect(); return [box.left + box.width / 2, box.top + box.height / 2] })()`)
+  shell(`input tap ${Math.round(edge.left + field[0] * edge.scale)} ${Math.round(edge.offset + field[1] * edge.scale)}`)
+  check('the keyboard opens', await until(keyboardShown, Boolean, 20_000))
+  shell('input text 162')
+  check('typing works', await see(`document.querySelector('.field').value === '162'`), await evaluate(`document.querySelector('.field').value`))
+  await sleep(1500)
+  const covered = await evaluate<[number, number]>(`[document.querySelector('.field').getBoundingClientRect().bottom, visualViewport.offsetTop + visualViewport.height]`)
+  check('the keyboard does not cover the field', covered[0] <= covered[1], covered)
+  note(`     visible height with keyboard ${Math.round(covered[1])}, field ends at ${Math.round(covered[0])}`)
+  screenshot('keyboard')
+  await closeKeyboard()
+  check('back closes only the keyboard', await see(`document.querySelector('.field')?.value === '162'`))
+
+  // Interruptions.
+  press('KEYCODE_HOME'); await sleep(2500); start()
+  check('leaving and returning keeps the typed answer', await see(`document.querySelector('.field')?.value === '162'`))
+  for (const [rotation, name] of [[1, 'landscape'], [0, 'portrait']] as const) {
+    attempt(`settings put system user_rotation ${rotation}`)
+    attempt(`wm user-rotation lock ${rotation}`)
+    const wide = await until(() => evaluate<boolean>('screen.width > screen.height'), (value) => value === (rotation === 1), 20_000)
+    await sleep(2000)
+    check(`rotating to ${name} keeps the answer and fits`, wide === (rotation === 1) && await see(`document.querySelector('.field')?.value === '162' && document.documentElement.scrollWidth <= innerWidth`), { wide })
+    check(`the field is visible in ${name}`, await see(`(() => { const box = document.querySelector('.field').getBoundingClientRect(); return box.top >= 0 && box.bottom <= visualViewport.height })()`))
+    screenshot(name)
+  }
+
+  // Back button.
+  await closeKeyboard()
+  press('KEYCODE_BACK')
+  check('back pauses the session', await see(`!!${buttonNamed('Continue studying')}`))
+  await click('Settings'); press('KEYCODE_BACK')
+  check('back closes a window', await see(`!document.querySelector('dialog')`))
+  check('the app is still in front', isInFront())
+  const before = pid()
+  press('KEYCODE_BACK')
+  await until(isInFront, (front) => !front, 5000)
+  check('back at home leaves the app', !isInFront())
+  start()
+  check('and returning resumes it', pid() === before && await see(`!!${buttonNamed('Continue studying')}`))
+
+  // Finishing, with the answer typed before all the interruptions.
+  await click('Continue studying'); await click('Check')
+  check('the answer is checked', await see(`!!document.querySelector('.feedback--right')`))
+  await click('Continue'); await evaluate(`document.querySelectorAll('.pick input')[0].click()`); await click('Check'); await click('Finish')
+  check('the session finishes', await see(`!!${buttonNamed('Start studying')}`))
+
+  // Storage.
+  const kept = async () => await see(`document.documentElement.dataset.style === 'aero' && document.documentElement.lang === 'en-US' && document.documentElement.dataset.theme === 'light'`)
+  press('KEYCODE_HOME'); await sleep(2000)
+  shell(`am force-stop ${id}`); start()
+  check('settings survive a forced stop', await kept())
+  adb('install', '-r', apk); start()
+  check('settings survive an app update', await kept())
+
+  // Rough measurements. Emulator numbers only show large changes; see docs/ARCHITECTURE.md for the targets.
+  const times: number[] = []
+  for (let i = 0; i < 3; i++) { shell(`am force-stop ${id}`); await sleep(1000); times.push(start()) }
+  note(`Cold start until the first frame: ${times.sort((a, b) => a - b)[1]} ms (median of 3)`)
+  await kept(); await sleep(3000)
+  note(`Memory in Aero: ${Math.round(Number(/TOTAL(?: PSS:)?\s+(\d+)/.exec(shell(`dumpsys meminfo ${id}`))?.[1]) / 1024)} MB, app process only`)
+}
+
+const log = adb('logcat', '-d')
+writeFileSync(`${out}/logcat.txt`, log)
+check('no crash', !new RegExp(`FATAL EXCEPTION[^]{0,300}${id}|ANR in ${id}`).test(log))
+const errors = log.split('\n').filter((line) => /Capacitor.*(Console|Error)/.test(line) && / E /.test(line))
+check('no error in the app log', errors.length === 0, errors.slice(0, 5))
+note(failures ? `${failures} failed` : 'All passed')
+writeFileSync(`${out}/report.txt`, report.join('\n') + '\n')
+process.exitCode = failures ? 1 : 0

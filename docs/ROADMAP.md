@@ -38,16 +38,22 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [x] The build fails on a missing message or placeholder, and lint fails on literal interface text.
 - [x] CI checks that both READMEs have matching structure and links.
 - [x] The language is saved through an interface that Phase 4 connects to student profiles.
-- [ ] **The owner approves both screens before any other screen is built.**
+- [x] The owner approves the Frutiger Aero home and study screens.
+- [x] Two visual styles, Modern (default) and Frutiger Aero, are chosen in settings and remembered. They share every screen, and work in light, dark and both languages.
+- [ ] **The owner gives final approval of the Modern style.**
 
-**Android build check.** Added after the items above were finished, and still to be done:
+**Android build check**
 
-- [ ] A Capacitor project builds a debug APK in GitHub Actions from the same source as the web app. The web build is unchanged.
-- [ ] The app opens on emulators with Android 10 and the newest Android, in airplane mode, showing the home, study and settings screens in both languages.
-- [ ] Lint allows `@capacitor/*` only in `src/platform`.
-- [ ] Nothing hides behind system bars or the keyboard, and the back button works as documented.
-- [ ] Download size, memory and startup time are recorded, on a real phone if one is available.
-- [ ] Permissions in the final manifest are listed and explained.
+- [x] A Capacitor project builds a debug APK in GitHub Actions from the same source as the web app. The web build is unchanged.
+- [x] The app opens in airplane mode on emulators with Android 14 and the newest Android, showing the home, study and settings screens in both styles and languages.
+- [x] On an Android 10 emulator, whose factory WebView is too old, the app installs and explains how to update it.
+- [ ] The app opens on Android 10 with an updated WebView. Needs a real phone.
+- [x] Lint allows `@capacitor/*` only in `src/platform`.
+- [x] Nothing hides behind system bars or the keyboard, and the back button works as documented.
+- [x] Leaving and returning, rotation, a forced stop and an app update lose no answer or setting they should keep.
+- [x] Download size, memory and startup time are recorded on emulators.
+- [x] Permissions in the final manifest are listed and explained.
+- [ ] **The owner completes the [checklist on a real phone](TESTING.md#checklist-for-a-real-phone).**
 
 ## Phase 2: Content pipeline and seed
 

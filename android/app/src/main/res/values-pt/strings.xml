@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="no_webview_text">O Mentarium precisa do Android System WebView. Instale ou ative esse componente na Play Store e abra o Mentarium novamente.</string>
+</resources>

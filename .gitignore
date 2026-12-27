@@ -2,6 +2,7 @@
 node_modules/
 dist/
 dev-dist/
+dist-android/
 *.tsbuildinfo
 .vite/
 
@@ -10,6 +11,7 @@ coverage/
 test-results/
 playwright-report/
 /screenshots/
+/artifacts/
 
 # Private study data
 mentarium-backup-*.json
@@ -17,6 +19,10 @@ mentarium-backup-*.json
 
 # Secrets and local settings
 .env
+*.jks
+*.keystore
+*.p12
+keystore.properties
 .env.*
 !.env.example
 .claude/settings.local.json

@@ -16,7 +16,7 @@ One TypeScript codebase for web, desktop, Android and, later, iOS. No backend.
 | Languages | Small typed `src/i18n` module and the browser's `Intl` | Two languages need no library; missing messages become type errors |
 | Tests | Vitest, fast-check, Playwright, axe | Unit, property, end-to-end, accessibility |
 
-Versions are pinned exactly. `idb`, `ts-fsrs`, KaTeX, Zod, fast-check and Capacitor are added in the phase that first needs them. There is no state library or router: the app has few screens, and React's built-ins are enough.
+Versions are pinned exactly. `idb`, `ts-fsrs`, KaTeX, Zod and fast-check are added in the phase that first needs them. There is no state library or router: the app has few screens, and React's built-ins are enough.
 
 ## Modules
 
@@ -33,7 +33,8 @@ src/platform      adapters for files, lifecycle and storage durability
 src/progress      history and metrics
 src/world         XP, achievements, world state
 src/i18n          message catalogs, language detection, formatting
-src/aero          Frutiger Aero design system: materials, controls, scenery
+src/design        shared controls and the two visual styles
+android/          native Android project around the web build
 src/ui            Mentarium's screens and message catalogs
 ```
 
@@ -42,8 +43,8 @@ Folders appear when first needed. Dependency rules, enforced by `eslint.config.j
 - `core` imports nothing from other modules.
 - `engine`, `knowledge`, `exercises`, `exams`, `progress` and `world` are pure. They never import React, the DOM, `persistence` or `platform`.
 - Only `platform` may import `@capacitor/*`. Everything else uses its interfaces.
-- `aero` and `i18n` import nothing from the project, and `persistence` never imports the interface.
-- Only `ui` and `aero` import React.
+- `design`, `i18n` and `platform` import nothing from the project, and `persistence` never imports the interface.
+- Only `ui` and `design` import React.
 - Only `ui` imports `i18n`. Other modules return ids and values, never display text.
 - `world` reads engine results. The engine never reads `world`, so gamification can be switched off safely.
 
@@ -79,28 +80,39 @@ Capacitor's cost is that the interface runs in Android's WebView, so speed depen
 | Updates | When all windows close | Through the store |
 
 - Android's web address stays at Capacitor's default, `https://localhost`, **permanently**. Browser storage belongs to an address, so changing it would strand every student's data.
-- The native project is generated in `android/` and committed, without keys or build output.
-- The build rejects a WebView too old for the generated code, with a clear bilingual message on how to update it.
+- `npm run build:android` builds the app and copies it into `android/`, which is committed without keys or build output. GitHub Actions turns it into an APK.
+- The app's version number comes from `package.json`.
+- The oldest supported browser engine is Chrome 111, or Safari 16.4. On Android, an older WebView shows `public/unsupported.html`, which explains in both languages how to update it. `vite.config.ts` and `capacitor.config.ts` must agree on this version.
 
 ### Platform adapters
 
-`src/platform` holds small interfaces, each with a web version and a native one. An adapter is added only when a feature needs it.
+`src/platform` holds small interfaces, each with a web version and a native one. An adapter is added only when a feature needs it: today, the back button and system bars.
 
 | Adapter | Web | Android |
 |---|---|---|
 | Backup files | Download and file picker | System share sheet and file picker |
-| Lifecycle | Page visibility events | App pause, resume and back button |
+| Lifecycle | Page visibility events | The same, plus the back button |
+| System bars | Not needed | Clock and battery icons follow the app's light or dark appearance |
 | Storage durability | Request persistent storage | The same, plus an automatic backup file |
 
-No adapter is needed for language, theme, reduced motion or number entry: web standards cover them. Mentarium should need **no runtime permission**. Future reminders or sounds would each need their own decision.
+No adapter is needed for language, visual style, theme, reduced motion or number entry: web standards cover them. Mentarium should need **no runtime permission**. Future reminders or sounds would each need their own decision.
 
 ### Android behaviour
 
 - **Being closed by the system is normal.** Drafts are saved shortly after typing stops and again on pause, and reopening returns to the same activity.
 - The study clock stops as soon as the app leaves the screen.
-- Back closes a dialog, then pauses the session, then leaves the app. It never discards an answer.
+- Back closes a dialog, then pauses the session, then leaves the app. It never discards an answer. Each open screen is a browser history entry (`src/ui/useLayer.ts`), so the web app behaves the same way.
 - Content respects system bars, camera cutouts and the on-screen keyboard.
 - The web app and Android app store data separately. Export and import move progress between them.
+
+### Android permissions
+
+| Permission | Status |
+|---|---|
+| `INTERNET` | Capacitor's default, **removed**. All files are inside the app, so it cannot reach the network at all |
+| `io.github.queirozzzzzzzzzz.mentarium.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Added by AndroidX and private to the app. It stops other apps from sending it internal messages, and is never shown to the user |
+
+CI fails if any other permission appears. Capacitor's file-sharing component is also removed until the backup feature needs it.
 
 ### Content packaging
 
@@ -120,7 +132,16 @@ Provisional, on a device with Android 10 and 4 GB of RAM. Revised after the firs
 | Response to a tap | Under 100 ms |
 | Choosing the next activity | Under 100 ms |
 
-The Phase 1 web build is about 1.3 MB in total. Memory and speed have not been measured on any phone.
+First measurements, on 2026-12-27, with the two sample activities:
+
+| Measure | Result | Note |
+|---|---|---|
+| Web app | 1.3 MB | Everything needed offline |
+| Debug APK | 12.2 MB | Not shrunk. A release build should be smaller |
+| Memory in Aero | 85–128 MB | App process only, without the WebView's separate process |
+| Cold start | 0.8–2.6 s | Until the first frame, not until the home screen is usable |
+
+The Android figures come from emulators on a server, so they only reveal large changes. **Nothing has been measured on a real phone.**
 
 ## Google Play
 
@@ -129,19 +150,19 @@ Checked against official pages on 2026-12-27. **Recheck everything here at the s
 | Topic | Requirement | Plan |
 |---|---|---|
 | Format | Signed Android App Bundle (AAB) | Built by GitHub Actions |
-| Application id | Permanent after publication | Proposed: `io.github.queirozzzzzzzzzz.mentarium`. The owner confirms it before Phase 4 |
+| Application id | Permanent after publication | `io.github.queirozzzzzzzzzz.mentarium`, approved by the owner on 2026-12-27 |
 | Signing | Google holds the app key, the developer an upload key | Upload key kept outside the repository, with an offline copy. CI uses an encrypted secret |
 | Target API | [36 today](https://developer.android.com/google/play/requirements/target-sdk), and [37 from August 2027](https://developer.android.com/blog/posts/google-play-adaptive-quality-standards) | Capacitor 9 already targets 37 |
 | Large screens | From API 37, apps cannot opt out of rotation and resizing | Layouts already adapt. Tested on tablets |
 | 16 KB memory pages | [Applies to native libraries](https://developer.android.com/guide/practices/page-sizes) | Avoid plugins with native libraries, and verify in CI |
 | Data Safety | [Form required even when nothing is collected](https://support.google.com/googleplay/android-developer/answer/10787469). On-device data need not be declared | Declare no collection or sharing |
 | Privacy policy | Required | One bilingual page on GitHub Pages |
-| Permissions | Each must be justified | None at runtime. Check whether Capacitor's default internet permission can be removed |
+| Permissions | Each must be justified | None requested. See [Android permissions](#android-permissions) |
 | Audience and rating | Questionnaires. The [Families policy](https://support.google.com/googleplay/android-developer/answer/9893335) applies if children are a target audience | Target teenagers and adults, not children under 13 |
 | Account | [US$25 once](https://support.google.com/googleplay/android-developer/answer/6112435), identity check, age 18 or over | Created by the owner |
 | Testing | New personal accounts need [12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465) before publication | Recruit testers during Phase 9 |
 
-**Installing outside Google Play.** Since September 30, 2026, Brazil is among the countries where certified Android devices [block apps from unregistered developers](https://developer.android.com/developer-verification), apart from an advanced option. A [free limited account](https://developer.android.com/developer-verification/guides/limited-distribution) allows up to 50 authorized devices. Offering an APK on GitHub is therefore not a simple alternative to Play. Until publication, testers can use the PWA.
+**Installing outside Google Play.** Since September 30, 2026, Brazil is among the countries where certified Android devices [block apps from unregistered developers](https://developer.android.com/developer-verification), apart from an advanced option. A [free limited account](https://developer.android.com/developer-verification/guides/limited-distribution) allows up to 50 authorized devices. Offering an APK on GitHub is therefore not a simple alternative to Play. Until publication, testers can use the PWA. Installing from a computer with ADB [needs no verification](https://developer.android.com/developer-verification/guides/faq), so that is how [test builds](TESTING.md#installing-a-test-build) are installed.
 
 **Brazilian law.** The *ECA Digital* (Law 15.211/2025), in force since March 2026, protects minors in digital services. Collecting no data and having no ads, chat or purchases reduces exposure, but its duties for an educational app still need checking.
 
@@ -162,10 +183,12 @@ Two future apps, Linguarium (languages) and Cantarium (singing), may reuse parts
 
 | Part | Depends on | Specific to Mentarium |
 |---|---|---|
-| `src/aero` | React, Open Sans font set by the app | Nothing. Text and scenery images are passed in |
+| `src/design` | React, Open Sans font set by the app | Nothing. Text and scenery images are passed in |
 | `src/i18n` | Browser `Intl` | The supported languages, in `locale.ts` and `number.ts` |
 | `src/persistence/preferences.ts` | A `Storage`-like object | Nothing. The storage key is passed in |
 | `tools/scene` | Playwright, Chrome with Vulkan | The landscape itself. Output is plain images |
+| `src/platform` | Capacitor | Nothing |
+| `android/` and `tools/android-check.ts` | Capacitor, Android SDK in CI | Application id, name, icons, and the steps the check performs |
 | PWA setup in `vite.config.ts` | `vite-plugin-pwa` | Name, base path, colours |
 
 Planned parts with the same potential:
@@ -173,7 +196,7 @@ Planned parts with the same potential:
 | Part | Linguarium | Cantarium |
 |---|---|---|
 | Event log, profiles, backup, merge | Yes | Yes |
-| `src/platform` and the Android build | Yes | Yes, plus microphone access and low-delay audio, which may need native code |
+| Later parts of `src/platform` | Yes | Yes, plus microphone access and low-delay audio, which may need native code |
 | Review scheduling (FSRS wrapper) | Yes, and closer to its original use | Partly: a motor skill is not a remembered fact |
 | Mastery estimate and next-activity scoring | Yes, with other concepts and weights | The structure, not the evidence model |
 | Content compiler and translation checks | Yes | Yes |
@@ -298,7 +321,7 @@ The preference lives in each profile's settings, changed by a discreet selector.
 | The browser deletes local data | Request persistent storage; remind the student to back up |
 | Other sites on the same `github.io` address share the storage origin | Use a prefixed database name; a custom domain would isolate it |
 | On some systems, an installed app may not share data with the browser | Suggest installing before the first session; export and import move progress |
-| WebView speed and memory on cheap phones are unknown | Measure from Phase 1; pause scenery while studying; smaller images if needed |
+| WebView speed and memory on cheap phones are unknown | Measure on a real phone; pause scenery while studying; smaller images if needed |
 | Android WebView versions vary | Minimum version enforced; tested on the oldest and newest supported Android |
 | The upload key is lost or leaked | Offline copy, encrypted CI secret, and Google's key reset process |
 | Yearly Android target updates | One maintenance update a year, following Capacitor releases |

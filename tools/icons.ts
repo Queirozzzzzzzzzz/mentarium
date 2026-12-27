@@ -1,8 +1,9 @@
-/** Draws the app icons into public/. Usage: node tools/icons.ts */
+/** Draws the app icons into public/ and the Android project. Usage: node tools/icons.ts */
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'
 
-const art = (radius: number, scale: number) => `
+type Layer = 'all' | 'background' | 'foreground'
+const art = (radius: number, scale: number, layer: Layer) => `
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#1c7fd0"/><stop offset=".62" stop-color="#8fdcf7"/><stop offset="1" stop-color="#e9fbff"/></linearGradient>
@@ -13,9 +14,8 @@ const art = (radius: number, scale: number) => `
     <clipPath id="frame"><rect width="512" height="512" rx="${radius}"/></clipPath>
   </defs>
   <g clip-path="url(#frame)">
-    <rect width="512" height="512" fill="url(#sky)"/>
-    <path d="M0 400Q150 300 300 372T512 350V512H0Z" fill="url(#hill)"/>
-    <g transform="translate(256 256) scale(${scale}) translate(-256 -256)">
+    ${layer === 'foreground' ? '' : '<rect width="512" height="512" fill="url(#sky)"/><path d="M0 400Q150 300 300 372T512 350V512H0Z" fill="url(#hill)"/>'}
+    <g display="${layer === 'background' ? 'none' : 'inline'}" transform="translate(256 256) scale(${scale}) translate(-256 -256)">
       <ellipse cx="256" cy="452" rx="130" ry="18" fill="#0b4a1c" opacity=".35"/>
       <circle cx="256" cy="256" r="186" fill="url(#orb)" stroke="#07527f" stroke-width="5"/>
       <circle cx="256" cy="256" r="180" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="5"/>
@@ -27,11 +27,21 @@ const art = (radius: number, scale: number) => `
   </g>
 </svg>`
 
+const android = '../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher'
+const icons: [path: string, size: number, radius: number, scale: number, layer: Layer][] = [
+  ['../public/icon-192', 192, 112, 1, 'all'],
+  ['../public/icon-512', 512, 112, 1, 'all'],
+  ['../public/icon-maskable-512', 512, 0, 0.8, 'all'],
+  ['../public/icon-180', 180, 0, 0.95, 'all'],
+  [`${android}_background`, 432, 0, 1, 'background'],
+  [`${android}_foreground`, 432, 0, 0.82, 'foreground'],
+]
+
 const browser = await chromium.launch()
 const page = await browser.newPage()
-for (const [name, size, radius, scale] of [['icon-192', 192, 112, 1], ['icon-512', 512, 112, 1], ['icon-maskable-512', 512, 0, 0.8], ['icon-180', 180, 0, 0.95]] as const) {
+for (const [path, size, radius, scale, layer] of icons) {
   await page.setViewportSize({ width: size, height: size })
-  await page.setContent(`<style>body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${art(radius, scale)}`)
-  await page.screenshot({ path: join(import.meta.dirname, `../public/${name}.png`), omitBackground: true })
+  await page.setContent(`<style>body{margin:0}svg{display:block;width:${size}px;height:${size}px}</style>${art(radius, scale, layer)}`)
+  await page.screenshot({ path: join(import.meta.dirname, `${path}.png`), omitBackground: true })
 }
 await browser.close()

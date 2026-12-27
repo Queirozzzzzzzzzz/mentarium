@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Mentarium</string>
+    <string name="no_webview_text">Mentarium needs Android System WebView. Install or enable it in the Play Store, then open Mentarium again.</string>
+</resources>
