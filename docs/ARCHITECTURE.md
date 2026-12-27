@@ -148,7 +148,8 @@ Choosing the next activity, on 2026-12-27, with one simulated year of study (10,
 |---|---|---|
 | Computer (Node) | 0.6 ms | 1.3 ms |
 | Computer (Chromium, slowed six times) | 4 ms | 33 ms |
-| Android emulators, in CI | Not measured yet | Not measured yet |
+| Android 14 emulator, WebView 113 | 1.2 ms | 2.1 ms |
+| Android 17 emulator, WebView 145 | 0.9 ms | 2.5 ms |
 
 The Android figures come from emulators on a server, so they only reveal large changes. **Nothing has been measured on a real phone.**
 

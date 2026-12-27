@@ -73,7 +73,7 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [x] Advanced levels open per concept, regardless of overall readiness.
 - [x] A [threshold sweep](ADAPTIVE_ENGINE.md#calibration) is documented, and the default is chosen from it.
 - [x] Every choice has a readable reason, in both languages.
-- [ ] Choosing the next activity meets its time target with a one-year log, on an Android emulator or phone.
+- [x] Choosing the next activity meets its [time target](ARCHITECTURE.md#performance-targets) with a one-year log, on Android emulators. Not measured on a phone.
 
 ## Phase 4: Guided daily session
 
