@@ -22,6 +22,9 @@ export interface ConceptState extends Estimate {
   answers: number
   /** Unassisted successes, one per family and level. */
   successes: { family: string; level: number; unfamiliar: boolean }[]
+  /** Right answers at each level, with or without help, and the time of the last answer. */
+  right: number[]
+  answeredAt: number
   /** Highest level mastered now, or -1. */
   mastered: number
   /** Highest level ever mastered, and ever remembered after a long time. */
@@ -64,6 +67,8 @@ export interface State {
   pace: number
   /** How well lessons work for this student, compared with what the configuration expects. */
   lessonEffect: number
+  /** Questions about something once answered right, asked again days later while it was still being learned. */
+  delayed: { asked: number; surprise: number }
   current?: Activity & { hints: number; ms: number }
   /** Newest last, within the current session. */
   recent: { concept: string; area: Area; correct?: boolean }[]
@@ -73,7 +78,7 @@ export interface State {
 }
 
 export const initialState = (config: Config = defaults): State => ({
-  engine: config.version, startedAt: 0, utcOffsetMinutes: 0, targets: defaultTargets, dailyMinutes: config.time.dailyMinutes, concepts: {}, days: [], areaAt: {}, pace: 1, lessonEffect: 1, recent: [], sessions: 0, lastDeepSession: -config.time.deepEvery, presented: 0,
+  engine: config.version, startedAt: 0, utcOffsetMinutes: 0, targets: defaultTargets, dailyMinutes: config.time.dailyMinutes, concepts: {}, days: [], areaAt: {}, pace: 1, lessonEffect: 1, delayed: { asked: 0, surprise: 0 }, recent: [], sessions: 0, lastDeepSession: -config.time.deepEvery, presented: 0,
 })
 
 function estimate(belief: number[], config: Config): Estimate {
@@ -82,21 +87,25 @@ function estimate(belief: number[], config: Config): Estimate {
 }
 
 /** The belief about a concept nobody has asked about. It starts wide, and follows what the student shows in the same area. */
-export function priorFor(area: Area, state: State, graph: Graph, config: Config): number[] {
+export function priorsFor(state: State, graph: Graph, config: Config): (area: Area) => number[] {
   const { mean, spread, smallestSpread, weight } = config.prior
-  let count = weight, sum = mean * weight, squares = (spread * spread + mean * mean) * weight
+  const areas = new Map<Area, { count: number; sum: number; squares: number }>()
+  const totals = (area: Area) => { let known = areas.get(area); if (!known) areas.set(area, known = { count: weight, sum: mean * weight, squares: (spread * spread + mean * mean) * weight }); return known }
   for (const id in state.concepts) {
-    const known = state.concepts[id]!
-    if (known.answers === 0 || graph.get(id)?.concept.area !== area) continue
-    count++; sum += known.mean; squares += known.variance + known.mean * known.mean
+    const known = state.concepts[id]!, area = graph.get(id)?.concept.area
+    if (known.answers === 0 || !area) continue
+    const total = totals(area)
+    total.count++; total.sum += known.mean; total.squares += known.variance + known.mean * known.mean
   }
-  const center = sum / count, variance = squares / count - center * center
-  return bell(center, Math.max(smallestSpread, Math.sqrt(variance)))
+  return (area) => {
+    const { count, sum, squares } = totals(area), center = sum / count, variance = squares / count - center * center
+    return bell(center, Math.max(smallestSpread, Math.sqrt(variance)))
+  }
 }
 
 export function freshConcept(belief: number[], config: Config): ConceptState {
   return {
-    ...estimate(belief, config), answers: 0, successes: [], mastered: -1, verified: -1, retained: -1, seen: {}, lessons: {}, taught: 'nothing', taughtLevel: -1, justTaught: false, pending: 'none', pendingLevel: -1,
+    ...estimate(belief, config), answers: 0, successes: [], right: levels.map(() => 0), answeredAt: 0, mastered: -1, verified: -1, retained: -1, seen: {}, lessons: {}, taught: 'nothing', taughtLevel: -1, justTaught: false, pending: 'none', pendingLevel: -1,
     failedLessons: 0, prerequisitesCheckedAt: -1, restUntil: 0, rests: 0, causes: { ...config.causes.start },
   }
 }
@@ -117,7 +126,7 @@ function masteredLevel(concept: ConceptState, node: Node, config: Config): numbe
 /** Reads and changes `state` in place. Concept states are replaced, never changed. */
 function advance(state: State, event: StudyEvent, graph: Graph, config: Config): void {
   const { at } = event
-  const conceptOf = (id: string): ConceptState => state.concepts[id] ?? freshConcept(priorFor(graph.get(id)!.concept.area, state, graph, config), config)
+  const conceptOf = (id: string): ConceptState => state.concepts[id] ?? freshConcept(priorsFor(state, graph, config)(graph.get(id)!.concept.area), config)
 
   if ('activeMs' in event) {
     const today = studyDay(at, state.utcOffsetMinutes, config.time.startsAtHour)
@@ -212,11 +221,14 @@ function answered(before: ConceptState, node: Node, item: Item, current: NonNull
 
   // What may have been forgotten since the last time, then the answer, then what the feedback may have taught.
   const faded = recalled < 1 ? shift(before.belief, 1 - recalled, -change.forgetting) : before.belief
+  if (current.kind !== 'review' && before.right[level]! > 0 && at - before.answeredAt > config.forgetting.after * day) {
+    state.delayed = { asked: state.delayed.asked + 1, surprise: state.delayed.surprise + Number(correct) - expectedSuccess(before.belief, level, guess, config) }
+  }
   const judged = learnFrom(faded, correct, level, guess, weight, config)
   const [chance, distance] = correct ? change.rightAnswer : change.wrongAnswer
   const belief = shift(judged, chance!, distance!)
 
-  const after: ConceptState = { ...before, ...estimate(belief, config), answers: before.answers + 1, justTaught: false, seen: { ...before.seen, [item.id]: { times: (last?.times ?? 0) + 1, at } } }
+  const after: ConceptState = { ...before, ...estimate(belief, config), answers: before.answers + 1, answeredAt: at, right: before.right.map((count, i) => count + Number(correct && i === level)), justTaught: false, seen: { ...before.seen, [item.id]: { times: (last?.times ?? 0) + 1, at } } }
 
   if (correct) {
     if (current.hints === 0 && weight >= evidence.useful && !before.successes.some((success) => success.family === item.family && success.level === level)) {
@@ -252,14 +264,18 @@ function answered(before: ConceptState, node: Node, item: Item, current: NonNull
   if (before.memory && at - before.memory.at > day / 2) {
     const quick = current.ms < config.reviews.easyTime * item.minutes * minute * state.pace
     const grade: Grade = !correct ? 1 : current.hints > 0 ? 2 : quick && level >= before.mastered && before.mastered > 0 ? 4 : 3
-    after.memory = remember(before.memory, grade, at)
+    after.memory = remember(before.memory, grade, at, memoryPace(state, config))
     if (correct && current.hints === 0 && at - before.memory.at >= mastery.retainedDays * day) after.retained = Math.max(before.retained, after.mastered)
   } else if (!before.memory && after.mastered >= 0) {
     // Knowledge that needed no lesson here is older, and fades more slowly.
-    after.memory = remember(undefined, Object.keys(before.lessons).length === 0 ? 4 : 3, at)
+    after.memory = remember(undefined, Object.keys(before.lessons).length === 0 ? 4 : 3, at, memoryPace(state, config))
   }
   if (after.mastered < 0) delete after.memory
   return after
+}
+
+function memoryPace({ delayed }: State, { forgetting: { weight, strength, least } }: Config): number {
+  return Math.min(1, Math.max(least, 1 + strength * (delayed.surprise / (weight + delayed.asked))))
 }
 
 function causesAfter(before: ConceptState, node: Node, item: Item, current: NonNullable<State['current']>, event: Answer, state: State, config: Config): Record<Cause, number> {

@@ -53,8 +53,8 @@ Mastery through direct evidence also gives partial support to its prerequisites.
 
 A level is available for a concept when:
 
-1. The easier levels of that same concept are probably sufficient (probability of at least 0.65). Requiring full mastery first made students prove the obvious.
-2. The prerequisites of the concept are mastered, or probably sufficient.
+1. The easier levels of that same concept are probably sufficient (probability of at least 0.6). Requiring full mastery first made students prove the obvious.
+2. The prerequisites of the concept are mastered, or probably sufficient. One that needed a lesson has to show more certainty (0.8).
 
 So a first check asks the hardest level that the student probably already manages, plus one. Success there also proves the easier levels. After a lesson, its own level is checked before moving up.
 
@@ -84,6 +84,8 @@ Rules:
 
 - **60 active minutes per day is a hard limit.** Never start an activity unlikely to fit. At the limit, save and stop.
 - Each area is sampled at least every **21 days**, so weaknesses cannot hide.
+- **Practice is spread over days.** After two right answers on a level, or one after a lesson, the next question about it waits 4 days, then 8, 16 and up to 30. If it would open other concepts, it waits only until tomorrow. Only help after a mistake, and the first question after it, follow at once.
+- Practice that should wait is still used when the day has nothing better.
 - If nothing is worth the remaining time, end the session early.
 - Every choice stores one reason and its score breakdown. Each reason has a message in both languages, which Phase 4 shows on request as "Por que isto agora?".
 - What is mastered is only reviewed. A lesson always follows a wrong answer.
@@ -105,6 +107,7 @@ The clock pauses when the app is hidden or after **3 minutes** without interacti
 - Each review uses a different item or template variant.
 - Grades come from results: wrong = Again, correct with help = Hard, correct = Good, effortless on a harder item = Easy.
 - Solving a harder problem gives partial review credit to the prerequisites it is tagged as exercising.
+- Some students forget sooner. The engine sees it in how often they are right, some days later, about what they are still learning, compared with what it expected. For them, the time between reviews grows more slowly.
 - A failed review triggers a short follow-up. An explanation returns only if the gap is confirmed.
 
 **Review share is a guideline of about 35%** over a rolling week, not a cap. Beyond it, reviews face a growing penalty, so valuable ones still win and new learning is not starved.
@@ -119,7 +122,7 @@ Possible causes: missing prerequisite, misconception, interpretation, calculatio
 
 1. Wrong options and common wrong answers carry misconception tags.
 2. The engine keeps a probability for each cause.
-3. If a doubtful prerequisite is a likely cause, one question checks it. If it fails, it is taught first.
+3. If a doubtful prerequisite is a likely cause, one question checks it. If it fails, it is taught first. One that is clearly known is not checked again.
 4. A recognised misconception gets the explanation written to repair it.
 5. Otherwise the cause is uncertain, and a general explanation is used.
 6. A mistake on something probably known is treated as a slip: another question comes before any lesson.
@@ -137,17 +140,31 @@ Telling interpretation, calculation and attention errors apart does not change t
 
 Simulated students with a known true ability measure the engine. See [TESTING](TESTING.md#simulated-students) for the students and how to run them.
 
-**Threshold sweep**, on 2026-12-27: eight students, 180 days, two random seeds, 300 invented concepts. Averages:
+**Threshold sweep**, on 2026-12-27 with engine configuration 2: eight students, 180 days, two random seeds, 300 invented concepts. Averages:
 
-| Threshold | False mastery when claimed | False at the end | Known but not confirmed | Knowledge per hour | Still true after 90 days |
-|---|---|---|---|---|---|
-| 0.75 | 5.2% | 4.7% | 28% | 0.38 | 88% |
-| 0.80 | 4.5% | 2.8% | 31% | 0.38 | 91% |
-| **0.85** | **2.4%** | **2.5%** | **35%** | **0.38** | **93%** |
-| 0.90 | 2.0% | 1.4% | 39% | 0.37 | 95% |
-| 0.95 | 0.7% | 0.5% | 45% | 0.37 | 98% |
+| Threshold | False mastery when claimed | False at the end | Known but not confirmed | Time on what was known | Knowledge per hour | Still true after 90 days |
+|---|---|---|---|---|---|---|
+| 0.75 | 5.4% | 2.3% | 35% | 21% | 0.43 | 93% |
+| 0.80 | 3.6% | 1.8% | 36% | 23% | 0.43 | 95% |
+| **0.85** | **2.7%** | **1.1%** | **39%** | **24%** | **0.43** | **97%** |
+| 0.90 | 1.3% | 0.7% | 43% | 27% | 0.41 | 97% |
+| 0.95 | 0.7% | 0.5% | 50% | 30% | 0.40 | 99% |
 
-**0.85 stays the default.** It halves false claims compared with 0.80, at no cost in learning. Higher values leave more true knowledge unconfirmed, which means asking again about what is already known.
+**0.85 stays the default.** A quarter fewer claims are false than with 0.80, and nearly half as many at the end, at no cost in learning. Higher values cost learning time and leave more true knowledge unconfirmed.
+
+**Configuration 2**, also on 2026-12-27, was made to waste less time on known material. Settings were chosen on random seeds 1 to 5. Both versions were then compared on seeds 101 to 104, which had not been used:
+
+| Average of the eight students | Configuration 1 | Configuration 2 |
+|---|---|---|
+| Time on what was already known | 34.9% | **25.0%** |
+| False mastery at the end | 2.8% | **1.5%** |
+| Still true after 90 days | 92.7% | **95.3%** |
+| Knowledge per hour | 0.38 | **0.43** |
+| Known but not confirmed | **34%** | 40% |
+
+- What helped: spreading practice over days, counting on the lesson when estimating how much proof a gap will still need, and not repeating checks of prerequisites that are clearly known.
+- What was tried and dropped, because it did not help on several seeds: treating unconfirmed knowledge as fading, choosing easier questions for reviews, more reviews, and opening concepts with less certainty.
+- One trap: spacing without exceptions raised knowledge per hour, but the beginner ran out of open concepts and studied 26 hours instead of 175. `npm run simulate` now also prints total knowledge and hours.
 
 - In real use, delayed review results show whether "mastered" held up.
 - Config changes are versioned, noted in PROGRESS, and applied by replaying the log.
@@ -156,6 +173,6 @@ Simulated students with a known true ability measure the engine. See [TESTING](T
 
 - With one student, item difficulty begins as an author's estimate.
 - Simulated students test the logic, not whether the teaching works. Their learning and forgetting are invented, and the settings were chosen on them.
-- **About a third of simulated time goes to levels the student already knows**, beyond the two questions needed to show it. Mostly this is practice after a lesson has worked but before the evidence is enough. The original target was 5%. Lessons on known levels take about 6%.
-- For students already at or above ENEM level, choosing questions at random gave more simulated knowledge per hour than the engine. In this model any hard question teaches, even one never explained, and the engine spends time on confirming and reviewing. Whether this is true of people is unknown.
+- **About a quarter of simulated time goes to levels the student already knows**, beyond the two questions needed to show it. The original target was 5%, and it is **not met**. Most of the rest comes from the proof itself: a student who has just become sufficient still misses one question in five, so certainty takes several answers. Lessons on known levels take about 6%.
+- For students already at ENEM level, the engine is about as good as choosing questions at random, not better. In this model any hard question teaches, even one never explained, and the engine spends time on confirming and reviewing. Whether this is true of people is unknown.
 - No numeric exam score is predicted until a method is validated. The app shows readiness indicators.

@@ -2,8 +2,9 @@ import { App } from '@capacitor/app'
 import { SystemBars, SystemBarsStyle } from '@capacitor/core'
 
 export function handleBackButton(): void {
-  void App.addListener('backButton', ({ canGoBack }) => {
-    if (canGoBack) window.history.back()
+  void App.addListener('backButton', () => {
+    // Each open layer is a history entry with a state. The WebView's own `canGoBack` can be late right after one closes.
+    if (window.history.state !== null) window.history.back()
     else void App.minimizeApp()
   })
 }

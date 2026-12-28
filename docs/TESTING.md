@@ -76,25 +76,25 @@ Each has a hidden true ability, learning rate and forgetting rate. The engine se
 | Lucky guesser, who also learns slowly | False mastery stays below 10%; gets numeric or unfamiliar items |
 | Missing one prerequisite | The prerequisite is found and repaired, then the topic resumes |
 
-`npm run simulate` prints every measurement for every student, `-- sweep` compares mastery thresholds, and `-- set mastery.ready=0.7` tries a change. Each takes about a minute. The students are in `tools/simulation/student.ts`, on an invented curriculum of 300 concepts, because 25 real ones would run out within weeks. Their model differs from the engine's on purpose, and new learning fades quickly.
+`npm run simulate` prints every measurement for every student, `-- sweep` compares mastery thresholds, and `-- set mastery.ready=0.7` tries a change. Add `--seeds 11,12` or `--students beginner,nearlyReady` to choose what runs. Settings are chosen on seeds 1 to 5, and confirmed on others. A run of one student takes about 3 seconds. The students are in `tools/simulation/student.ts`, on an invented curriculum of 300 concepts, because 25 real ones would run out within weeks. Their model differs from the engine's on purpose, and new learning fades quickly.
 
 Baselines for comparison: a fixed weekly schedule, and random selection.
 
-Results on 2026-12-27, after 180 days, with one random seed:
+Results on 2026-12-27 with engine configuration 2, after 180 days, on average over four random seeds that were not used to choose the settings:
 
-| Student | False mastery when claimed | False at the end | Knowledge per hour: engine | Fixed schedule | Random |
-|---|---|---|---|---|---|
-| Beginner | 2.8% | 0% | **0.74** | 0.28 | 0.09 |
-| Strong maths | 2.1% | 2.2% | **0.42** | 0.30 | 0.31 |
-| Masters most ENEM content | 0% | 1.6% | 0.14 | 0.03 | **0.20** |
-| Poor retention | 1.1% | 5.8% | 0.00 | −0.31 | **0.15** |
-| Irregular attendance | 1.8% | 4.0% | **0.52** | 0.02 | 0.04 |
-| Changing speed | 1.9% | 1.7% | **0.56** | 0.30 | 0.34 |
-| Lucky guesser | 8.5% | 4.8% | **0.33** | 0.05 | 0.00 |
-| Missing prerequisite | 0.2% | 1.2% | 0.20 | 0.02 | **0.24** |
+| Student | False mastery when claimed | False at the end | Time on what was known | Knowledge per hour: engine | Fixed schedule | Random |
+|---|---|---|---|---|---|---|
+| Beginner | 2.4% | 0.8% | 28% | **0.76** | 0.29 | 0.09 |
+| Strong maths | 2.4% | 1.1% | 26% | **0.46** | 0.29 | 0.31 |
+| Masters most ENEM content | 0.1% | 0.2% | 29% | 0.15 | 0.00 | 0.15 |
+| Poor retention | 0.6% | 2.5% | 25% | 0.12 | −0.30 | **0.15** |
+| Irregular attendance | 1.4% | 2.9% | 22% | **0.69** | 0.07 | −0.02 |
+| Changing speed | 2.3% | 1.6% | 25% | **0.62** | 0.32 | 0.36 |
+| Lucky guesser | 11.3% | 1.5% | 20% | **0.35** | 0.09 | 0.01 |
+| Missing prerequisite | 0.7% | 1.0% | 26% | **0.25** | 0.03 | 0.24 |
 
-- **Met:** false mastery below 10% for every student. More knowledge per hour than a fixed schedule for every student. No day over 60 minutes.
-- **Not met:** beating random selection for the three students who start at ENEM level or above, and spending under 5% of the time on what is already known. See [the limitations](ADAPTIVE_ENGINE.md#limitations).
+- **Met:** false mastery at the end below 10% for every student. More knowledge per hour than a fixed schedule for every student. More than random selection for six of eight. No day over 60 minutes.
+- **Not met:** beating random selection for two students, one tied and one slightly behind; and spending under 5% of the time on what is already known. For the lucky guesser, false mastery at the moment of the claim is 11%, just over the limit. Later questions correct it. See [the limitations](ADAPTIVE_ENGINE.md#limitations).
 - The tests in `tests/unit/engine/students-*.test.ts` check the behaviours in the first table. Their limits were set after seeing the first results, and then confirmed with two other random seeds.
 
 Simulations validate the logic, not the teaching. Only real delayed-recall data can do that.

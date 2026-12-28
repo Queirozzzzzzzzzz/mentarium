@@ -10,7 +10,9 @@ const fsrs = new FSRS6Algorithm([...FSRS6_DEFAULT_WEIGHTS], false, FSRS6_MODEL_B
 
 export const recall = (memory: Memory, at: number): number => fsrs.forgetting_curve(Math.max(0, (at - memory.at) / day), memory.stability)
 
-export function remember(memory: Memory | undefined, grade: Grade, at: number): Memory {
+/** `pace` below 1 makes the time between reviews grow more slowly, for a student who forgets sooner than most. */
+export function remember(memory: Memory | undefined, grade: Grade, at: number, pace = 1): Memory {
   const state = memory ? fsrs.next_state(memory, Math.max(0, (at - memory.at) / day), grade) : fsrs.next_state(null, 0, grade)
-  return { stability: state.stability, difficulty: state.difficulty, at }
+  const before = memory?.stability ?? 0, gained = state.stability - before
+  return { stability: gained > 0 ? before + gained * pace : state.stability, difficulty: state.difficulty, at }
 }

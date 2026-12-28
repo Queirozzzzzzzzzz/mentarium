@@ -97,6 +97,18 @@ test('what is expected of lessons follows how the student does after them', () =
   expect(after(false)).toBeGreaterThanOrEqual(config.lessonEffect.least)
 })
 
+test('someone who forgets between practice sessions gets reviews sooner', () => {
+  const stability = (correct: boolean) => {
+    const session = new Session([concept('mat.a', 'matematica', ['enem']), ...['his.a', 'his.b', 'his.c', 'his.d', 'his.e', 'his.f'].map((id) => concept(id, 'historia', all))])
+    for (const id of ['his.a', 'his.b', 'his.c', 'his.d', 'his.e', 'his.f']) { session.answer(id, 'ita-a'); session.later(4); session.answer(id, 'ita-c', correct); session.later(4) }
+    session.master('mat.a', 'enem')
+    return { memory: stateOf(session).memory!.stability, surprise: session.state.delayed.surprise }
+  }
+  const good = stability(true), bad = stability(false)
+  expect(bad.surprise).toBeLessThan(0)
+  expect(bad.memory).toBeLessThan(good.memory)
+})
+
 test('solving something harder gives partial review credit to what it is built on', () => {
   const session = new Session([concept('mat.a', 'matematica', ['foundation', 'enem']), concept('mat.b', 'matematica', all, { prerequisites: [{ id: 'mat.a', level: 'enem' }] })])
   session.master('mat.a', 'enem')

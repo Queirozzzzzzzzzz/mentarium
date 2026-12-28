@@ -58,7 +58,7 @@ export function simulate(traits: Traits, graph: Graph, { days = 180, seed = 1, c
         log(now, { type: 'answer_submitted', given: 0, correct: result.correct, ...(result.misconception && node.concept.misconceptions[0] ? { misconception: node.concept.misconceptions[0].id } : {}), ...(item!.type === 'open' || item!.type === 'essay' ? { self: true } : {}), activeMs: ms })
       } else log(now, { type: 'explanation_viewed', activeMs: ms })
       steps.push({ day: n, activity, minutes: ms / minute, known, ...(result ? { correct: result.correct } : {}) })
-      for (const id in state.concepts) if (state.concepts[id] !== before[id]) for (const reached of graph.get(id)!.levels) {
+      for (const id of [activity.concept, ...node.prerequisites.map((needed) => needed.id)]) if (state.concepts[id] && state.concepts[id] !== before[id]) for (const reached of graph.get(id)!.levels) {
         if (reached <= state.concepts[id]!.mastered && reached > (before[id]?.mastered ?? -1)) claims.push({ day: n, concept: id, level: reached, right: student.isSufficient(id, reached, now) })
       }
     }

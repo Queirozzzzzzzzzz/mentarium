@@ -67,7 +67,7 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 
 ## Phase 3: Adaptive engine and reviews
 
-- [x] All eight [simulated students](TESTING.md#simulated-students) meet their expectations. Two of the engine's [initial targets](TESTING.md#simulated-students) are not met.
+- [x] All eight [simulated students](TESTING.md#simulated-students) meet their expectations. Two of the engine's [initial targets](TESTING.md#simulated-students) are not met, though configuration 2 comes much closer to both.
 - [x] No simulated day exceeds 60 minutes over 180 days.
 - [x] The same log and seed always give the same plan.
 - [x] Advanced levels open per concept, regardless of overall readiness.

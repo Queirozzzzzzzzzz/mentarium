@@ -77,6 +77,30 @@ describe('teaching', () => {
   })
 })
 
+describe('spacing', () => {
+  const pair = () => new Session([concept('mat.a', 'matematica', ['enem']), concept('mat.b', 'matematica', ['enem'])])
+  test('after two right answers, another concept comes before more of the same', () => {
+    const session = pair()
+    for (const item of ['a', 'b']) session.answer('mat.a', `enem-${item}`)
+    expect(session.next().concept).toBe('mat.b')
+  })
+  test('early practice is still better than ending the day early', () => {
+    const session = new Session([concept('mat.a', 'matematica', ['enem'])])
+    session.do(false); session.do(); session.do(); session.do(true)
+    expect(session.state.concepts['mat.a']!.mastered).toBe(-1)
+    expect(session.plan()).toHaveProperty('activity')
+  })
+  test('a prerequisite that is clearly known is not checked again', () => {
+    const session = new Session([concept('mat.a', 'matematica', ['enem']), concept('mat.b', 'matematica', ['enem'], { prerequisites: [{ id: 'mat.a', level: 'enem' }] })])
+    session.master('mat.a', 'enem')
+    for (const item of ['a', 'b', 'c']) session.answer('mat.a', `enem-${item}`)
+    expect(session.state.concepts['mat.a']!.sure[1]).toBeGreaterThan(config.teaching.doubtBelow)
+    session.answer('mat.b', 'enem-a', false)
+    session.answer('mat.b', 'enem-b', false)
+    expect(session.next()).toMatchObject({ concept: 'mat.b', kind: 'explanation' })
+  })
+})
+
 describe('progression', () => {
   test('advanced levels open while everything else is still unknown', () => {
     const session = new Session([concept('mat.a', 'matematica', all), ...['his.a', 'his.b', 'his.c'].map((id) => concept(id, 'historia', ['foundation', 'enem']))])
