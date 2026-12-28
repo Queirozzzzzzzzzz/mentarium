@@ -87,11 +87,13 @@ vec3 sky(vec3 ro, vec3 rd, bool hi){
 uniform float uStage;     // 0 to 5
 const int NP=13;
 uniform vec4 uPlots[NP];  // x, z, main building, seed
+uniform int uOnly;        // -1 draws the landscape without plots, and any other number one plot alone, with alpha
 const float PLOT=1.42;    // size of everything in a plot
 float lakeEdge(vec2 p){
   if(uStage<.5) return 50.;
-  float w = uStage<1.5 ? 1.1 : 4.6+1.7*sin(p.y*.11+1.);
-  float d = abs(p.x-sin(p.y*.09+.6)*2.6)-w;
+  // Around a plot the ground is always the one of the full lake, because the landscape can be at any stage.
+  float w = uStage<1.5 && uOnly<0 ? 1.1 : 4.+1.4*sin(p.y*.11+1.);
+  float d = abs(p.x-sin(p.y*.09+.6)*2.)-w;
   d = max(max(d, 27.-p.y), p.y-112.);
   return d + (noise(p*.35)-.5)*1.4;
 }
@@ -187,12 +189,12 @@ vec2 bridge(vec3 p){
 #ifdef WORLD
 const int NT=30;
 const vec3 TREES[NT]=vec3[NT]( // x, z, scale. The first is the young tree that is there from the start.
-  vec3(12.,15.,1.3),vec3(-27.,14.,1.6),vec3(29.,13.,1.7),vec3(-56.,42.,1.9),vec3(57.,41.,1.7),vec3(-37.,74.,1.8),vec3(38.,75.,2.),
-  vec3(-27.,46.,1.5),vec3(28.,46.5,1.6),vec3(-73.,74.,2.2),vec3(75.,73.,2.1),vec3(-14.,76.,1.7),
-  vec3(15.,79.,1.6),vec3(-13.,13.,1.2),vec3(-52.,92.,2.),vec3(52.,94.,2.2),vec3(-41.,45.,1.6),
-  vec3(42.,46.5,1.5),vec3(-15.,103.,2.3),vec3(16.,105.,2.2),vec3(-74.,55.,2.1),vec3(75.,56.,2.),
-  vec3(-88.,106.,2.8),vec3(88.,108.,2.6),vec3(-52.,112.,2.5),vec3(50.,114.,2.7),vec3(-48.,12.,1.6),
-  vec3(47.,10.,1.7),vec3(-30.,116.,2.7),vec3(33.,118.,2.6));
+  vec3(24.,6.,1.5),vec3(-25.,5.,1.6),vec3(46.,4.,1.7),vec3(-62.,38.,1.9),vec3(63.,37.,1.7),vec3(-49.,79.,1.7),vec3(50.,79.,1.8),
+  vec3(-1.,-9.,1.3),vec3(-48.,5.,1.6),vec3(-86.,84.,2.2),vec3(87.,83.,2.1),vec3(-15.,79.,1.6),
+  vec3(15.,80.,1.5),vec3(-66.,12.,1.8),vec3(-51.,107.,2.2),vec3(51.,108.,2.3),vec3(67.,14.,1.7),
+  vec3(-16.,108.,2.),vec3(18.,110.,2.1),vec3(-73.,56.,2.),vec3(74.,56.,2.1),vec3(-90.,104.,2.7),
+  vec3(90.,107.,2.6),vec3(-37.,112.,2.3),vec3(36.,113.,2.4),vec3(-33.,-4.,1.5),vec3(34.,-5.,1.6),
+  vec3(-70.,116.,2.6),vec3(71.,117.,2.7),vec3(-28.,122.,2.6));
 const int NW=4;
 const vec4 MILLS[NW]=vec4[NW](vec4(-80.,138.,15.,.4),vec4(86.,140.,15.,1.1),vec4(-50.,146.,15.,.1),vec4(54.,149.,15.,.75));
 float GROUND[NP+NT+NW];
@@ -218,10 +220,11 @@ vec2 plot(vec3 q, int kind, float seed){
 }
 vec2 objects(vec3 p){
   vec2 m=vec2(1e3,0.);
-  if(uStage>.5) for(int i=uZero;i<NP;i++){
-    vec3 q=p-vec3(uPlots[i].x,GROUND[i],uPlots[i].y);
+  if(uOnly>=0){
+    int i=uOnly; vec3 q=p-vec3(uPlots[i].x,GROUND[i],uPlots[i].y);
     float l=length(vec3(q.x,max(q.y-7.5*PLOT,0.),q.z))-7.2*PLOT;
     if(l>4.) m=U(m,vec2(l,1.)); else { vec2 h=plot(q/PLOT,int(uPlots[i].z),uPlots[i].w); m=U(m,vec2(h.x*PLOT,h.y)); }
+    return m;
   }
   int trees=min(NT,1+int(uStage)*6);
   for(int i=uZero;i<trees;i++){ vec3 T=TREES[i]; float s=T.z*(i==0?1.+.16*uStage:1.), l=length(p.xz-T.xy)-1.9*s;
@@ -313,8 +316,8 @@ vec3 shade(vec3 ro, vec3 rd, vec2 h, bool hi){
     alb=mix(alb,alb*vec3(1.35,1.18,.7),smoothstep(.62,.85,n1)*.5);
     float shore=smoothstep(.42,.06,p.y); alb=mix(alb,vec3(.86,.80,.62),shore*.85);
 #ifdef WORLD
-    if(uStage>.5){ // flower beds
-      vec2 b=p.xz*1.5, cell=floor(b); float q=hash(cell+2.), close=1e3; for(int i=uZero;i<NP;i++) close=min(close,length(p.xz-uPlots[i].xy));
+    if(uOnly>=0){ // flower beds
+      vec2 b=p.xz*1.5, cell=floor(b); float q=hash(cell+2.), close=length(p.xz-uPlots[uOnly].xy);
       float bed=smoothstep(9.6,6.4,close)*step(mix(.72,.35,min(uStage/3.,1.)),q)*smoothstep(.40,.22,length(fract(b)-.5-.3*(vec2(hash(cell),hash(cell+9.))-.5)));
       vec3 petal=q>.86?vec3(1.,.80,.20):(q>.72?vec3(.98,.50,.58):(q>.55?vec3(.62,.80,1.):vec3(1.)));
       alb=mix(alb,petal,bed); extra+=petal*vec3(.05,.35,.40)*bed*uNight*.6; }
@@ -359,9 +362,17 @@ vec4 render(vec3 ro, vec3 rd){
   for(int bounce=uZero;bounce<2;bounce++){
     float tw = (!wet && rd.y<0.) ? (WATER-ro.y)/rd.y : 1e5;
     vec2 h=march(ro,rd,wet?240.:min(FAR,tw+.01),wet?170:420);
-    if(h.x>0. && h.x<tw){ c=shade(ro,rd,h,!wet); break; }
+    if(h.x>0. && h.x<tw){ c=shade(ro,rd,h,!wet);
+#ifdef WORLD
+      if(uOnly>=0 && !wet){ // Everything in the plot, and the ground around it, which fades into the landscape.
+        vec2 q=(ro+rd*h.x).xz; return vec4(c, h.y>1.5 ? 1. : smoothstep(14.,10.8,length(q-uPlots[uOnly].xy))*smoothstep(3.,5.5,lakeEdge(q))); }
+#endif
+      break; }
     if(wet){ c=sky(ro,rd,false); break; }
     if(tw>=FAR) return vec4(0.);
+#ifdef WORLD
+    if(uOnly>=0) return vec4(0.);
+#endif
     vec3 p=ro+rd*tw, n=waterNormal(p.xz,tw), r=reflect(rd,n); r.y=abs(r.y)+.004; r=normalize(r);
     float depth=clamp(WATER-terrain(p.xz),0.,1.3);
     vec3 shallow=mix(vec3(.30,.86,.84),vec3(.04,.36,.42),uNight), deep=mix(vec3(.01,.42,.60),vec3(.01,.10,.20),uNight);

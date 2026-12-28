@@ -1,10 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 
-/** A part of the picture, in fractions of its size, that is taken from another picture. */
-export interface Patch { image: string; x: number; y: number; width: number; height: number }
-const loaded = async (url: string) => { const image = new Image(); image.src = url; await image.decode(); return image }
+/** Something to draw over the landscape, in pixels: `at` is where it is in its own picture, which has a transparent background. */
+export interface Patch { image: string; left: number; top: number; wide: number; high: number; at: readonly number[] }
 
-/** One picture made of parts of several pictures of the same place. Drawn once, so that only the result stays in memory. */
+/** A landscape with patches drawn over it, in their order, from far to near. Drawn once, with one piece in memory at a time, so that only the result stays. */
 export function Landscape({ image, patches, width, height, label, children }: { image: string; patches: Patch[]; width: number; height: number; label: string; children: ReactNode }) {
   const frame = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), [drawn, setDrawn] = useState<string>()
   // Drawing again only when something is different, not whenever the screen is.
@@ -13,11 +12,13 @@ export function Landscape({ image, patches, width, height, label, children }: { 
     let current = true
     const [image, patches] = JSON.parse(recipe) as [string, Patch[]]
     const draw = async () => {
-      const pictures = new Map(await Promise.all([...new Set([image, ...patches.map((patch) => patch.image)])].map(async (url) => [url, await loaded(url)] as const)))
-      const context = canvas.current?.getContext('2d')
-      if (!current || !context) return
-      context.drawImage(pictures.get(image)!, 0, 0, width, height)
-      for (const patch of patches) if (patch.image !== image) context.drawImage(cut(pictures.get(patch.image)!, patch, width, height), 0, 0)
+      const context = canvas.current!.getContext('2d')!
+      for (const { image: url, left, top, wide, high, at } of [{ image, left: 0, top: 0, wide: width, high: height, at: [0, 0] }, ...patches]) {
+        const piece = await createImageBitmap(await (await fetch(url)).blob(), at[0]!, at[1]!, wide, high)
+        if (current) context.drawImage(piece, left, top)
+        piece.close()
+        if (!current) return
+      }
       setDrawn(recipe)
     }
     draw().catch((error: unknown) => { console.warn(error) })
@@ -33,20 +34,4 @@ export function Landscape({ image, patches, width, height, label, children }: { 
       </div>
     </div>
   )
-}
-
-/** The patch alone, with soft edges. */
-function cut(image: HTMLImageElement, { x, y, width: w, height: h }: Patch, width: number, height: number): HTMLCanvasElement {
-  const piece = Object.assign(document.createElement('canvas'), { width, height }), context = piece.getContext('2d')!
-  context.translate(x * width, y * height)
-  context.scale(w * width / 2, h * height / 2)
-  const edge = context.createRadialGradient(0, 0, 0, 0, 0, 1.42)
-  edge.addColorStop(0.78, '#000')
-  edge.addColorStop(1, 'transparent')
-  context.fillStyle = edge
-  context.fillRect(-1.42, -1.42, 2.84, 2.84)
-  context.setTransform(1, 0, 0, 1, 0, 0)
-  context.globalCompositeOperation = 'source-in'
-  context.drawImage(image, 0, 0, width, height)
-  return piece
 }

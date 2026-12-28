@@ -307,18 +307,25 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   const times: number[] = []
   for (let i = 0; i < 3; i++) { shell(`am force-stop ${id}`); await sleep(1000); times.push(start()) }
   note(`Cold start until the first frame: ${times.sort((a, b) => a - b)[1]} ms (median of 3)`)
-  await kept(); await sleep(3000)
-  const megabytes = (process: string) => Math.round(Number(/TOTAL(?: PSS:)?\s+(\d+)/.exec(attempt(`dumpsys meminfo ${process}`))?.[1] ?? 0) / 1024)
-  /** The page is drawn in a process of the WebView, which belongs to the app but has its own name. */
-  const memory = () => {
+  await kept()
+  /**
+   * The page is drawn in a process of the WebView, which belongs to the app but has its own name. Its memory is read from outside:
+   * `dumpsys meminfo` would run inside it, where Android 14 does not allow that, and crash it.
+   */
+  const memory = (what: string) => {
     const page = /(\d+)\s+\S*webview\S*:sandboxed_process/.exec(attempt('ps -A -o PID,NAME'))?.[1]
-    return `${megabytes(id)} MB in the app${page ? ` and ${megabytes(page)} MB in the page` : ''}`
+    const app = shell(`dumpsys meminfo ${id}`), rollup = page ? attempt(`su 0 cat /proc/${page}/smaps_rollup`) : ''
+    writeFileSync(`${out}/memory-${what.toLowerCase().replaceAll(' ', '-')}.txt`, `${app}\n${rollup}`)
+    const [inApp, inPage] = [/TOTAL(?: PSS:)?\s+(\d+)/.exec(app), /^Pss:\s+(\d+)/m.exec(rollup)].map((found) => (found ? Math.round(Number(found[1]) / 1024) : undefined))
+    note(`Memory in ${what}: ${inApp} MB in the app, ${inPage === undefined ? 'unknown' : `${inPage} MB`} in the page`)
   }
-  note(`Memory in Aero: ${memory()}`)
+  const restyle = async (style: number) => { await click('Settings'); await choose('style', style); await click('Close'); shell(`am force-stop ${id}`); start(); await see(`!!${buttonNamed('World')}`); await sleep(4000) }
+  await restyle(0); memory('Modern')
+  await restyle(1); memory('Aero')
   await click('World')
   check('the world is drawn', await see(`!!document.querySelector('canvas[data-drawn=true]')`))
   await sleep(3000)
-  note(`Memory in the world: ${memory()}`)
+  memory('the world')
   screenshot('world')
   press('KEYCODE_BACK')
   check('back closes the world', await see(`!!${buttonNamed('World')}`))
@@ -336,7 +343,7 @@ finish()
 function finish() {
   const log = adb('logcat', '-d')
   writeFileSync(`${out}/logcat.txt`, log)
-  check('no crash', !new RegExp(`FATAL EXCEPTION[^]{0,300}${id}|ANR in ${id}`).test(log))
+  check('no crash', !new RegExp(`FATAL EXCEPTION[^]{0,300}${id}|ANR in ${id}|>>> ${id} <<<|Renderer process \\(\\d+\\) crash`).test(log))
   // Closing the share sheet is reported like an error, which the app expects.
   const lines = log.split('\n').filter((line) => /Capacitor/.test(line) && (/ E /.test(line) || /Sending plugin error/.test(line)))
   const errors = lines.filter((line, i) => / E /.test(line) && !/"pluginId":"Share".*cancel/i.test(lines[i - 1] ?? ''))

@@ -7,9 +7,11 @@ import { areas, levels, type Area } from '../knowledge/content.ts'
 import { levelOf, worldOf, type Achievements, type Evidence } from '../world/growth.ts'
 import { useLanguage } from './language.tsx'
 import { PlaceScreen, Section } from './PlaceScreen.tsx'
-import { worldPicture } from './scenes.ts'
+import { regionsPicture, worldPicture } from './scenes.ts'
 
 const newest = 12
+/** The file lists the regions from far to near. */
+const drawingOrder = Object.keys(regions) as Area[]
 
 export function WorldScreen({ student, dark, onClose }: { student: Student; dark: boolean; onClose: () => void }) {
   const { t } = useLanguage(), { growth } = student, { achievements, xp } = growth
@@ -25,7 +27,7 @@ export function WorldScreen({ student, dark, onClose }: { student: Student; dark
     <PlaceScreen title={t('world')} onClose={onClose}>
       <Section title={t(`stage-${stage}` as 'stage-1')} note={t('worldNote')}>
         <Landscape image={worldPicture(dark, stage)} width={1600} height={900} label={t('worldPicture', { stage: t(`stage-${stage}` as 'stage-1') })}
-          patches={areas.map((area) => ({ image: worldPicture(dark, grown[area]), ...regions[area] }))}>
+          patches={drawingOrder.filter((area) => grown[area] > 1).map((area) => { const { left, top, wide, high, at } = regions[area]; return { image: regionsPicture(dark, grown[area]), left, top, wide, high, at } })}>
           {areas.map((area) => {
             const { x, y, width, height } = regions[area]
             return (

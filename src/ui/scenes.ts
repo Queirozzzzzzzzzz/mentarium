@@ -9,5 +9,7 @@ export function sceneFor(dark: boolean, tall: boolean): { images: SceneImages; g
 }
 
 const world = import.meta.glob<string>('../assets/world/*.webp', { eager: true, import: 'default', query: '?url' })
-/** The whole world at one stage, from 1 to 6. */
+/** The landscape at one stage, from 1 to 6, without what grows in the regions. */
 export const worldPicture = (dark: boolean, stage: number): string => world[`../assets/world/${dark ? 'night' : 'day'}-${stage}.webp`]!
+/** Every region alone, at one stage, from 2 to 6. At stage 1 there is nothing to draw. */
+export const regionsPicture = (dark: boolean, stage: number): string => world[`../assets/world/${dark ? 'night' : 'day'}-${stage}-regions.webp`]!

@@ -86,12 +86,12 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [x] Each profile keeps its own language. Switching mid-session keeps the activity, the typed answer and all progress.
 - [x] Updating from the previous build preserves all progress.
 - [x] A complete session works offline.
-- [ ] The Android app passes the same session, profile and storage tests as the web app.
-- [ ] Closing the Android app from the system at any point loses at most the last moments of typing.
-- [ ] The automatic backup restores a profile after its database is deleted.
-- [ ] A profile moves from web to Android and back with nothing lost.
+- [x] The Android app passes the same session, profile and storage tests as the web app.
+- [x] Closing the Android app from the system at any point loses at most the last moments of typing.
+- [x] The automatic backup restores a profile after its database is deleted.
+- [x] A profile moves from web to Android and back with nothing lost.
 - [x] Fractions, powers, roots and negative numbers can be entered by touch, without switching keyboards.
-- [ ] Publicly deployed to GitHub Pages.
+- [x] Publicly deployed to GitHub Pages.
 - [ ] Installed successfully on Windows, Android and iOS. *Needs a person: see the [checklist](TESTING.md#checklist-for-installing-the-web-app).*
 - [x] An illustrated [user guide](guide/README.md) in both languages covers installing, profiles, daily use, backup and moving devices.
 - [ ] A non-technical person can follow it unaided. *Needs a person.*

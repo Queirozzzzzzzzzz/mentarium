@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'
-import { plots, regions, worldStages, worldView } from './world.ts'
+import { plots, regions, sheet, worldStages, worldView } from './world.ts'
 
 const args = process.argv.slice(2)
 const option = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
@@ -29,7 +29,7 @@ page.on('console', (message) => console.log(' ', message.text()))
 
 const times = ['day', 'night'] as const
 const jobs = world
-  ? times.flatMap((time) => Array.from({ length: worldStages }, (_, stage) => ({ name: `${time}-${stage + 1}`, time, ...worldView, stage })))
+  ? times.flatMap((time) => Array.from({ length: worldStages }, (_, stage) => ({ name: `${time}-${stage + 1}`, time, ...worldView, stage })).flatMap((job) => [job, ...(job.stage > 0 ? [{ ...job, name: `${job.name}-regions`, sheet, boxes: Object.values(regions) }] : [])]))
   : Object.entries(views).flatMap(([name, view]) => times.map((time) => ({ name: `${time}-${name}`, time, ...view })))
 if (world) writeFileSync(join(out, 'regions.json'), JSON.stringify(regions, null, 2) + '\n')
 for (const { name, time, ...view } of jobs) {
@@ -41,7 +41,7 @@ for (const { name, time, ...view } of jobs) {
 }
 await browser.close()
 
-interface Job { shader: string; width: number; height: number; fov: number; cam: readonly number[]; aim: readonly number[]; night: number; scale: number; samples: number; plots: number[][]; /** Only for the world. */ stage?: number }
+interface Job { shader: string; width: number; height: number; fov: number; cam: readonly number[]; aim: readonly number[]; night: number; scale: number; samples: number; plots: number[][]; /** Only for the world. */ stage?: number; /** Draws each region alone, side by side. */ boxes?: { left: number; top: number; wide: number; high: number; at: readonly [number, number] }[]; sheet?: number }
 
 async function renderInBrowser(job: Job): Promise<Record<string, string>> {
   const width = Math.round(job.width * job.scale)
@@ -69,8 +69,8 @@ async function renderInBrowser(job: Job): Promise<Record<string, string>> {
   gl.uniform3fv(u('uCam'), [...job.cam])
   gl.uniform3fv(u('uAim'), [...job.aim])
   gl.uniform1f(u('uNight'), job.night)
-  if (job.stage !== undefined) { gl.uniform1f(u('uStage'), job.stage); gl.uniform4fv(u('uPlots'), job.plots.flat()) }
-  return u('uOffset')
+  if (job.stage !== undefined) { gl.uniform1f(u('uStage'), job.stage); gl.uniform4fv(u('uPlots'), job.plots.flat()); gl.uniform1i(u('uOnly'), -1) }
+  return { offset: u('uOffset'), only: u('uOnly') }
   }
 
   const canvas = (w: number, h: number) => {
@@ -79,9 +79,26 @@ async function renderInBrowser(job: Job): Promise<Record<string, string>> {
     ctx.imageSmoothingQuality = 'high'
     return { c, ctx }
   }
+  if (job.boxes) {
+    const { offset, only } = setUp(job.shader.replace('es\n', 'es\n#define LAND_PASS\n#define WORLD\n')), all = canvas(width, Math.round(job.sheet! * job.scale)), size = job.scale * job.samples
+    for (const [i, { left, top, wide, high, at }] of job.boxes.entries()) {
+      gl.uniform1i(only, i)
+      const big = canvas(wide * size, high * size)
+      for (let y = 0; y < high * size; y += tile) for (let x = 0; x < wide * size; x += tile) {
+        gl.uniform2f(offset, left * size + x, full.h - top * size - y - tile)
+        gl.clearColor(0, 0, 0, 0)
+        gl.clear(gl.COLOR_BUFFER_BIT)
+        gl.drawArrays(gl.TRIANGLES, 0, 3)
+        big.ctx.drawImage(gl.canvas as HTMLCanvasElement, x, y)
+      }
+      all.ctx.drawImage(big.c, at[0] * job.scale, at[1] * job.scale, wide * job.scale, high * job.scale)
+      await new Promise((r) => setTimeout(r, 0))
+    }
+    return { all: all.c.toDataURL('image/webp', 0.82) }
+  }
   const layers: HTMLCanvasElement[] = []
   for (const pass of ['SKY_PASS', 'LAND_PASS']) {
-    const offset = setUp(job.shader.replace('es\n', `es\n#define ${pass}\n${job.stage === undefined ? '' : '#define WORLD\n'}`))
+    const { offset } = setUp(job.shader.replace('es\n', `es\n#define ${pass}\n${job.stage === undefined ? '' : '#define WORLD\n'}`))
     const big = canvas(full.w, full.h)
     const started = performance.now()
     for (let y = 0; y < full.h; y += tile) {

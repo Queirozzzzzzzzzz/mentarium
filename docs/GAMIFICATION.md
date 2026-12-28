@@ -50,7 +50,7 @@ One coherent landscape, grown by knowledge:
 - The world never decays or withers.
 - Its state is computed from the event log. It uses pre-rendered images, like the main scenery. No 3D engine.
 
-The same place is rendered once per stage, by day and by night: 12 images, 1.4 MB. The app draws the picture of the overall stage on one canvas, and over it the region of each area, cut from the picture of its own stage. Any combination works, and only the finished picture stays in memory. `npm run scene -- --world` renders the images and `regions.json`, which says where each area lies. The layout is in `tools/scene/world.ts`.
+The same place is rendered once per stage, by day and by night. For each stage there is a picture of the landscape without regions, and one that holds every region alone on a transparent background: 22 images, 2.4 MB. The app draws the landscape of the overall stage on one canvas, and over it each region at its own stage, from far to near. Any combination works, and only the finished picture stays in memory. `npm run scene -- --world` renders the images and `regions.json`, which says where each region lies. The layout is in `tools/scene/world.ts`.
 
 ## Never included
 
