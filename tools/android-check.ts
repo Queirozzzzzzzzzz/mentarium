@@ -28,7 +28,7 @@ const report: string[] = []
 let failures = 0
 const note = (text: string) => { report.push(text); console.log(text) }
 const check = (name: string, passed: boolean, detail: unknown = '') => {
-  if (!passed) failures++
+  if (!passed) { failures++; try { screenshot(`failure-${failures}`) } catch { /* The report matters more. */ } }
   note(`${passed ? 'ok  ' : 'FAIL'} ${name}${passed || detail === '' ? '' : `: ${JSON.stringify(detail)}`}`)
 }
 async function until<T>(read: () => T | Promise<T>, good: (value: T) => boolean, ms = 15_000): Promise<T> {
@@ -70,7 +70,9 @@ async function evaluate<T>(expression: string, ms = 10_000): Promise<T> {
 }
 const see = async (expression: string, ms?: number) => Boolean(await until(() => evaluate(expression).catch(() => false), Boolean, ms))
 const buttonNamed = (names: string) => `[...document.querySelectorAll('button')].find((button) => /^(${names})$/.test(button.textContent))`
-const click = async (names: string) => { if (!await see(`!!${buttonNamed(names)}`)) throw new Error(`No button ${names}`); await evaluate(`${buttonNamed(names)}.click()`); await sleep(500) }
+/** What the page says, to understand a failure. */
+const pageText = () => evaluate<string>('document.body.innerText').catch(String)
+const click = async (names: string) => { if (!await see(`!!${buttonNamed(names)}`)) throw new Error(`No button ${names} in: ${await pageText()}`); await evaluate(`${buttonNamed(names)}.click()`); await sleep(500) }
 const choose = async (name: string, index: number) => { await evaluate(`document.querySelectorAll('input[name=${name}]')[${index}].click()`); await sleep(300) }
 const language = async (value: string) => { await evaluate(`(() => { const select = document.querySelector('select'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(select, '${value}'); select.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(300) }
 const root = (key: string) => evaluate<string>(`document.documentElement.dataset.${key} ?? document.documentElement.${key}`)
@@ -124,6 +126,9 @@ async function edges() {
   const bottom = Math.min(height, ...bars.filter((bar) => /navigation/i.test(bar[1]!) && Number(bar[5]) > Number(bar[3])).map((bar) => Number(bar[3])))
   return { width, height, top, bottom, left: Number(view[1]), offset: Number(view[2]), scale: await evaluate<number>('devicePixelRatio') }
 }
+
+// Whatever stops the check, its report and the log are still written.
+process.on('uncaughtException', (error) => { check(String(error), false); finish() })
 
 note(`Android ${shell('getprop ro.build.version.release').trim()} (API ${shell('getprop ro.build.version.sdk').trim()})`)
 const webView = /Current WebView package[^\n]*\(([^,]+), ([\d.]+)\)/.exec(shell('dumpsys webviewupdate'))
@@ -245,7 +250,7 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   check('settings survive a forced stop', await kept())
   const known = await eventCount()
   adb('install', '-r', apk); start()
-  check('settings and progress survive an app update', await kept() && await eventCount() === known)
+  check('settings and progress survive an app update', await kept() && await eventCount() === known, await pageText())
 
   if (files) {
     const problems = await evaluate<string[]>(readFileSync(`${files}/storage.js`, 'utf8'), 120_000)
@@ -311,11 +316,17 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   }
 }
 
-const log = adb('logcat', '-d')
-writeFileSync(`${out}/logcat.txt`, log)
-check('no crash', !new RegExp(`FATAL EXCEPTION[^]{0,300}${id}|ANR in ${id}`).test(log))
-const errors = log.split('\n').filter((line) => /Capacitor.*(Console|Error)/.test(line) && / E /.test(line))
-check('no error in the app log', errors.length === 0, errors.slice(0, 5))
-note(failures ? `${failures} failed` : 'All passed')
-writeFileSync(`${out}/report.txt`, report.join('\n') + '\n')
-process.exitCode = failures ? 1 : 0
+finish()
+
+function finish() {
+  const log = adb('logcat', '-d')
+  writeFileSync(`${out}/logcat.txt`, log)
+  check('no crash', !new RegExp(`FATAL EXCEPTION[^]{0,300}${id}|ANR in ${id}`).test(log))
+  // Closing the share sheet is reported like an error, which the app expects.
+  const lines = log.split('\n').filter((line) => /Capacitor/.test(line) && (/ E /.test(line) || /Sending plugin error/.test(line)))
+  const errors = lines.filter((line, i) => / E /.test(line) && !/"pluginId":"Share".*cancel/i.test(lines[i - 1] ?? ''))
+  check('no error in the app log', errors.length === 0, errors.slice(0, 5))
+  note(failures ? `${failures} failed` : 'All passed')
+  writeFileSync(`${out}/report.txt`, report.join('\n') + '\n')
+  process.exitCode = failures ? 1 : 0
+}
