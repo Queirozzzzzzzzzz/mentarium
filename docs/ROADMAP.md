@@ -108,7 +108,7 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 - [x] 1,000 repeated easy answers earn 0 XP.
 - [x] Session plans are identical with gamification on and off.
 - [x] The world is identical after export and import.
-- [ ] The world meets the memory target on Android.
+- [ ] The world meets the memory target on Android. Met on the Android 14 emulator, not on Android 17: see [the measurements](ARCHITECTURE.md#performance-targets). *Needs a real phone to decide.*
 
 ## Phase 7: ENEM content, essays and simulations
 

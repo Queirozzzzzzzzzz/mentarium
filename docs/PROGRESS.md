@@ -8,6 +8,7 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 - **Next:** Phase 7, which needs the owner's go-ahead. Do not start it without one.
 - **Waiting for a person:** the [phone checklist](TESTING.md#checklist-for-a-real-phone), the [installation checklist](TESTING.md#checklist-for-installing-the-web-app) on Windows, Android and iOS, and the [content review](#for-human-review). The 25 seed concepts are `cross_checked` by AI only.
 - **Two of the engine's initial targets are improved but still not met in simulation:** time spent on known material, and beating random choice for students already at ENEM level. See [the results](TESTING.md#simulated-students).
+- **Memory:** within the 200 MB target on the Android 14 emulator, above it on Android 17 (up to 226 MB). See [the measurements](ARCHITECTURE.md#performance-targets). Measure on the real phone before changing anything.
 
 ## What exists
 

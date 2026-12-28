@@ -138,14 +138,16 @@ Provisional, on a device with Android 10 and 4 GB of RAM. Revised after the firs
 | Response to a tap | Under 100 ms |
 | Choosing the next activity | Under 100 ms |
 
-First measurements, on 2026-12-27, with the two sample activities:
+Measured after Phase 6, on 2026-12-27, by CI on emulators:
 
-| Measure | Result | Note |
-|---|---|---|
-| Web app | 1.3 MB | Everything needed offline |
-| Debug APK | 12.2 MB | Not shrunk. A release build should be smaller |
-| Memory in Aero | 85–128 MB | App process only, without the WebView's separate process |
-| Cold start | 0.8–2.6 s | Until the first frame, not until the home screen is usable |
+| Measure | Android 14, WebView 113 | Android 17, WebView 145 | Note |
+|---|---|---|---|
+| Memory in Modern | 87 + 57 = 144 MB | 116 + 90 = 206 MB | The app's process plus the page's |
+| Memory in Aero | 86 + 57 = 143 MB | 117 + 101 = 218 MB | |
+| Memory in the world | 86 + 63 = 149 MB | 117 + 109 = 226 MB | |
+| Cold start | 1.5 s | 1.2 s | Until the first frame, not until the home screen is usable |
+
+**The memory target is met on Android 14 but not on Android 17.** There, about 70 MB of the page's memory is files mapped by the WebView, mostly its own code. The world adds only 8 MB to Aero. Emulators draw without a graphics chip and report no graphics memory, so a phone may use more. Everything needed offline takes 4.8 MB, of which the world is 2.4 MB. The debug APK has 15.6 MB. It is not shrunk, so a release build should be smaller.
 
 Choosing the next activity, on 2026-12-27, with one simulated year of study (10,820 events, 2.4 MB, 300 concepts):
 
@@ -153,8 +155,8 @@ Choosing the next activity, on 2026-12-27, with one simulated year of study (10,
 |---|---|---|
 | Computer (Node) | 0.6 ms | 1.3 ms |
 | Computer (Chromium, slowed six times) | 4 ms | 33 ms |
-| Android 14 emulator, WebView 113 | 1.2 ms | 2.1 ms |
-| Android 17 emulator, WebView 145 | 0.9 ms | 2.5 ms |
+| Android 14 emulator, WebView 113 | 1.5 ms | 3.4 ms |
+| Android 17 emulator, WebView 145 | 0.3 ms | 1.3 ms |
 
 The Android figures come from emulators on a server, so they only reveal large changes. **Nothing has been measured on a real phone.**
 
