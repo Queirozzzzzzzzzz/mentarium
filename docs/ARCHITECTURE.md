@@ -217,7 +217,7 @@ Planned parts with the same potential:
 | Content compiler and translation checks | Yes | Yes |
 | XP rules and world | Yes | Yes |
 
-In `src/ui`, `StudyScreen` is the frame of an activity and `answers.tsx` holds the ways of answering. History, progress and gamification follow the same rule when built.
+In `src/ui`, `StudyScreen` is the frame of an activity and `answers.tsx` holds the ways of answering. `PlaceScreen` is the frame of History, Progress and World. Their numbers come from `src/progress` and `src/world`, never from the screen.
 
 ## Event log
 

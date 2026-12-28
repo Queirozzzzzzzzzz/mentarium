@@ -5,14 +5,15 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 ## Now
 
 - **Phase 4 is built**: daily sessions chosen by the engine, student profiles, copies, automatic backups on Android, and a public web app at <https://queirozzzzzzzzzz.github.io/mentarium/>.
-- **Next:** Phases 5 and 6, approved by the owner on 2026-12-27. Phase 7 needs a new go-ahead.
+- **Phase 5 is built**: a neutral calendar, a knowledge map with the six states, and measured, estimated and official information kept apart.
+- **Next:** Phase 6, approved by the owner on 2026-12-27. Phase 7 needs a new go-ahead.
 - **Waiting for a person:** the [phone checklist](TESTING.md#checklist-for-a-real-phone), the [installation checklist](TESTING.md#checklist-for-installing-the-web-app) on Windows, Android and iOS, and the [content review](#for-human-review). The 25 seed concepts are `cross_checked` by AI only.
 - **Two of the engine's initial targets are improved but still not met in simulation:** time spent on known material, and beating random choice for students already at ENEM level. See [the results](TESTING.md#simulated-students).
 
 ## What exists
 
 - `src/study` runs a session on top of the engine, `src/app` opens profiles and joins them with storage, and `src/ui` shows it. Start reading at `src/main.tsx`.
-- History, Progress and World open a "still being built" message.
+- `src/progress` computes History and Progress from the log. World still opens a "still being built" message.
 - An Android debug APK, built by CI and checked on emulators. See [how to install it](TESTING.md#installing-a-test-build).
 - No published question uses several steps yet. The app supports them, tested with an invented one.
 

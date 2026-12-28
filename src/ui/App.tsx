@@ -1,13 +1,15 @@
-import { useEffect, useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import type { Profiles } from '../app/profiles.ts'
 import type { Student } from '../app/student.ts'
 import { Button, Dialog, Scene } from '../design/index.ts'
 import { detectLocale, formatDate, isLocale } from '../i18n/index.ts'
 import { defaultPreferences, type Preferences } from '../persistence/preferences.ts'
 import { keepStorage, matchSystemBars } from '../platform/index.ts'
+import { HistoryScreen } from './HistoryScreen.tsx'
 import { HomeScreen, type Place } from './HomeScreen.tsx'
 import { LanguageProvider, useLanguage } from './language.tsx'
 import { ProfilesScreen } from './ProfilesScreen.tsx'
+import { ProgressScreen } from './ProgressScreen.tsx'
 import { Rescue } from './Rescue.tsx'
 import { sceneFor } from './scenes.ts'
 import { SettingsDialog } from './SettingsDialog.tsx'
@@ -26,6 +28,8 @@ export function App({ profiles, temporary }: { profiles: Profiles; temporary: bo
   useStore(student ?? nobody)
   const preferences = student?.preferences ?? defaultPreferences
   const { layer, open, close } = useLayer<Place | 'study'>()
+  /** What a place shows stays still while it is open. */
+  const [openedAt, setOpenedAt] = useState(Date.now)
   const locale = isLocale(preferences.locale) ? preferences.locale : detectLocale(navigator.languages)
   const scene = useAppearance(preferences, locale)
 
@@ -42,12 +46,14 @@ export function App({ profiles, temporary }: { profiles: Profiles; temporary: bo
       {scene && <Scene images={scene.images} calm={layer === 'study'} />}
       <Rescue>
         {screen.at !== 'home' ? <ProfilesScreen profiles={profiles} screen={screen} />
-          : layer !== 'study' ? <HomeScreen student={screen.student} named={profiles.list.length > 1} onStart={() => { keepStorage(); open('study') }} onOpen={open} />
+          : layer === 'history' ? <HistoryScreen student={screen.student} now={openedAt} onClose={() => { close() }} />
+            : layer === 'progress' ? <ProgressScreen student={screen.student} now={openedAt} onClose={() => { close() }} />
+                    : layer !== 'study' ? <HomeScreen student={screen.student} named={profiles.list.length > 1} onStart={() => { keepStorage(); open('study') }} onOpen={(place) => { setOpenedAt(Date.now()); open(place) }} />
             : screen.student.ended ? <SummaryScreen student={screen.student} end={screen.student.ended} onClose={() => { close() }} />
               : <StudyScreen student={screen.student} onPause={() => { close() }} />}
         {layer !== 'study' && <Notices profiles={profiles} student={student} temporary={temporary} />}
         {student && layer === 'settings' && <SettingsDialog key={student.profile.id} profiles={profiles} student={student} onClose={() => { close() }} onLeave={close} />}
-        {layer !== null && layer !== 'study' && layer !== 'settings' && <ComingSoon place={layer} onClose={() => { close() }} />}
+        {layer === 'world' && <ComingSoon place={layer} onClose={() => { close() }} />}
       </Rescue>
     </LanguageProvider>
   )

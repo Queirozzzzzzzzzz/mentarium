@@ -4,7 +4,8 @@
  */
 import { mkdirSync } from 'node:fs'
 import { chromium, type Page } from '@playwright/test'
-import { button, enter, openWith, prefer, sessionAt, words } from '../tests/e2e/helpers.ts'
+import { button, contentIndex, enter, openWith, prefer, sessionAt, words } from '../tests/e2e/helpers.ts'
+import { longHistory } from '../tests/shared/history.ts'
 
 const [out = 'screenshots', only = ''] = process.argv.slice(2)
 const base = process.env['BASE_URL'] ?? 'http://localhost:4173/mentarium/'
@@ -38,6 +39,18 @@ const jobs = (['pt-BR', 'en-US'] as const).flatMap((locale) => Object.entries(si
   })
   await visit(['choice'], { concept: 'his.brasil.vargas', item: 'clt-excluidos', kind: 'probe', why: 'first-check' }, async (page, shot) => { await button(page, w.resume).click(); await enter(page, locale); await shot('choice') })
   await visit(['lesson'], { concept: 'mat.contagem', kind: 'explanation', part: 'preciso', why: 'explain' }, async (page, shot) => { await button(page, w.resume).click(); await page.locator('.katex').first().waitFor(); await shot('lesson') })
+  await visit(['history', 'progress', 'map'], undefined, async (page, shot) => {
+    const now = Date.now(), { events, topics } = longHistory(await contentIndex(page), now - 3_600_000, -new Date(now).getTimezoneOffset())
+    await openWith(page, events)
+    await button(page, w.history).click()
+    await shot('history')
+    await page.goBack()
+    await button(page, w.progress).click()
+    await shot('progress')
+    await page.locator(`[data-concept="${topics.mastered}"]`).click()
+    await page.locator(`[data-concept="${topics.mastered}"]`).scrollIntoViewIfNeeded()
+    await shot('map')
+  })
 }))))
 // A few at a time: each one draws large pictures.
 const queue = [...jobs]

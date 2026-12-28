@@ -11,7 +11,8 @@ O Mentarium é gratuito. Não precisa de conta e, depois da primeira visita, fun
 5. [Continuar em outro aparelho](#5-continuar-em-outro-aparelho)
 6. [Vários estudantes no mesmo aparelho](#6-vários-estudantes-no-mesmo-aparelho)
 7. [Mudar o idioma e o visual](#7-mudar-o-idioma-e-o-visual)
-8. [Se algo der errado](#8-se-algo-der-errado)
+8. [Ver como está indo](#8-ver-como-está-indo)
+9. [Se algo der errado](#9-se-algo-der-errado)
 
 ## 1. Instalar
 
@@ -102,7 +103,18 @@ Em **Configurações**:
 
 <img src="../screenshots/aero-mobile-settings-day-pt-BR.jpg" width="280" alt="Configurações, com idioma, estilo visual e aparência">
 
-## 8. Se algo der errado
+## 8. Ver como está indo
+
+Na primeira tela:
+
+- **Histórico** mostra os dias em que você estudou e o que fez em cada um. Dias sem estudo não custam nada.
+- **Progresso** mostra cada assunto e o que o Mentarium acredita que você sabe sobre ele. Escolha um assunto para ver por quê.
+
+<img src="../screenshots/modern-mobile-history-day-pt-BR.jpg" width="280" alt="Histórico, com o calendário do mês"> <img src="../screenshots/modern-mobile-progress-day-pt-BR.jpg" width="280" alt="Progresso, com os assuntos por matéria">
+
+O que é **medido** vem direto das suas respostas. Uma **estimativa** pode errar e melhora conforme você responde mais. Nada aqui é uma nota oficial.
+
+## 9. Se algo der errado
 
 | O que aparece | O que fazer |
 |---|---|

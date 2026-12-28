@@ -91,6 +91,8 @@ Open Sans, a humanist sans serif that suits both styles, bundled under the SIL O
 - **Home:** one central card with the topic, estimated duration, progress and main button. Four small places to go: Histórico, Progresso, Mundo, Configurações. Language and visual style are chosen in settings.
 - **Study:** one activity at a time, with nothing competing for attention. In Aero, the same place, softened and still.
 - **Summary, history, progress, world:** the same materials as home and study.
+- **Kinds of numbers:** every section of Progress carries a label with its own border and colour: measured (solid), estimate (dashed), indicator (dotted) and official (thick). The words alone are enough to tell them apart.
+- **Mastery states** each have an icon with its own shape, never only a colour.
 
 ## Motion and sound
 

@@ -11,7 +11,8 @@ Mentarium is free. It needs no account, and after the first visit it works witho
 5. [Continue on another device](#5-continue-on-another-device)
 6. [Several students on one device](#6-several-students-on-one-device)
 7. [Change language and look](#7-change-language-and-look)
-8. [If something goes wrong](#8-if-something-goes-wrong)
+8. [See how it is going](#8-see-how-it-is-going)
+9. [If something goes wrong](#9-if-something-goes-wrong)
 
 ## 1. Install
 
@@ -102,7 +103,18 @@ In **Settings**:
 
 <img src="../screenshots/aero-mobile-settings-day-en-US.jpg" width="280" alt="Settings, with language, visual style and appearance">
 
-## 8. If something goes wrong
+## 8. See how it is going
+
+From the first screen:
+
+- **History** shows the days you studied, and what you did on each. Days without study have no cost.
+- **Progress** shows each topic and what Mentarium believes you know about it. Choose a topic to see why.
+
+<img src="../screenshots/modern-mobile-history-day-en-US.jpg" width="280" alt="History, with a calendar of the month"> <img src="../screenshots/modern-mobile-progress-day-en-US.jpg" width="280" alt="Progress, with topics by subject">
+
+What is **measured** comes straight from your answers. An **estimate** can be wrong, and improves as you answer more. Nothing here is an official score.
+
+## 9. If something goes wrong
 
 | What you see | What to do |
 |---|---|

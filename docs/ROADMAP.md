@@ -98,10 +98,10 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 
 ## Phase 5: History and progress
 
-- [ ] The calendar shows completed, partial and missed days, neutrally.
-- [ ] Every displayed number matches a replay of the log.
-- [ ] Knowledge map shows all six mastery states, and works by touch at 360 px.
-- [ ] Measured performance, estimated mastery, estimated retention, readiness and official scores are visibly distinct.
+- [x] The calendar shows completed, partial and missed days, neutrally.
+- [x] Every displayed number matches a replay of the log.
+- [x] Knowledge map shows all six mastery states, and works by touch at 360 px.
+- [x] Measured performance, estimated mastery, estimated retention, readiness and official scores are visibly distinct.
 
 ## Phase 6: Gamification and world
 
