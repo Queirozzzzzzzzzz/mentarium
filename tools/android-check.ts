@@ -138,6 +138,8 @@ note(`APK ${(statSync(apk).size / 1e6).toFixed(2)} MB`)
 attempt(`pm uninstall ${id}`)
 attempt('settings put secure show_ime_with_hard_keyboard 1')
 attempt('settings put system accelerometer_rotation 0')
+// Android 17 images draw so slowly without a graphics card that the system closes apps that wait for a frame. Fewer pixels, with the same layout, avoid that.
+if (Number.parseInt(shell('getprop ro.build.version.sdk')) >= 37) { shell('wm size 540x1200'); shell('wm density 210') }
 // Slow emulators report that other apps, such as the launcher, stopped responding. Those windows would take our taps.
 attempt('settings put global hide_error_dialogs 1')
 attempt('am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS')
