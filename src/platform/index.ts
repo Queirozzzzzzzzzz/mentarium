@@ -1,7 +1,10 @@
 /** Everything that differs between the web app and the Android app. The web build contains no native code. */
-export { holdAlone } from './lock.ts'
+import { holdAlone as hold } from './lock.ts'
 
 const native = import.meta.env.MODE === 'android' ? import('./android.ts') : null
+
+/** See `lock.ts`. The Android app has one window. When the system replaces its page, the old one can live a moment longer, and must not keep the student out. */
+export const holdAlone: typeof hold = (name, take, lost) => hold(name, take || native !== null, lost)
 
 export function connectPlatform(): void {
   void native?.then((android) => { android.handleBackButton() })
