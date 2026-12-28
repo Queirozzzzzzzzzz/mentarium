@@ -7,6 +7,7 @@ import { day, minute } from '../../../src/core/time.ts'
 import { buildGraph } from '../../../src/knowledge/graph.ts'
 import { createMemoryLibrary } from '../../../src/persistence/memory.ts'
 import { NewerDataError } from '../../../src/persistence/store.ts'
+import { worldOf } from '../../../src/world/growth.ts'
 import { all, concept, start } from '../engine/fixture.ts'
 
 const concepts = ['a', 'b', 'c'].map((id) => concept(id, 'matematica', all))
@@ -164,6 +165,25 @@ describe('moving a profile', () => {
     now += day
     await studySome(studentOf(it), 2)
     expect(studentOf(it).study.events.slice(length).filter(({ id }) => later.includes(id))).toEqual([])
+  })
+
+  test('the world is the same on the other device, even what a later engine would no longer grant', async () => {
+    const web = device(), phone = device()
+    await web.start('Ana'); await phone.start('Other')
+    for (let i = 0; i < 6; i++) { await studySome(studentOf(web)); now += day }
+    const { growth } = studentOf(web)
+    expect(growth.xp).toBeGreaterThan(0)
+    expect(worldOf(growth.achievements).stage).toBeGreaterThan(1)
+    await move(web, phone)
+    expect(studentOf(phone).growth).toEqual(growth)
+
+    // As if an earlier version had granted something that this one does not.
+    const file = web.readFile((await web.exportFile(studentOf(web))).text)
+    if ('problem' in file) throw new Error(file.problem)
+    const earlier = { at: start, concept: 'a', level: 1 }
+    await phone.importFile({ ...file, settings: { ...file.settings, 'achievement:region-fisica-3': { value: earlier, at: start }, 'achievement:stage-6': { value: 'damaged', at: start } } })
+    await move(phone, web)
+    expect(studentOf(web).growth).toEqual({ ...growth, achievements: { ...growth.achievements, 'region-fisica-3': earlier } })
   })
 
   test('a file that cannot be used says why and changes nothing', async () => {

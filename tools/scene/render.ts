@@ -1,18 +1,20 @@
 /**
- * Renders the landscape to static images in src/assets/scene.
- * Usage: node tools/scene/render.ts [--draft] [--only day-wide,...] [--out dir]
+ * Renders the landscape to static images in src/assets/scene, or with `--world` the world that grows with the student to src/assets/world.
+ * Usage: node tools/scene/render.ts [--world] [--draft] [--only day-wide,...] [--out dir]
  * Uses an installed Chrome with Vulkan (the Direct3D shader compiler takes
  * minutes on this shader), and small tiles so the GPU stays responsive.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { chromium } from '@playwright/test'
+import { plots, regions, worldStages, worldView } from './world.ts'
 
 const args = process.argv.slice(2)
 const option = (name: string) => (args.includes(name) ? args[args.indexOf(name) + 1] : undefined)
 const draft = args.includes('--draft')
 const only = option('--only')?.split(',')
-const out = option('--out') ?? join(import.meta.dirname, '../../src/assets/scene')
+const world = args.includes('--world')
+const out = option('--out') ?? join(import.meta.dirname, '../../src/assets', world ? 'world' : 'scene')
 
 const views = {
   wide: { width: 1920, height: 1080, fov: 1.75, cam: [0, 4.3, -6], aim: [0, 5.6, 30] },
@@ -25,22 +27,21 @@ const browser = await chromium.launch({ channel: 'chrome', args: ['--use-angle=v
 const page = await browser.newPage()
 page.on('console', (message) => console.log(' ', message.text()))
 
-for (const [viewName, view] of Object.entries(views)) {
-  for (const time of ['day', 'night']) {
-    const name = `${time}-${viewName}`
-    if (only && !only.includes(name)) continue
-    const started = Date.now()
-    const images = await page.evaluate(renderInBrowser, { shader, ...view, night: time === 'night' ? 1 : 0, scale: draft ? 0.5 : 1, samples: draft ? 1 : 2 })
-    for (const [layer, data] of Object.entries(images)) {
-      const file = join(out, `${name}-${layer}.webp`)
-      writeFileSync(file, Buffer.from(data.split(',')[1]!, 'base64'))
-    }
-    console.log(name, `${((Date.now() - started) / 1000).toFixed(1)}s`)
-  }
+const times = ['day', 'night'] as const
+const jobs = world
+  ? times.flatMap((time) => Array.from({ length: worldStages }, (_, stage) => ({ name: `${time}-${stage + 1}`, time, ...worldView, stage })))
+  : Object.entries(views).flatMap(([name, view]) => times.map((time) => ({ name: `${time}-${name}`, time, ...view })))
+if (world) writeFileSync(join(out, 'regions.json'), JSON.stringify(regions, null, 2) + '\n')
+for (const { name, time, ...view } of jobs) {
+  if (only && !only.includes(name)) continue
+  const started = Date.now()
+  const images = await page.evaluate(renderInBrowser, { shader, plots: Object.values(plots).map(([x, z, building], i) => [x, z, building, i * 1.7]), ...view, night: time === 'night' ? 1 : 0, scale: draft ? 0.5 : 1, samples: draft ? 1 : 2 })
+  for (const [layer, data] of Object.entries(images)) writeFileSync(join(out, `${name}${world ? '' : `-${layer}`}.webp`), Buffer.from(data.split(',')[1]!, 'base64'))
+  console.log(name, `${((Date.now() - started) / 1000).toFixed(1)}s`)
 }
 await browser.close()
 
-interface Job { shader: string; width: number; height: number; fov: number; cam: readonly number[]; aim: readonly number[]; night: number; scale: number; samples: number }
+interface Job { shader: string; width: number; height: number; fov: number; cam: readonly number[]; aim: readonly number[]; night: number; scale: number; samples: number; plots: number[][]; /** Only for the world. */ stage?: number }
 
 async function renderInBrowser(job: Job): Promise<Record<string, string>> {
   const width = Math.round(job.width * job.scale)
@@ -68,6 +69,7 @@ async function renderInBrowser(job: Job): Promise<Record<string, string>> {
   gl.uniform3fv(u('uCam'), [...job.cam])
   gl.uniform3fv(u('uAim'), [...job.aim])
   gl.uniform1f(u('uNight'), job.night)
+  if (job.stage !== undefined) { gl.uniform1f(u('uStage'), job.stage); gl.uniform4fv(u('uPlots'), job.plots.flat()) }
   return u('uOffset')
   }
 
@@ -79,7 +81,7 @@ async function renderInBrowser(job: Job): Promise<Record<string, string>> {
   }
   const layers: HTMLCanvasElement[] = []
   for (const pass of ['SKY_PASS', 'LAND_PASS']) {
-    const offset = setUp(job.shader.replace('es\n', `es\n#define ${pass}\n`))
+    const offset = setUp(job.shader.replace('es\n', `es\n#define ${pass}\n${job.stage === undefined ? '' : '#define WORLD\n'}`))
     const big = canvas(full.w, full.h)
     const started = performance.now()
     for (let y = 0; y < full.h; y += tile) {
@@ -96,6 +98,11 @@ async function renderInBrowser(job: Job): Promise<Record<string, string>> {
     const small = canvas(width, height)
     small.ctx.drawImage(big.c, 0, 0, width, height)
     layers.push(small.c)
+  }
+  if (job.stage !== undefined) {
+    const whole = canvas(width, height)
+    for (const layer of layers) whole.ctx.drawImage(layer, 0, 0)
+    return { all: whole.c.toDataURL('image/webp', 0.82) }
   }
   // A tiny composite, blurred by upscaling, is the glass background.
   const blur = canvas(Math.round(width / 20), Math.round(height / 20))

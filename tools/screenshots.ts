@@ -39,7 +39,7 @@ const jobs = (['pt-BR', 'en-US'] as const).flatMap((locale) => Object.entries(si
   })
   await visit(['choice'], { concept: 'his.brasil.vargas', item: 'clt-excluidos', kind: 'probe', why: 'first-check' }, async (page, shot) => { await button(page, w.resume).click(); await enter(page, locale); await shot('choice') })
   await visit(['lesson'], { concept: 'mat.contagem', kind: 'explanation', part: 'preciso', why: 'explain' }, async (page, shot) => { await button(page, w.resume).click(); await page.locator('.katex').first().waitFor(); await shot('lesson') })
-  await visit(['history', 'progress', 'map'], undefined, async (page, shot) => {
+  await visit(['history', 'progress', 'map', 'world', 'region'], undefined, async (page, shot) => {
     const now = Date.now(), { events, topics } = longHistory(await contentIndex(page), now - 3_600_000, -new Date(now).getTimezoneOffset())
     await openWith(page, events)
     await button(page, w.history).click()
@@ -50,6 +50,12 @@ const jobs = (['pt-BR', 'en-US'] as const).flatMap((locale) => Object.entries(si
     await page.locator(`[data-concept="${topics.mastered}"]`).click()
     await page.locator(`[data-concept="${topics.mastered}"]`).scrollIntoViewIfNeeded()
     await shot('map')
+    await page.goBack()
+    await button(page, w.world).click()
+    await page.locator('canvas[data-drawn=true]').waitFor()
+    await shot('world')
+    await page.locator('[data-region=matematica]').click()
+    await shot('region')
   })
 }))))
 // A few at a time: each one draws large pictures.

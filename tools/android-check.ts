@@ -308,7 +308,20 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   for (let i = 0; i < 3; i++) { shell(`am force-stop ${id}`); await sleep(1000); times.push(start()) }
   note(`Cold start until the first frame: ${times.sort((a, b) => a - b)[1]} ms (median of 3)`)
   await kept(); await sleep(3000)
-  note(`Memory in Aero: ${Math.round(Number(/TOTAL(?: PSS:)?\s+(\d+)/.exec(shell(`dumpsys meminfo ${id}`))?.[1]) / 1024)} MB, app process only`)
+  const megabytes = (process: string) => Math.round(Number(/TOTAL(?: PSS:)?\s+(\d+)/.exec(attempt(`dumpsys meminfo ${process}`))?.[1] ?? 0) / 1024)
+  /** The page is drawn in a process of the WebView, which belongs to the app but has its own name. */
+  const memory = () => {
+    const page = /(\d+)\s+\S*webview\S*:sandboxed_process/.exec(attempt('ps -A -o PID,NAME'))?.[1]
+    return `${megabytes(id)} MB in the app${page ? ` and ${megabytes(page)} MB in the page` : ''}`
+  }
+  note(`Memory in Aero: ${memory()}`)
+  await click('World')
+  check('the world is drawn', await see(`!!document.querySelector('canvas[data-drawn=true]')`))
+  await sleep(3000)
+  note(`Memory in the world: ${memory()}`)
+  screenshot('world')
+  press('KEYCODE_BACK')
+  check('back closes the world', await see(`!!${buttonNamed('World')}`))
 
   if (files) {
     const { expected, ...engine } = await evaluate<Timing & { expected: number }>(readFileSync(`${files}/benchmark.js`, 'utf8'), 240_000)

@@ -99,7 +99,7 @@ Em **Configurações**:
 
 - **Idioma:** português ou inglês. Você pode mudar a qualquer momento, até no meio de uma questão. Seu progresso continua o mesmo.
 - **Estilo visual:** Moderno, ou Frutiger Aero, com uma paisagem.
-- **Claro e escuro** e **Movimento suave**.
+- **Claro e escuro**, **Movimento suave** e **Mundo e XP**.
 
 <img src="../screenshots/aero-mobile-settings-day-pt-BR.jpg" width="280" alt="Configurações, com idioma, estilo visual e aparência">
 
@@ -111,6 +111,10 @@ Na primeira tela:
 - **Progresso** mostra cada assunto e o que o Mentarium acredita que você sabe sobre ele. Escolha um assunto para ver por quê.
 
 <img src="../screenshots/modern-mobile-history-day-pt-BR.jpg" width="280" alt="Histórico, com o calendário do mês"> <img src="../screenshots/modern-mobile-progress-day-pt-BR.jpg" width="280" alt="Progresso, com os assuntos por matéria">
+
+- **Mundo** mostra uma paisagem que cresce com o que você domina. Cada área tem sua região: escolha uma para ver o que a fez crescer. Nada murcha, e repetir questões fáceis não a faz crescer. Se preferir estudar sem ele, desligue **Mundo e XP** em **Configurações**.
+
+<img src="../screenshots/aero-mobile-world-day-pt-BR.jpg" width="280" alt="Mundo, com uma paisagem dividida em áreas">
 
 O que é **medido** vem direto das suas respostas. Uma **estimativa** pode errar e melhora conforme você responde mais. Nada aqui é uma nota oficial.
 

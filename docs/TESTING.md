@@ -120,7 +120,7 @@ Simulations validate the logic, not the teaching. Only real delayed-recall data 
 | Persistence, recovery, migrations, profiles, updates, offline | Unit, property, end-to-end |
 | Answer validation and curriculum integrity | Content validators |
 | Progress accuracy | Unit, and end-to-end: the screen is compared with a replay of the stored log |
-| XP integrity, world persistence | Property |
+| XP integrity, world persistence | Property, and end-to-end: the picture is compared before and after moving to another device |
 | Translation completeness | Type checking, content validators |
 | Language detection, number entry and switching | Unit, end-to-end in both languages |
 | Responsive design and accessibility | End-to-end, axe |

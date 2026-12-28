@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useState } from 'react'
 import type { Profiles } from '../app/profiles.ts'
 import type { Student } from '../app/student.ts'
-import { Button, Dialog, Scene } from '../design/index.ts'
+import { Button, Scene } from '../design/index.ts'
 import { detectLocale, formatDate, isLocale } from '../i18n/index.ts'
 import { defaultPreferences, type Preferences } from '../persistence/preferences.ts'
 import { keepStorage, matchSystemBars } from '../platform/index.ts'
@@ -18,6 +18,7 @@ import { SummaryScreen } from './SummaryScreen.tsx'
 import { useLayer } from './useLayer.ts'
 import { useMediaQuery } from './useMediaQuery.ts'
 import { useStore } from './useStore.ts'
+import { WorldScreen } from './WorldScreen.tsx'
 
 const nobody = { subscribe: () => () => {}, version: 0 }
 
@@ -31,7 +32,7 @@ export function App({ profiles, temporary }: { profiles: Profiles; temporary: bo
   /** What a place shows stays still while it is open. */
   const [openedAt, setOpenedAt] = useState(Date.now)
   const locale = isLocale(preferences.locale) ? preferences.locale : detectLocale(navigator.languages)
-  const scene = useAppearance(preferences, locale)
+  const { scene, dark } = useAppearance(preferences, locale)
 
   // The back button can also close the study screen, so pausing follows the layer and not a button.
   const studying = layer === 'study' ? student : undefined
@@ -48,12 +49,12 @@ export function App({ profiles, temporary }: { profiles: Profiles; temporary: bo
         {screen.at !== 'home' ? <ProfilesScreen profiles={profiles} screen={screen} />
           : layer === 'history' ? <HistoryScreen student={screen.student} now={openedAt} onClose={() => { close() }} />
             : layer === 'progress' ? <ProgressScreen student={screen.student} now={openedAt} onClose={() => { close() }} />
-                    : layer !== 'study' ? <HomeScreen student={screen.student} named={profiles.list.length > 1} onStart={() => { keepStorage(); open('study') }} onOpen={(place) => { setOpenedAt(Date.now()); open(place) }} />
-            : screen.student.ended ? <SummaryScreen student={screen.student} end={screen.student.ended} onClose={() => { close() }} />
-              : <StudyScreen student={screen.student} onPause={() => { close() }} />}
+              : layer === 'world' && preferences.world ? <WorldScreen student={screen.student} dark={dark} onClose={() => { close() }} />
+                : layer !== 'study' ? <HomeScreen student={screen.student} named={profiles.list.length > 1} onStart={() => { keepStorage(); open('study') }} onOpen={(place) => { setOpenedAt(Date.now()); open(place) }} />
+                  : screen.student.ended ? <SummaryScreen student={screen.student} end={screen.student.ended} onClose={() => { close() }} />
+                    : <StudyScreen student={screen.student} onPause={() => { close() }} />}
         {layer !== 'study' && <Notices profiles={profiles} student={student} temporary={temporary} />}
         {student && layer === 'settings' && <SettingsDialog key={student.profile.id} profiles={profiles} student={student} onClose={() => { close() }} onLeave={close} />}
-        {layer === 'world' && <ComingSoon place={layer} onClose={() => { close() }} />}
       </Rescue>
     </LanguageProvider>
   )
@@ -79,7 +80,7 @@ function useAppearance(preferences: Preferences, locale: string) {
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--background').trim())
     matchSystemBars(dark)
   }, [locale, preferences.style, dark, preferences.animations, reducedMotion, glass])
-  return scene
+  return { scene, dark }
 }
 
 function Notices({ profiles, student, temporary }: { profiles: Profiles; student: Student | undefined; temporary: boolean }) {
@@ -97,9 +98,4 @@ function Notices({ profiles, student, temporary }: { profiles: Profiles; student
       )}
     </div>
   )
-}
-
-function ComingSoon({ place, onClose }: { place: Place; onClose: () => void }) {
-  const { t } = useLanguage()
-  return <Dialog title={t(place)} closeLabel={t('close')} onClose={onClose}><p>{t('comingSoon')}</p></Dialog>
 }

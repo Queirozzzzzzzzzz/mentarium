@@ -92,6 +92,7 @@ Open Sans, a humanist sans serif that suits both styles, bundled under the SIL O
 - **Study:** one activity at a time, with nothing competing for attention. In Aero, the same place, softened and still.
 - **Summary, history, progress, world:** the same materials as home and study.
 - **Kinds of numbers:** every section of Progress carries a label with its own border and colour: measured (solid), estimate (dashed), indicator (dotted) and official (thick). The words alone are enough to tell them apart.
+- **World:** a picture in a frame, in both styles, with the name of each area on it. On phones it scrolls sideways and starts in the middle.
 - **Mastery states** each have an icon with its own shape, never only a colour.
 
 ## Motion and sound

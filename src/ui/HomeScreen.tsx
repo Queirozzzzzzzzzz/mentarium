@@ -32,7 +32,7 @@ export function HomeScreen({ student, named, onStart, onOpen }: { student: Stude
         </Panel>
       </main>
       <nav className="home__nav" aria-label={t('navigation')}>
-        {places.map(([place, icon]) => <NavButton key={place} icon={icon} label={t(place)} onClick={() => { onOpen(place) }} />)}
+        {places.filter(([place]) => place !== 'world' || student.preferences.world).map(([place, icon]) => <NavButton key={place} icon={icon} label={t(place)} onClick={() => { onOpen(place) }} />)}
       </nav>
     </div>
   )

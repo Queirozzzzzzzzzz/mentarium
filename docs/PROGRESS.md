@@ -4,16 +4,16 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 
 ## Now
 
-- **Phase 4 is built**: daily sessions chosen by the engine, student profiles, copies, automatic backups on Android, and a public web app at <https://queirozzzzzzzzzz.github.io/mentarium/>.
-- **Phase 5 is built**: a neutral calendar, a knowledge map with the six states, and measured, estimated and official information kept apart.
-- **Next:** Phase 6, approved by the owner on 2026-12-27. Phase 7 needs a new go-ahead.
+- **Phases 4, 5 and 6 are built**: daily sessions, student profiles and copies; History and Progress; XP, achievements and a world that grows with what is mastered. The web app is public at <https://queirozzzzzzzzzz.github.io/mentarium/>.
+- **Next:** Phase 7, which needs the owner's go-ahead. Do not start it without one.
 - **Waiting for a person:** the [phone checklist](TESTING.md#checklist-for-a-real-phone), the [installation checklist](TESTING.md#checklist-for-installing-the-web-app) on Windows, Android and iOS, and the [content review](#for-human-review). The 25 seed concepts are `cross_checked` by AI only.
 - **Two of the engine's initial targets are improved but still not met in simulation:** time spent on known material, and beating random choice for students already at ENEM level. See [the results](TESTING.md#simulated-students).
 
 ## What exists
 
 - `src/study` runs a session on top of the engine, `src/app` opens profiles and joins them with storage, and `src/ui` shows it. Start reading at `src/main.tsx`.
-- `src/progress` computes History and Progress from the log. World still opens a "still being built" message.
+- `src/progress` computes History and Progress from the log, and `src/world` computes XP, achievements and the world. The engine reads neither.
+- With 25 concepts, only the first stages of the world can be reached.
 - An Android debug APK, built by CI and checked on emulators. See [how to install it](TESTING.md#installing-a-test-build).
 - No published question uses several steps yet. The app supports them, tested with an invented one.
 
@@ -66,7 +66,8 @@ AI review found no wrong answer key, and its corrections are applied. These poin
 | 2026-12-27 | The engine learns how well lessons work for each student. It cut false mastery for slow learners from about 27% to 9%. |
 | 2026-12-27 | Engine maths gives the same bits in every browser. |
 | 2026-12-27 | Automatic backups are restored without asking, because restoring only adds. |
-| 2026-12-27 | One window at a time uses a profile. Each copy of a profile numbers its events apart. |
+| 2026-12-27 | One window at a time uses a profile, except on Android, where the newest page always takes over. Each copy of a profile numbers its events apart. |
+| 2026-12-27 | The world is one landscape rendered at six stages, with a region per area. Stages follow how many levels were mastered, not a share of the content. |
 
 ## Open questions
 

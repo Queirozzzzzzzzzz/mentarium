@@ -99,7 +99,7 @@ In **Settings**:
 
 - **Language:** English or Portuguese. You can change it at any time, even in the middle of a question. Your progress stays the same.
 - **Visual style:** Modern, or Frutiger Aero, with a landscape.
-- **Light and dark**, and **Gentle motion**.
+- **Light and dark**, **Gentle motion**, and **World and XP**.
 
 <img src="../screenshots/aero-mobile-settings-day-en-US.jpg" width="280" alt="Settings, with language, visual style and appearance">
 
@@ -111,6 +111,10 @@ From the first screen:
 - **Progress** shows each topic and what Mentarium believes you know about it. Choose a topic to see why.
 
 <img src="../screenshots/modern-mobile-history-day-en-US.jpg" width="280" alt="History, with a calendar of the month"> <img src="../screenshots/modern-mobile-progress-day-en-US.jpg" width="280" alt="Progress, with topics by subject">
+
+- **World** shows a landscape that grows with what you master. Each subject has its own region: choose one to see what made it grow. Nothing withers, and repeating easy questions does not make it grow. If you prefer to study without it, turn off **World and XP** in **Settings**.
+
+<img src="../screenshots/aero-mobile-world-day-en-US.jpg" width="280" alt="World, with a landscape divided into subjects">
 
 What is **measured** comes straight from your answers. An **estimate** can be wrong, and improves as you answer more. Nothing here is an official score.
 

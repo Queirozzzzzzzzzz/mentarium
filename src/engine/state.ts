@@ -311,10 +311,10 @@ export function apply(state: State, event: StudyEvent, graph: Graph, config: Con
   return next
 }
 
-/** Applies a whole log, optionally on top of a saved state. */
-export function replay(events: readonly StudyEvent[], graph: Graph, config: Config = defaults, from: State = initialState(config)): State {
+/** Applies a whole log, optionally on top of a saved state. `watch` sees the state after each event, and must not keep or change it. */
+export function replay(events: readonly StudyEvent[], graph: Graph, config: Config = defaults, from: State = initialState(config), watch?: (state: Readonly<State>, event: StudyEvent) => void): State {
   const state = { ...from, concepts: { ...from.concepts }, areaAt: { ...from.areaAt } }
-  for (const event of events) advance(state, event, graph, config)
+  for (const event of events) { advance(state, event, graph, config); watch?.(state, event) }
   return state
 }
 

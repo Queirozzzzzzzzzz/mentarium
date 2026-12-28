@@ -47,6 +47,7 @@ export function SettingsDialog({ profiles, student, onClose, onLeave }: { profil
           </div>
         </fieldset>
         <Pick type="checkbox" name="animations" checked={preferences.animations} onChange={() => onChange({ ...preferences, animations: !preferences.animations })}>{t('animations')}</Pick>
+        <Pick type="checkbox" name="world" checked={preferences.world} onChange={() => onChange({ ...preferences, world: !preferences.world })}>{t('worldSetting')}</Pick>
         <hr className="settings__line" />
         <StudentName profiles={profiles} student={student} />
         <Button onClick={() => { onLeave(() => { void profiles.choose() }) }}>{t('changeStudent')}</Button>

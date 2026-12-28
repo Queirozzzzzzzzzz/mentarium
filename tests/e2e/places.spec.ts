@@ -6,6 +6,7 @@ import { replay } from '../../src/engine/state.ts'
 import { buildGraph } from '../../src/knowledge/graph.ts'
 import { historyOf, statusOf, total } from '../../src/progress/history.ts'
 import { countStandings, progressOf, readinessOf, retentionOf, standings } from '../../src/progress/metrics.ts'
+import { growthOf, worldOf } from '../../src/world/growth.ts'
 import { longHistory } from '../shared/history.ts'
 import { button, contentIndex, openWith, prefer, storedEvents, words } from './helpers.ts'
 
@@ -68,6 +69,72 @@ test('the calendar shows every day as it was', async ({ page }) => {
   await expect(page.locator('main')).not.toContainText(/sequência|perdid|falt|atras/i)
 })
 
+/** Everything the world shows, as the screen has it. */
+async function shownWorld(page: Page) {
+  await expect(page.locator('canvas[data-drawn=true]')).toBeVisible()
+  return {
+    xp: Number(await page.locator('[data-xp]').getAttribute('data-xp')),
+    regions: Object.fromEntries(await page.locator('[data-region]').evaluateAll((list) => (list as HTMLElement[]).map(({ dataset }) => [dataset['region']!, Number(dataset['stage'])]))),
+    stage: await page.locator('.world__about li').first().getAttribute('data-stage'),
+    achievements: await page.locator('[data-achievement]').allTextContents(),
+    picture: await page.locator('.landscape canvas').evaluate((canvas) => (canvas as HTMLCanvasElement).toDataURL()),
+  }
+}
+
+test('the world follows from the log, and is the same after moving to another device', async ({ page, browser }) => {
+  const { graph } = await withHistory(page)
+  await button(page, pt.world).click()
+  const here = await shownWorld(page), growth = growthOf(inOrder(Object.values(await storedEvents(page))[0]!), graph), { stage, regions } = worldOf(growth.achievements)
+  expect(here).toMatchObject({ xp: growth.xp, regions, stage: String(stage) })
+  expect(here.xp).toBeGreaterThan(0)
+  expect(here.achievements).toHaveLength(Object.keys(growth.achievements).filter((id) => !/^(region|stage)-/.test(id)).length)
+
+  await button(page, pt.backHome).click()
+  await button(page, pt.settings).click()
+  const [download] = await Promise.all([page.waitForEvent('download'), button(page, pt.saveCopy).click()])
+  const copy = await download.path()
+
+  const other = await browser.newContext({ locale: 'pt-BR', viewport: page.viewportSize()! }), there = await other.newPage()
+  await there.goto('./')
+  await button(there, pt.settings).click()
+  await there.locator('input[type=file]').setInputFiles(copy)
+  await there.locator('.copy__found .button--primary').click()
+  await expect(there.locator('dialog')).toBeHidden()
+  await button(there, pt.world).click()
+  expect(await shownWorld(there)).toEqual(here)
+  await other.close()
+})
+
+test('a region tells what made it grow', async ({ page }) => {
+  await withHistory(page)
+  await button(page, pt.world).click()
+  const region = page.locator('[data-region=matematica]')
+  await region.click()
+  await expect(region).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.locator('.world__about h3')).toHaveText(pt['area-matematica'])
+  await expect(page.locator('.world__about li')).toHaveCount(Number(await region.getAttribute('data-stage')) - 1)
+  await expect(page.locator('.world__about li small').first()).toContainText('2027')
+  await page.locator('[data-region=fisica]').click()
+  await expect(page.locator('.world__about')).toContainText(pt.regionEmpty)
+})
+
+test('turning the world off hides it everywhere, and turning it on brings all of it back', async ({ page }) => {
+  await withHistory(page)
+  await button(page, pt.world).click()
+  const before = await shownWorld(page)
+  await page.goBack()
+  const next = await page.locator('.home__topic').textContent()
+  const toggle = async () => { await button(page, pt.settings).click(); await page.locator('.pick', { hasText: pt.worldSetting }).click(); await button(page, pt.close).click() }
+  await toggle()
+  await expect(button(page, pt.world)).toHaveCount(0)
+  await expect(page.locator('body')).not.toContainText('XP')
+  await expect(page.locator('.home__topic')).toHaveText(next!)
+  await expect(button(page, pt.progress)).toBeVisible()
+  await toggle()
+  await button(page, pt.world).click()
+  expect(await shownWorld(page)).toEqual(before)
+})
+
 test('a topic opens by touch at 360 px and tells what is known about it', async ({ page }, { project }) => {
   await page.setViewportSize({ width: 360, height: 740 })
   const { topics } = await withHistory(page)
@@ -90,10 +157,11 @@ for (const style of ['modern', 'aero'] as const) for (const [locale, theme] of [
       await prefer(page, { style, theme })
       await page.emulateMedia({ reducedMotion: 'reduce' })
       const { topics } = await withHistory(page)
-      for (const place of ['history', 'progress'] as const) {
+      for (const place of ['history', 'progress', 'world'] as const) {
         await button(page, w[place]).click()
         await expect(page.getByRole('heading', { name: w[place], level: 1 })).toBeFocused()
         if (place === 'progress') await page.locator(`[data-concept="${topics.mastered}"]`).click()
+        if (place === 'world') { await expect(page.locator('canvas[data-drawn=true]')).toBeVisible(); await page.locator('[data-region=matematica]').click() }
         expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([])
         for (const width of [320, 768]) {
           await page.setViewportSize({ width, height: 800 })

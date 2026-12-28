@@ -39,6 +39,30 @@ test('a sudden stop loses at most the last moments of typing', async () => {
   expect(again.today).toBeGreaterThanOrEqual(30_000)
 })
 
+test('with the world on or off, the plans are the same', async () => {
+  const run = async (world: boolean) => {
+    vi.setSystemTime(start)
+    const store = await createMemoryLibrary<StudyEvent>().open('p-1'), student = await Student.open({ ...parts(), store })
+    await student.setPreferences({ ...student.preferences, world })
+    for (let n = 0; n < 5; n++) {
+      await student.begin()
+      for (let i = 0; student.view.stage !== 'closed'; i++) {
+        await vi.advanceTimersByTimeAsync(90_000)
+        if (student.view.stage === 'activity' && student.view.activity.item) await student.answer(i, { correct: i % 4 > 0 })
+        await student.next()
+        if (world) expect(student.growth.xp).toBeGreaterThanOrEqual(0)
+      }
+      vi.setSystemTime(start + (n + 1) * day)
+    }
+    return { events: student.study.events, kept: Object.keys((await store.readAll()).settings).filter((key) => key.startsWith('achievement:')) }
+  }
+  const on = await run(true), off = await run(false)
+  expect(on.events.length).toBeGreaterThan(50)
+  expect(off.events).toEqual(on.events)
+  expect(on.kept.length).toBeGreaterThan(0)
+  expect(off.kept).toEqual([])
+})
+
 test('after an answer, a restart shows its feedback again', async () => {
   const student = await open()
   await student.begin()

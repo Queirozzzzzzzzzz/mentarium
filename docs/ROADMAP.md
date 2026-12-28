@@ -105,9 +105,10 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 
 ## Phase 6: Gamification and world
 
-- [ ] 1,000 repeated easy answers earn 0 XP.
-- [ ] Session plans are identical with gamification on and off.
-- [ ] The world is identical after export and import, and meets the memory target on Android.
+- [x] 1,000 repeated easy answers earn 0 XP.
+- [x] Session plans are identical with gamification on and off.
+- [x] The world is identical after export and import.
+- [ ] The world meets the memory target on Android.
 
 ## Phase 7: ENEM content, essays and simulations
 

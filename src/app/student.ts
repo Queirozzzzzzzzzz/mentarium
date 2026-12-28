@@ -7,6 +7,7 @@ import { readPreferences, type Preferences } from '../persistence/preferences.ts
 import type { Profile, ProfileStore, Saved, Values } from '../persistence/store.ts'
 import { ActiveClock, patienceFor } from '../study/clock.ts'
 import { Study, type Answer, type EndReason, type View } from '../study/study.ts'
+import { growthOf, isEvidence, type Achievements, type Growth } from '../world/growth.ts'
 import type { Content } from './content.ts'
 
 /** What the student has entered for the open activity. */
@@ -25,6 +26,8 @@ interface Draft { id: string; input: Input; ms: number; count: number }
 const isDraft = (value: unknown): value is Draft => typeof value === 'object' && value !== null && 'id' in value && 'input' in value && 'ms' in value
 
 const saveAfter = 400
+/** Achievements are kept among the settings, one by one, so that merging two copies of a profile keeps those of both. */
+const achievementKey = 'achievement:'
 
 export interface StudentParts {
   profile: Profile
@@ -47,6 +50,9 @@ export class Student {
   /** When the student last saved a copy, or 0. */
   exportedAt: number
   private parts: StudentParts
+  /** Achievements already kept, by this or an earlier version of the app. */
+  private kept: Achievements
+  private grown: { events: readonly StudyEvent[]; growth: Growth } | undefined
   private draft: Draft | undefined
   /** Runs while the study screen is open. */
   private clock: ActiveClock | undefined
@@ -64,8 +70,9 @@ export class Student {
     const [data, snapshot] = await Promise.all([parts.store.readAll(), parts.store.readSnapshot().catch(() => undefined)])
     return new Student(parts, data.events, snapshot, data.settings, data.drafts['activity'])
   }
-  private constructor(parts: StudentParts, events: StudyEvent[], snapshot: unknown, { preferences, exported }: Values, draft: Saved | undefined) {
+  private constructor(parts: StudentParts, events: StudyEvent[], snapshot: unknown, { preferences, exported, ...others }: Values, draft: Saved | undefined) {
     this.parts = parts
+    this.kept = Object.fromEntries(Object.entries(others).flatMap(([key, { value }]) => (key.startsWith(achievementKey) && isEvidence(value) ? [[key.slice(achievementKey.length), value]] : [])))
     this.profile = parts.profile
     this.preferences = readPreferences(preferences?.value)
     this.preferencesAt = preferences?.at ?? 0
@@ -115,6 +122,24 @@ export class Student {
     // Later choices always win, even right after the clock was set back.
     this.preferencesAt = Math.max(this.parts.now(), this.preferencesAt + 1)
     await this.attempt(() => this.parts.store.merge({ settings: { preferences: { value: preferences, at: this.preferencesAt } } }))
+  }
+  /** What study has made grow. An achievement stays even if a later version of the engine would judge the same answers differently. */
+  get growth(): Growth {
+    const { events } = this.study
+    if (this.grown?.events !== events) {
+      const growth = growthOf(events, this.parts.content.graph)
+      this.grown = { events, growth: { ...growth, achievements: { ...this.kept, ...growth.achievements } } }
+    }
+    return this.grown.growth
+  }
+  /** Writes down the achievements that are new. */
+  async keepGrowth(): Promise<void> {
+    const fresh = Object.entries(this.growth.achievements).filter(([id]) => !this.kept[id])
+    if (this.closed || fresh.length === 0) return
+    try {
+      await this.parts.store.merge({ settings: Object.fromEntries(fresh.map(([id, value]) => [achievementKey + id, { value, at: value.at }])) })
+      this.kept = { ...this.kept, ...Object.fromEntries(fresh) }
+    } catch (error) { console.warn(error) }
   }
   async exported(): Promise<void> {
     this.exportedAt = this.parts.now()
@@ -229,6 +254,7 @@ export class Student {
   private async rest(ended: boolean): Promise<void> {
     if (this.closed) return
     this.profile = { ...this.profile, usedAt: this.parts.now(), events: this.study.events.length }
+    if (ended && this.preferences.world) await this.keepGrowth()
     try {
       await this.parts.store.writeSnapshot(this.study.snapshot)
       await this.parts.rested(this.profile, ended)

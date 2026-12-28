@@ -32,7 +32,7 @@ Local-first adaptive tutor (ENEM, Fuvest, ITA) with two visual styles: Modern (d
 | `npm run build && npm run preview` | Production build at `localhost:4173/mentarium/` |
 | `npm run build:android` | Web build for Android, copied into `android/`. CI makes the APK and tests it on emulators |
 | `npm run screenshots` | Review images in `screenshots/` (needs `preview` running) |
-| `npm run scene` | Re-render the landscape. Needs Chrome and Vulkan; add `-- --draft` for speed |
+| `npm run scene` | Re-render the landscape, or with `-- --world` the student's world. Needs Chrome and Vulkan; add `-- --draft` for speed |
 
 ## Rules that must not be broken
 

@@ -10,6 +10,7 @@ uniform vec3 uCam;
 uniform vec3 uAim;
 uniform float uNight;   // 0 day, 1 night
 uniform int uZero;      // always 0: stops drivers from unrolling loops, which makes compilation explode
+// WORLD draws the world that grows with the student instead: see world.ts.
 // SKY_PASS is defined by render.ts for the sky image; otherwise land with alpha is drawn.
 
 const float WATER = 0.0;
@@ -82,6 +83,25 @@ vec3 sky(vec3 ro, vec3 rd, bool hi){
 }
 
 // ---------- terrain ----------
+#ifdef WORLD
+uniform float uStage;     // 0 to 5
+const int NP=13;
+uniform vec4 uPlots[NP];  // x, z, main building, seed
+const float PLOT=1.42;    // size of everything in a plot
+float lakeEdge(vec2 p){
+  if(uStage<.5) return 50.;
+  float w = uStage<1.5 ? 1.1 : 4.6+1.7*sin(p.y*.11+1.);
+  float d = abs(p.x-sin(p.y*.09+.6)*2.6)-w;
+  d = max(max(d, 27.-p.y), p.y-112.);
+  return d + (noise(p*.35)-.5)*1.4;
+}
+float terrain(vec2 p){
+  float hills = 1.1 + 1.5*noise(p*.06+2.) + .5*noise(p*.13+9.);
+  hills += smoothstep(116.,215.,p.y+.2*abs(p.x))*(9.+22.*noise(p*.014+4.));
+  float bank = smoothstep(-1.2,4.5,lakeEdge(p));
+  return mix(-1.3, hills, bank*bank*(1.2-.2*bank));
+}
+#else
 float lakeEdge(vec2 p){ // distance outside the lake, negative inside
   float cx = sin(p.y*.055+.4)*5.5 - 1.0;
   float w = 7.5 + p.y*.17 + 2.6*sin(p.y*.13+1.);
@@ -98,6 +118,7 @@ float terrain(vec2 p){
   float bank = smoothstep(-1.2,7.,d);
   return mix(-1.3, hills*.95, bank*bank*(1.2-.2*bank)) ;
 }
+#endif
 
 // ---------- objects ----------
 float sdEll(vec3 p, vec3 r){ float k0=length(p/r), k1=length(p/(r*r)); return k0*(k0-1.)/k1; }
@@ -105,7 +126,7 @@ float sdCap(vec3 p, vec3 a, vec3 b, float r){ vec3 pa=p-a, ba=b-a; float h=clamp
 float sdRoundCyl(vec3 p,float ra,float rb,float h){ vec2 d=vec2(length(p.xz)-ra+rb,abs(p.y)-h+rb); return min(max(d.x,d.y),0.)+length(max(d,0.))-rb; }
 float sdTorus(vec3 p, vec2 t){ return length(vec2(length(p.xz)-t.x,p.y))-t.y; }
 
-// Materials: 1 grass, 2 white, 3 aqua glass, 4 leaves, 5 trunk, 6 rock, 7 bridge light
+// Materials: 1 grass, 2 white, 3 aqua glass, 4 leaves, 5 trunk, 6 rock, 7 falling water
 vec2 U(vec2 a, vec2 b){ return a.x<b.x?a:b; }
 
 vec2 dome(vec3 p, float r){
@@ -153,6 +174,71 @@ vec2 tree(vec3 p, float s, float seed){
   d-= (noise3(p*3.1/s+seed)-.5)*.42*s + (noise3(p*9./s+seed)-.5)*.19*s + (noise3(p*24./s)-.5)*.07*s;
   return U(m,vec2(d*.62,4.));
 }
+vec2 bridge(vec3 p){
+  vec3 q=p; float b=length(q-vec3(0,1.,0))-22.;
+  if(b>4.) return vec2(b,2.);
+  float arch=3.4*(1.-q.x*q.x/290.)+.35;
+  float deck=max(max(abs(q.y-arch)-.30,abs(q.z)-1.1),abs(q.x)-19.);
+  float rail=max(max(abs(q.y-arch-.95)-.10,abs(abs(q.z)-1.05)-.09),abs(q.x)-19.);
+  float cx=mod(q.x+1.6,3.2)-1.6; float post=max(max(abs(cx)-.05,abs(abs(q.z)-1.05)-.05),max(abs(q.y-arch-.45)-.45,abs(q.x)-19.));
+  float px=abs(abs(q.x)-7.)-.24; float leg=max(max(px,abs(q.z)-.4),max(q.y-arch,-q.y-1.5));
+  return vec2(min(min(deck,rail),min(post,leg))*.75,2.);
+}
+#ifdef WORLD
+const int NT=30;
+const vec3 TREES[NT]=vec3[NT]( // x, z, scale. The first is the young tree that is there from the start.
+  vec3(12.,15.,1.3),vec3(-27.,14.,1.6),vec3(29.,13.,1.7),vec3(-56.,42.,1.9),vec3(57.,41.,1.7),vec3(-37.,74.,1.8),vec3(38.,75.,2.),
+  vec3(-27.,46.,1.5),vec3(28.,46.5,1.6),vec3(-73.,74.,2.2),vec3(75.,73.,2.1),vec3(-14.,76.,1.7),
+  vec3(15.,79.,1.6),vec3(-13.,13.,1.2),vec3(-52.,92.,2.),vec3(52.,94.,2.2),vec3(-41.,45.,1.6),
+  vec3(42.,46.5,1.5),vec3(-15.,103.,2.3),vec3(16.,105.,2.2),vec3(-74.,55.,2.1),vec3(75.,56.,2.),
+  vec3(-88.,106.,2.8),vec3(88.,108.,2.6),vec3(-52.,112.,2.5),vec3(50.,114.,2.7),vec3(-48.,12.,1.6),
+  vec3(47.,10.,1.7),vec3(-30.,116.,2.7),vec3(33.,118.,2.6));
+const int NW=4;
+const vec4 MILLS[NW]=vec4[NW](vec4(-80.,138.,15.,.4),vec4(86.,140.,15.,1.1),vec4(-50.,146.,15.,.1),vec4(54.,149.,15.,.75));
+float GROUND[NP+NT+NW];
+
+vec2 plot(vec3 q, int kind, float seed){
+  vec2 m=vec2(1e3,0.); float s=uStage;
+  int bushes = s<1.5?3:6; float size = s<1.5?.5:(s<2.5?.72:.9);
+  for(int i=uZero;i<bushes;i++){ float a=seed+float(i)*6.2831/float(bushes);
+    vec2 at=vec2(cos(a),sin(a))*5.6; m=U(m,tree(q-vec3(at.x,-.15,at.y),size,seed+float(i))); }
+  if(s>2.5) m=U(m,vec2(sdRoundCyl(q-vec3(0,.05,0),4.3,.1,.42),2.));
+  if(s<1.5) return m;
+  if(s<2.5) return U(m,dome(q-vec3(0,.35,0),1.7));
+  float k=(s-3.)*.5; vec3 c=q-vec3(0,.45,0);
+  if(kind==0) m=U(m,dome(c-vec3(0,.4,0),mix(2.1,3.,k)));
+  else if(kind==1) m=U(m,tower(c,mix(3.6,6.,k),1.25));
+  else if(kind==2) m=U(m,saucer(c,mix(3.6,5.6,k),mix(1.9,2.7,k)));
+  else { float h=mix(1.8,3.4,k); m=U(m,tower(c,h,1.7)); m=U(m,dome(c-vec3(0,h+.75,0),1.5)); }
+  if(s>3.5){ vec3 a=c-vec3(3.1,.75,-1.6); // aquarium
+    m=U(m,vec2(sdRoundCyl(a,1.05,.12,.95),3.));
+    m=U(m,vec2(sdRoundCyl(a-vec3(0,1.,0),1.16,.07,.12),2.)); m=U(m,vec2(sdRoundCyl(a+vec3(0,.8,0),1.16,.07,.16),2.)); }
+  if(s>4.5){ m=U(m,tower(c-vec3(-3.,0,.9),3.6,.72)); m=U(m,dome(c-vec3(-1.5,.25,-3.),.95)); }
+  return m;
+}
+vec2 objects(vec3 p){
+  vec2 m=vec2(1e3,0.);
+  if(uStage>.5) for(int i=uZero;i<NP;i++){
+    vec3 q=p-vec3(uPlots[i].x,GROUND[i],uPlots[i].y);
+    float l=length(vec3(q.x,max(q.y-7.5*PLOT,0.),q.z))-7.2*PLOT;
+    if(l>4.) m=U(m,vec2(l,1.)); else { vec2 h=plot(q/PLOT,int(uPlots[i].z),uPlots[i].w); m=U(m,vec2(h.x*PLOT,h.y)); }
+  }
+  int trees=min(NT,1+int(uStage)*6);
+  for(int i=uZero;i<trees;i++){ vec3 T=TREES[i]; float s=T.z*(i==0?1.+.16*uStage:1.), l=length(p.xz-T.xy)-1.9*s;
+    if(l>4.) m=U(m,vec2(l,4.)); else m=U(m,tree(p-vec3(T.x,GROUND[NP+i]-.1,T.y),s,float(i)*3.7)); }
+  if(uStage>1.5){ // cliff and waterfall
+    vec3 q=p-vec3(0.,2.,117.); float l=length(q)-19.;
+    if(l>4.) m=U(m,vec2(l,6.)); else {
+      float rock=sdEll(q,vec3(15.,11.,6.5))+(noise3(p*.45)-.5)*3.+(noise3(p*1.5)-.5)*.8;
+      m=U(m,vec2(rock*.55,6.));
+      vec3 f=q-vec3(0.,-1.,-3.6); f.x-=.5*sin(p.y*.5);
+      m=U(m,vec2(sdEll(f,vec3(2.7+.5*noise(vec2(p.y*.7,3.)),11.2,4.6))*.6,7.)); } }
+  if(uStage>3.5) m=U(m,bridge(p-vec3(0.,.3,73.)));
+  if(uStage>2.5) for(int i=uZero;i<(uStage>4.5?4:2);i++){ vec4 W=MILLS[i]; float l=length(p.xz-W.xy)-W.z*.62;
+    if(l>4.) m=U(m,vec2(l,2.)); else m=U(m,turbine(p-vec3(W.x,GROUND[NP+NT+i],W.y),W.z,W.w)); }
+  return m;
+}
+#else
 const int NT=22;
 const vec3 TREES[NT]=vec3[NT]( // x, z, scale
   vec3(-12.8,15.,1.35),vec3(-15.8,18.5,1.6),vec3(-18.,14.5,1.25),vec3(-20.5,21.,1.8),vec3(17.8,13.5,1.0),vec3(19.5,16.5,1.65),
@@ -180,19 +266,12 @@ vec2 objects(vec3 p){
     else if(kind==2) m=U(m,saucer(q,s.x,s.y));
     else m=U(m,turbine(q,s.x,s.y));
   }
-  // arched footbridge
-  { vec3 q=p-vec3(-1.5,0.,58.); float b=length(q-vec3(0,1.,0))-22.;
-    if(b>2.) m=U(m,vec2(b,2.)); else {
-      float arch=3.4*(1.-q.x*q.x/290.)+.35;
-      float deck=max(max(abs(q.y-arch)-.30,abs(q.z)-1.1),abs(q.x)-19.);
-      float rail=max(max(abs(q.y-arch-.95)-.10,abs(abs(q.z)-1.05)-.09),abs(q.x)-19.);
-      float cx=mod(q.x+1.6,3.2)-1.6; float post=max(max(abs(cx)-.05,abs(abs(q.z)-1.05)-.05),max(abs(q.y-arch-.45)-.45,abs(q.x)-19.));
-      float px=abs(abs(q.x)-7.)-.24; float leg=max(max(px,abs(q.z)-.4),max(q.y-arch,-q.y-1.5));
-      m=U(m,vec2(min(min(deck,rail),min(post,leg))*.75,2.)); } }
+  m=U(m,bridge(p-vec3(-1.5,0.,58.))); // arched footbridge
   for(int i=uZero;i<NT;i++){ vec3 T=TREES[i]; vec2 dd=p.xz-T.xy; float l=length(dd)-1.9*T.z; 
     if(l>2.5) m=U(m,vec2(l,4.)); else m=U(m,tree((p-vec3(T.x,GROUND[NB+i]-.1,T.y)),T.z,float(i)*3.7)); }
   return m;
 }
+#endif
 vec2 map(vec3 p, bool fine){
   float g=terrain(p.xz); if(fine) g+=.05*noise(p.xz*2.2)+.02*noise(p.xz*7.);
   float t=(p.y-g)*.62;
@@ -203,10 +282,18 @@ vec3 normalAt(vec3 p, float t){ float e=max(.004,.0011*t); vec3 n=vec3(0.);
   return normalize(n); }
 vec2 march(vec3 ro, vec3 rd, float tmax, int steps){
   float t=.05; for(int i=uZero;i<steps;i++){ vec2 h=map(ro+rd*t,false); if(h.x<.0007*t+.001) return vec2(t,h.y); t+=h.x; if(t>tmax) break; } return vec2(-1.); }
-float shadow(vec3 p, vec3 l){ float r=1., t=.12; for(int i=uZero;i<44;i++){ float h=map(p+l*t,false).x; r=min(r,9.*h/t); t+=clamp(h,.08,2.5); if(r<.01||t>60.) break; } r=clamp(r,0.,1.); return r*r*(3.-2.*r); }
+#ifdef WORLD
+const float GLOW=1.35; const float EDGE=15.; // Distances to far objects are rough here, and softer shadows would show it.
+#else
+const float GLOW=.75; const float EDGE=9.;
+#endif
+float shadow(vec3 p, vec3 l){ float r=1., t=.12; for(int i=uZero;i<44;i++){ float h=map(p+l*t,false).x; r=min(r,EDGE*h/t); t+=clamp(h,.08,2.5); if(r<.01||t>60.) break; } r=clamp(r,0.,1.); return r*r*(3.-2.*r); }
 float ao(vec3 p, vec3 n){ float s=0., w=1.; for(int i=uZero+1;i<=5;i++){ float d=.16*float(i)*float(i)*.5; s+=w*(d-map(p+n*d,false).x); w*=.62; } return clamp(1.-.75*s,0.,1.); }
 
 vec3 fog(vec3 c, vec3 ro, vec3 rd, float t){
+#ifdef WORLD
+  t*=.6; // seen from high up, through less haze
+#endif
   float f=1.-exp(-pow(t*.0052,1.35)); vec3 fc=mix(vec3(.70,.885,.965),vec3(.085,.25,.36),uNight);
   return mix(c,fc,clamp(f,0.,.93)); }
 
@@ -217,11 +304,21 @@ vec3 shade(vec3 ro, vec3 rd, vec2 h, bool hi){
   if(m<1.5){
     float n1=noise(p.xz*.32), n2=fbm(p.xz*1.9), n3=noise(p.xz*vec2(34.,15.)), n4=noise(p.xz*vec2(90.,40.)+n3*2.);
     alb=mix(vec3(.13,.40,.035),vec3(.40,.68,.07),n1*.55+n2*.55);
+#ifdef WORLD
+    n1=.25+.5*noise(p.xz*.075);
+#endif
     float near=exp(-h.x*.05);
     float blades=noise(vec2(p.x*46.+n3*3.,p.z*9.))*.55+noise(vec2(p.x*120.,p.z*22.)+n4)*.45;
     alb*=mix(1.,.30+1.35*mix(blades,n4,.3),near*.95+.05);
     alb=mix(alb,alb*vec3(1.35,1.18,.7),smoothstep(.62,.85,n1)*.5);
     float shore=smoothstep(.42,.06,p.y); alb=mix(alb,vec3(.86,.80,.62),shore*.85);
+#ifdef WORLD
+    if(uStage>.5){ // flower beds
+      vec2 b=p.xz*1.5, cell=floor(b); float q=hash(cell+2.), close=1e3; for(int i=uZero;i<NP;i++) close=min(close,length(p.xz-uPlots[i].xy));
+      float bed=smoothstep(9.6,6.4,close)*step(mix(.72,.35,min(uStage/3.,1.)),q)*smoothstep(.40,.22,length(fract(b)-.5-.3*(vec2(hash(cell),hash(cell+9.))-.5)));
+      vec3 petal=q>.86?vec3(1.,.80,.20):(q>.72?vec3(.98,.50,.58):(q>.55?vec3(.62,.80,1.):vec3(1.)));
+      alb=mix(alb,petal,bed); extra+=petal*vec3(.05,.35,.40)*bed*uNight*.6; }
+#endif
     // small flowers
     vec2 g=p.xz*2.3, id=floor(g); float r=hash(id+4.); vec2 o=fract(g)-.5-.55*(vec2(hash(id),hash(id+9.))-.5);
     float patchy=smoothstep(.52,.72,noise(p.xz*.42+6.));
@@ -237,12 +334,14 @@ vec3 shade(vec3 ro, vec3 rd, vec2 h, bool hi){
     vec3 body=mix(vec3(.02,.36,.46),vec3(.22,.78,.86),clamp(n.y*.6+.35,0.,1.))*(ambCol()*.75+sunCol()*(.25+.35*dif*sh));
     vec3 c=mix(body,s,clamp(fr+.18,0.,1.));
     c+=sunCol()*pow(max(dot(r,l),0.),180.)*2.2*sh + sunCol()*pow(max(dot(r,l),0.),14.)*.22*sh;
-    c+=mix(vec3(0.),vec3(.45,.85,.80)*(.55+.45*noise3(floor(p*1.4))),uNight*.75);
+    c+=mix(vec3(0.),vec3(.45,.85,.80)*(.55+.45*noise3(floor(p*1.4))),uNight*GLOW);
     return fog(c,ro,rd,h.x);
   } else if(m<4.5){
     float v=noise3(p*1.3), f=noise3(p*11.); alb=mix(vec3(.10,.33,.045),vec3(.38,.62,.085),v*.6+f*.45);
     float w=clamp(dot(n,l)*.5+.5,0.,1.); extra+=alb*sunCol()*w*.22*(.4+.6*sh); a=mix(a,1.,.15);
   } else if(m<5.5) alb=vec3(.34,.24,.15);
+  else if(m<6.5){ alb=mix(vec3(.42,.40,.35),vec3(.66,.63,.55),noise3(p*1.1)); alb=mix(alb,vec3(.24,.50,.08),smoothstep(.55,.85,n.y+.3*noise3(p*.9)-.1)); }
+  else { alb=mix(vec3(.62,.90,.96),vec3(1.),smoothstep(.35,.7,noise(vec2(p.x*5.,p.y*.55)))); extra+=vec3(.10,.42,.46)*uNight*.5; }
   vec3 c=alb*(ambCol()*(.42+.58*max(n.y*.5+.5,0.))*a*.95 + sunCol()*dif*sh*1.05 + mix(vec3(.10,.16,.05),vec3(.01,.03,.03),uNight)*max(-n.y*.5+.5,0.)*a);
   if(spec>0.){ vec3 r=reflect(rd,n); float fr=pow(1.-max(dot(n,-rd),0.),4.);
     c=mix(c,skyBase(vec3(r.x,abs(r.y),r.z)),.06+.45*fr); c+=sunCol()*pow(max(dot(r,l),0.),60.)*spec*sh; }
@@ -280,7 +379,11 @@ vec4 render(vec3 ro, vec3 rd){
 }
 void main(){
 #ifndef SKY_PASS
+#ifdef WORLD
+  for(int i=uZero;i<NP+NT+NW;i++) GROUND[i]=terrain(i<NP?uPlots[i].xy:i<NP+NT?TREES[i-NP].xy:MILLS[i-NP-NT].xy);
+#else
   for(int i=uZero;i<NB+NT;i++) GROUND[i]=terrain(i<NB?PLACE[i].xy:TREES[i-NB].xy);
+#endif
 #endif
   vec2 px=gl_FragCoord.xy+uOffset; vec2 uv=(px*2.-uRes)/uRes.y;
   vec3 f=normalize(uAim-uCam), r=normalize(cross(vec3(0,1,0),f)), u=cross(f,r);
