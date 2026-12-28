@@ -1,35 +1,38 @@
+import { useEffect } from 'react'
+import type { Student } from '../app/student.ts'
+import { minute } from '../core/time.ts'
 import { Button, icons, NavButton, Panel, ProgressBar } from '../design/index.ts'
 import { useLanguage } from './language.tsx'
-import { activities, minutes, previewText } from './preview/activities.ts'
+import { prepare } from './lessons.ts'
+import { reasonMessage } from './reasons.ts'
+import { useStore } from './useStore.ts'
 
 export type Place = 'history' | 'progress' | 'world' | 'settings'
 const places = [['history', icons.calendar], ['progress', icons.growth], ['world', icons.globe], ['settings', icons.sliders]] as const
 
-interface Props { completed: number; started: boolean; onStart: () => void; onOpen: (place: Place) => void }
-
-export function HomeScreen({ completed, started, onStart, onOpen }: Props) {
+/** `named` shows whose home this is, when several students share the device. */
+export function HomeScreen({ student, named, onStart, onOpen }: { student: Student; named: boolean; onStart: () => void; onOpen: (place: Place) => void }) {
   const { t, locale } = useLanguage()
-  const text = previewText[locale]
-  const stepText = t('stepOf', { step: completed + 1, total: activities.length })
+  useStore(student)
+  const { upcoming } = student, minutes = Math.floor(student.today / minute), limit = student.limit / minute
+  const next = 'activity' in upcoming ? upcoming.activity.concept : undefined
+  // So that the first activity appears at once.
+  useEffect(() => { if (next) void prepare(student.content, next) }, [student, next])
+  const time = t('timeToday', { minutes, limit })
   return (
     <div className="home">
       <header className="home__header"><h1 className="wordmark">{t('appName')}</h1></header>
       <main className="home__main">
-        <Panel className="home__card" title={<p className="home__today"><span>{t('today')}</span><span>{t('previewBadge')}</span></p>}>
-          <h2 className="home__topic">{text.topic}</h2>
-          <p className="home__objective">{text.objective}</p>
-          {started && (
-            <div className="home__progress">
-              <ProgressBar value={completed / activities.length} label={t('sessionProgress')} text={stepText} />
-              <p>{stepText}</p>
-            </div>
-          )}
-          <Button primary large onClick={onStart}>{started ? t('resume') : t('start')}</Button>
-          <p className="home__duration">{t('duration', { count: minutes })}</p>
+        <Panel className="home__card" title={<p className="home__today"><span>{t('today')}</span>{named && <span>{student.profile.name}</span>}</p>}>
+          <h2 className="home__topic">{next ? student.content.index.titles[next]![locale] : t('doneToday')}</h2>
+          <p className="home__objective">{t(reasonMessage('end' in upcoming ? upcoming : { why: upcoming.activity.why }))}</p>
+          {minutes > 0 && <div className="home__progress"><ProgressBar value={minutes / limit} label={t('timeStudied')} text={time} /><p>{time}</p></div>}
+          {next && <Button primary large onClick={onStart}>{t(student.unfinished ? 'resume' : 'start')}</Button>}
+          {next && <p className="home__duration">{t('timeLeft', { count: Math.max(1, limit - minutes) })}</p>}
         </Panel>
       </main>
       <nav className="home__nav" aria-label={t('navigation')}>
-        {places.map(([place, icon]) => <NavButton key={place} icon={icon} label={t(place)} onClick={() => onOpen(place)} />)}
+        {places.map(([place, icon]) => <NavButton key={place} icon={icon} label={t(place)} onClick={() => { onOpen(place) }} />)}
       </nav>
     </div>
   )

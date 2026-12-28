@@ -20,6 +20,27 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run check
+      # The same files that were just tested are the ones published.
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
 
   android-build:
     runs-on: ubuntu-latest
@@ -65,11 +86,11 @@ jobs:
           path: apk/mentarium-debug.apk
           if-no-files-found: error
       # For the emulators only. It is not part of the app.
-      - run: node tools/benchmark.ts engine-benchmark.js
+      - run: node tools/android-files.ts android-files
       - uses: actions/upload-artifact@v7
         with:
-          name: engine-benchmark
-          path: engine-benchmark.js
+          name: android-files
+          path: android-files/
           if-no-files-found: error
       - if: failure()
         uses: actions/upload-artifact@v7
@@ -102,7 +123,8 @@ jobs:
           path: apk
       - uses: actions/download-artifact@v8
         with:
-          name: engine-benchmark
+          name: android-files
+          path: android-files
       - name: Allow hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -117,7 +139,7 @@ jobs:
           ram-size: 4096M
           # The swiftshader_indirect renderer froze Android 14 images on rotation; this one does not.
           emulator-options: -no-window -gpu software -noaudio -no-boot-anim -camera-back none
-          script: node tools/android-check.ts apk/mentarium-debug.apk android-check engine-benchmark.js
+          script: node tools/android-check.ts apk/mentarium-debug.apk android-check android-files
       - if: always()
         uses: actions/upload-artifact@v7
         with:

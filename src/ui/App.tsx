@@ -1,22 +1,60 @@
-import { useLayoutEffect, useState } from 'react'
-import { Dialog, Scene } from '../design/index.ts'
-import { detectLocale, isLocale } from '../i18n/index.ts'
-import type { Preferences, PreferenceStore } from '../persistence/preferences.ts'
-import { matchSystemBars } from '../platform/index.ts'
+import { useEffect, useLayoutEffect } from 'react'
+import type { Profiles } from '../app/profiles.ts'
+import type { Student } from '../app/student.ts'
+import { Button, Dialog, Scene } from '../design/index.ts'
+import { detectLocale, formatDate, isLocale } from '../i18n/index.ts'
+import { defaultPreferences, type Preferences } from '../persistence/preferences.ts'
+import { keepStorage, matchSystemBars } from '../platform/index.ts'
 import { HomeScreen, type Place } from './HomeScreen.tsx'
 import { LanguageProvider, useLanguage } from './language.tsx'
+import { ProfilesScreen } from './ProfilesScreen.tsx'
+import { Rescue } from './Rescue.tsx'
 import { sceneFor } from './scenes.ts'
 import { SettingsDialog } from './SettingsDialog.tsx'
-import { initialStudy, StudyScreen, type StudyState } from './StudyScreen.tsx'
+import { StudyScreen } from './StudyScreen.tsx'
+import { SummaryScreen } from './SummaryScreen.tsx'
 import { useLayer } from './useLayer.ts'
 import { useMediaQuery } from './useMediaQuery.ts'
+import { useStore } from './useStore.ts'
 
-export function App({ store }: { store: PreferenceStore }) {
-  const [preferences, setPreferences] = useState(() => store.read())
-  const [study, setStudy] = useState<StudyState | null>(null)
+const nobody = { subscribe: () => () => {}, version: 0 }
+
+/** `temporary` means that the browser lets nothing be saved. */
+export function App({ profiles, temporary }: { profiles: Profiles; temporary: boolean }) {
+  useStore(profiles)
+  const { screen } = profiles, student = screen.at === 'home' ? screen.student : undefined
+  useStore(student ?? nobody)
+  const preferences = student?.preferences ?? defaultPreferences
   const { layer, open, close } = useLayer<Place | 'study'>()
-
   const locale = isLocale(preferences.locale) ? preferences.locale : detectLocale(navigator.languages)
+  const scene = useAppearance(preferences, locale)
+
+  // The back button can also close the study screen, so pausing follows the layer and not a button.
+  const studying = layer === 'study' ? student : undefined
+  useEffect(() => {
+    if (!studying) return undefined
+    void studying.begin()
+    return () => { void studying.leave(); studying.seen() }
+  }, [studying])
+
+  return (
+    <LanguageProvider locale={locale}>
+      {scene && <Scene images={scene.images} calm={layer === 'study'} />}
+      <Rescue>
+        {screen.at !== 'home' ? <ProfilesScreen profiles={profiles} screen={screen} />
+          : layer !== 'study' ? <HomeScreen student={screen.student} named={profiles.list.length > 1} onStart={() => { keepStorage(); open('study') }} onOpen={open} />
+            : screen.student.ended ? <SummaryScreen student={screen.student} end={screen.student.ended} onClose={() => { close() }} />
+              : <StudyScreen student={screen.student} onPause={() => { close() }} />}
+        {layer !== 'study' && <Notices profiles={profiles} student={student} temporary={temporary} />}
+        {student && layer === 'settings' && <SettingsDialog key={student.profile.id} profiles={profiles} student={student} onClose={() => { close() }} onLeave={close} />}
+        {layer !== null && layer !== 'study' && layer !== 'settings' && <ComingSoon place={layer} onClose={() => { close() }} />}
+      </Rescue>
+    </LanguageProvider>
+  )
+}
+
+/** Applies the preferences to the page. Returns the scenery to draw, if the style has any. */
+function useAppearance(preferences: Preferences, locale: string) {
   const systemDark = useMediaQuery('(prefers-color-scheme: dark)')
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
   const tall = useMediaQuery('(max-aspect-ratio: 1/1)')
@@ -35,18 +73,23 @@ export function App({ store }: { store: PreferenceStore }) {
     document.querySelector('meta[name=theme-color]')?.setAttribute('content', getComputedStyle(root).getPropertyValue('--background').trim())
     matchSystemBars(dark)
   }, [locale, preferences.style, dark, preferences.animations, reducedMotion, glass])
+  return scene
+}
 
-  const update = (next: Preferences) => { setPreferences(next); store.write(next) }
-
+function Notices({ profiles, student, temporary }: { profiles: Profiles; student: Student | undefined; temporary: boolean }) {
+  const { t, locale } = useLanguage()
+  const { notice } = profiles
   return (
-    <LanguageProvider locale={locale}>
-      {scene && <Scene images={scene.images} calm={layer === 'study'} />}
-      {layer === 'study'
-        ? <StudyScreen state={study ?? initialStudy} onChange={setStudy} onPause={() => close()} onFinish={() => close(() => setStudy(null))} />
-        : <HomeScreen started={study !== null} completed={study?.step ?? 0} onStart={() => { setStudy(study ?? initialStudy); open('study') }} onOpen={open} />}
-      {layer === 'settings' && <SettingsDialog preferences={preferences} onChange={update} onClose={() => close()} />}
-      {layer !== null && layer !== 'study' && layer !== 'settings' && <ComingSoon place={layer} onClose={() => close()} />}
-    </LanguageProvider>
+    <div className="notices" aria-live="polite">
+      {temporary && <p className="notice">{t('noticeTemporary')}</p>}
+      {student?.unsaved && <p className="notice">{t('noticeUnsaved')}</p>}
+      {notice && student && (
+        <div className="notice">
+          <p>{notice.kind === 'restored' ? t('noticeRestored', { date: formatDate(notice.from, locale) }) : t('noticeLost')}</p>
+          <Button onClick={() => { profiles.dismissNotice() }}>{t('understood')}</Button>
+        </div>
+      )}
+    </div>
   )
 }
 

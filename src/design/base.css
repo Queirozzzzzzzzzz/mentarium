@@ -19,7 +19,7 @@ body {
   -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
 }
 h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; border: 0; }
-button, input, select { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; box-shadow: 0 0 0 3px var(--field); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -42,9 +42,14 @@ button, input, select { font: inherit; color: inherit; }
 
 /* ---------- Fields ---------- */
 .field { width: 100%; min-height: 52px; padding: 10px 16px; border: 1px solid var(--field-edge); border-radius: 12px; background: var(--field); }
+textarea.field { display: block; min-height: 120px; resize: vertical; line-height: 1.5; }
+.key { min-width: 48px; min-height: 48px; padding: 4px 8px; border: 1px solid var(--field-edge); border-radius: 10px; background: var(--key); cursor: pointer; font-weight: 600; }
+.key svg { display: block; width: 24px; height: 24px; margin: auto; stroke-width: 1.75; }
 .pick { display: flex; align-items: center; gap: 12px; padding: 11px 16px; min-height: 52px; border: 1px solid var(--field-edge); border-radius: 14px; cursor: pointer; }
 .pick:has(input:checked) { border-color: var(--focus); }
 .pick:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.pick > span { min-width: 0; overflow-wrap: break-word; }
+.pick:has(input:disabled) { cursor: default; }
 .pick input { appearance: none; flex: none; display: grid; place-content: center; width: 24px; height: 24px; margin: 0; border: 1px solid var(--field-edge); border-radius: 50%; outline: none; box-shadow: none; }
 .pick input[type='checkbox'] { border-radius: 7px; }
 

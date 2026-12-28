@@ -17,8 +17,9 @@ export default defineConfig(
   { files: ['src/i18n/**'], rules: forbid(['../*', 'react', 'react-dom'], 'i18n is reusable and depends on nothing.') },
   { files: ['src/design/**'], rules: forbid(['../*'], 'The design system is reusable and depends only on React.') },
   { files: ['src/persistence/**'], rules: forbid(['../*', 'react', 'react-dom'], 'Persistence is reusable and never touches the interface.') },
+  { files: ['src/app/**'], rules: forbid(['react', 'react-dom', '**/ui/**', '**/design/**', '**/platform/**', '**/i18n/**'], 'The app layer joins study and storage. What it needs from the platform is passed in.') },
   {
-    files: ['src/{core,engine,knowledge,exercises,exams,progress,world}/**'],
+    files: ['src/{core,engine,knowledge,exercises,exams,study,progress,world}/**'],
     rules: forbid(['react', 'react-dom', '**/ui/**', '**/design/**', '**/platform/**', '**/i18n/**', '**/persistence/**'], 'Domain modules are pure: no interface, language or storage.'),
   },
 

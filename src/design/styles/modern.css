@@ -25,6 +25,9 @@
 
   --wordmark: var(--text);
   --card-align: start;
+
+  --key: #f4f6f5;
+  --notice: #ffffff;
 }
 :root[data-style='modern'][data-theme='dark'] {
   --text: #e6edec;
@@ -49,6 +52,9 @@
   --track: #2d3839;
   --shadow: none;
   --backdrop: rgb(0 0 0 / 0.55);
+
+  --key: #243031;
+  --notice: #1a2223;
 }
 
 :where(:root[data-style='modern']) {

@@ -9,7 +9,7 @@ You open it, click **Start studying**, and follow along for at most 60 minutes. 
 ![Modern style: a white card on a quiet light background](docs/screenshots/modern-desktop-home-day-en-US.jpg)
 ![Frutiger Aero style: a glass card over a sunny lake, green hills and white futuristic buildings](docs/screenshots/aero-desktop-home-day-en-US.jpg)
 
-> **Status: design preview. A first set of study content and the learning engine exist, but no screen uses them yet.** See [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Status: usable daily sessions, with a first set of 25 topics.** The content was checked by AI, not yet by teachers. See [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Principles
 
@@ -22,7 +22,9 @@ You open it, click **Start studying**, and follow along for at most 60 minutes. 
 
 ## Installation and usage
 
-There is no public version yet, only a design preview with two sample activities. To run it, install [Node.js](https://nodejs.org/) 24 or newer, then:
+Open **<https://queirozzzzzzzzzz.github.io/mentarium/>** on a computer or phone. It works offline after the first visit and can be installed like an app, with no account. The [illustrated guide](docs/guide/README.md) explains installing, daily use, several students on one device, and moving progress to another device.
+
+To run it from the source code, install [Node.js](https://nodejs.org/) 24 or newer, then:
 
 ```
 git clone https://github.com/Queirozzzzzzzzzz/mentarium.git
@@ -34,16 +36,7 @@ npm run preview
 
 Open <http://localhost:4173/mentarium/>. To run all checks, use `npx playwright install chromium` once, then `npm run check`.
 
-An Android test build exists for developers. See [how to install it](docs/TESTING.md#installing-a-test-build).
-
-From Phase 4, Mentarium will:
-
-- Open from a public web page and install on computers and phones, with no account.
-- Offer an Android app, built from the same code. Publication on Google Play is planned for the final phase.
-- Support several students on one device, each with separate progress.
-- Move a student's progress between devices through an export file.
-
-An illustrated guide in both languages for non-technical users will ship with that release. See the [roadmap](docs/ROADMAP.md).
+An Android app is built from the same code. For now it is a test build for developers. See [how to install it](docs/TESTING.md#installing-a-test-build). Publication on Google Play is planned for the final phase of the [roadmap](docs/ROADMAP.md).
 
 ## Documentation
 

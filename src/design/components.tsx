@@ -37,7 +37,8 @@ export function ProgressBar({ value, label, text }: { value: number; label: stri
   )
 }
 
-export function Dialog({ title, closeLabel, onClose, children }: { title: string; closeLabel: string; onClose: () => void; children: ReactNode }) {
+/** `actions` stand next to the button that closes the dialog. */
+export function Dialog({ title, closeLabel, onClose, actions, children }: { title: string; closeLabel: string; onClose: () => void; actions?: ReactNode; children: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const dialog = ref.current
@@ -51,13 +52,13 @@ export function Dialog({ title, closeLabel, onClose, children }: { title: string
       <Panel>
         <h2 id="dialog-title" className="dialog__title">{title}</h2>
         {children}
-        <div className="dialog__actions"><Button onClick={onClose}>{closeLabel}</Button></div>
+        <div className="dialog__actions"><Button onClick={onClose}>{closeLabel}</Button>{actions}</div>
       </Panel>
     </dialog>
   )
 }
 
-interface PickProps { type: 'radio' | 'checkbox'; name: string; checked: boolean; onChange: () => void; disabled?: boolean; children: ReactNode }
+interface PickProps { type: 'radio' | 'checkbox'; name: string; value?: string; checked: boolean; onChange: () => void; disabled?: boolean; children: ReactNode }
 export function Pick({ children, ...input }: PickProps) {
   return <label className="pick"><input {...input} /><span>{children}</span></label>
 }

@@ -16,11 +16,12 @@ Fast layers run on every push. Independent suites run in parallel.
 
 ## Android
 
-- The browser tests remain the main suite, since the interface is the same. Android tests cover only what differs: starting offline, back button, keyboard, being closed by the system, backup files and upgrades.
-- `tools/android-check.ts` installs the APK, turns on airplane mode and uses the app: both styles and languages, system bars, keyboard, rotation, back button, leaving and returning, forced stop and update. It also lists permissions and records size, memory and startup time. Finally, it plays one simulated year inside the app, times the engine, and compares every choice with the computer's.
+- The browser tests remain the main suite, since the interface is the same. Android tests cover only what differs, plus one real session.
+- `tools/android-check.ts` installs the APK, turns on airplane mode and uses the app: both styles and languages, system bars, a session chosen by the engine, keyboard, rotation, back button, leaving and returning, a forced stop inside a question, update, the end of the 60 minutes, a copy coming from the web and going back, and the automatic backup after the databases are deleted. It also lists permissions and records size, memory and startup time. Finally, it plays one simulated year inside the app, times the engine, and compares every choice with the computer's.
 - CI runs it on emulators with Android 10, 14 and the newest version. A tablet size is added in Phase 9.
 - The Android 10 emulator has a factory WebView too old for Mentarium and cannot update it without a Play Store account. There, CI checks only that the app installs and explains how to update. Using the app on Android 10 needs a real phone.
-- `ProfileStore` runs one shared set of tests on every implementation, including inside the Android WebView.
+- `tests/shared/storage.ts` holds the checks that every `ProfileStore` must pass. They run in memory (Vitest), on IndexedDB in Chromium (Playwright) and inside the Android WebView.
+- `tests/shared/answers.ts` works out the right answer of any question from what the screen says about it (`data-activity`), so tests study real activities instead of fixed samples.
 - Emulators cannot judge speed, memory or touch comfort. Those need a real mid-range phone, at least at the end of Phases 4, 6 and 9.
 - Each release is installed over the previous one, with real-sized data, before it is published.
 
@@ -43,9 +44,20 @@ With a computer, which avoids Android's checks on unregistered developers:
 - [ ] The keyboard never hides the question or the answer field.
 - [ ] The back button or gesture closes settings, then pauses the session, then leaves.
 - [ ] Switching apps, locking the screen and rotating keep the typed answer.
-- [ ] Style and language are still set after closing the app completely, and after installing a newer build with `-r`.
+- [ ] Style, language and progress are still there after closing the app completely, and after installing a newer build with `-r`.
+- [ ] A whole daily session is comfortable, and the symbol keys work without closing the keyboard.
+- [ ] **Settings → Save a copy** opens the share sheet, and the file arrives. **Open a copy** finds it on another device.
 - [ ] Aero's scenery moves smoothly, and the phone does not get warm.
 - [ ] Note the phone model, Android version, memory, and the WebView version from **Settings → Apps → Android System WebView**.
+
+### Checklist for installing the web app
+
+On Windows (Edge or Chrome), Android (Chrome) and iPhone (Safari), following only the [guide](guide/README.md):
+
+- [ ] It installs, opens from its icon, and works in airplane mode.
+- [ ] A session continues after closing the app completely.
+- [ ] Moving a copy between two of these devices keeps everything.
+- [ ] Someone without technical knowledge can do all of this with the guide alone.
 
 ## Properties that always hold
 

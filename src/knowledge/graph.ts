@@ -1,8 +1,7 @@
 import { seedFor } from '../core/random.ts'
-import { levels, type Concept, type ConceptStructure, type Item } from './content.ts'
+import { levels, type Concept, type ConceptLogic, type Item } from './content.ts'
 
-/** What the engine needs to know about a concept: its logic, never its text. */
-export type ConceptLogic = Pick<ConceptStructure, 'id' | 'area' | 'minutes' | 'prerequisites' | 'relevance' | 'explanations' | 'examples' | 'misconceptions'> & { items: Item[] }
+export type { ConceptLogic }
 
 export interface Node {
   concept: ConceptLogic

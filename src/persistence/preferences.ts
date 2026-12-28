@@ -1,7 +1,4 @@
-/**
- * Preferences of one student profile. Phase 4 adds an implementation backed by
- * the profile's own database; the interface and its users stay the same.
- */
+/** How one student likes the app to look and speak. Stored among the settings of their profile. */
 export interface Preferences {
   /** null follows the browser. */
   locale: string | null
@@ -10,33 +7,10 @@ export interface Preferences {
   animations: boolean
 }
 
-export interface PreferenceStore {
-  read(): Preferences
-  write(preferences: Preferences): void
-}
-
 export const defaultPreferences: Preferences = { locale: null, style: 'modern', theme: 'auto', animations: true }
 
-export function createBrowserPreferenceStore(storage: Pick<Storage, 'getItem' | 'setItem'>, key: string): PreferenceStore {
-  return {
-    read() {
-      try {
-        return sanitize(JSON.parse(storage.getItem(key) ?? '{}'))
-      } catch {
-        return defaultPreferences
-      }
-    },
-    write(preferences) {
-      try {
-        storage.setItem(key, JSON.stringify(preferences))
-      } catch {
-        // Storage can be blocked or full. The choice still applies to this visit.
-      }
-    },
-  }
-}
-
-function sanitize(value: unknown): Preferences {
+/** Accepts whatever was stored, and replaces what it does not understand. */
+export function readPreferences(value: unknown): Preferences {
   const raw = (typeof value === 'object' && value !== null ? value : {}) as Partial<Record<keyof Preferences, unknown>>
   return {
     locale: typeof raw.locale === 'string' ? raw.locale : defaultPreferences.locale,

@@ -97,7 +97,7 @@ items:
 
 ## Packaging
 
-The build writes one pack per area, `content/<area>.json`, with both languages and without drafts. The web app keeps the packs for offline use, and the Android app carries the same files. Packs are not committed. Images must be SVG or WebP. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
+The build writes one pack per area, `content/<area>.json`, with both languages and without drafts, and `content/index.json` with the logic and titles of the published concepts. The web app keeps the packs for offline use, and the Android app carries the same files. Packs are not committed. Images must be SVG or WebP. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
 
 ## Languages
 

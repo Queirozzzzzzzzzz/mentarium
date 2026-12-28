@@ -28,9 +28,9 @@ describe('number entry', () => {
 describe('messages', () => {
   const pt = createTranslator<typeof enUS>(ptBR, 'pt-BR')
   test('plurals and placeholders', () => {
-    expect(pt('duration', { count: 1 })).toBe('Cerca de 1 minuto')
-    expect(pt('duration', { count: 5 })).toBe('Cerca de 5 minutos')
-    expect(pt('stepOf', { step: 1, total: 2 })).toBe('Atividade 1 de 2')
+    expect(pt('summaryMinutes', { count: 1 })).toBe('1 minuto')
+    expect(pt('summaryMinutes', { count: 5 })).toBe('5 minutos')
+    expect(pt('timeToday', { minutes: 12, limit: 60 })).toBe('12 de 60 minutos hoje')
   })
   test('no message is empty', () => {
     for (const catalog of [enUS, ptBR]) for (const message of Object.values(catalog)) for (const text of typeof message === 'string' ? [message] : [message.one, message.other]) expect(text.trim()).not.toBe('')

@@ -41,6 +41,9 @@
   --card-place: end;
   --card-drop: 24vh;
   --wordmark-shadow: 0 1px 2px rgb(0 60 100 / 0.75), 0 0 14px rgb(0 90 140 / 0.7), 0 3px 10px rgb(0 60 100 / 0.5);
+
+  --key: #e6f4fa;
+  --notice: #f7fcfe;
 }
 :root[data-style='aero'][data-theme='dark'] {
   --text: #e6f6fc;
@@ -76,6 +79,9 @@
 
   --veil: rgb(6 26 42 / 0.45);
   --background: #0d2c49;
+
+  --key: #1c4a63;
+  --notice: #102f47;
 }
 
 :where(:root[data-style='aero']) {

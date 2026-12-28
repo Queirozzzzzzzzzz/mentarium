@@ -17,10 +17,14 @@ test.each([
   ['src/engine/x.ts', "import '@capacitor/app'"],
   ['src/platform/x.ts', "import '../ui/App.tsx'"],
   ['src/persistence/x.ts', "import '../design/index.ts'"],
+  ['src/study/x.ts', "import '../persistence/store.ts'"],
+  ['src/app/x.ts', "import '../ui/App.tsx'"],
+  ['src/app/x.ts', "import 'react'"],
 ])('%s may not contain %s', async (file, code) => expect(await rules(file, code)).toContain('no-restricted-imports'))
 
 test.each([
   ['src/ui/x.ts', "import '../design/index.ts'"],
+  ['src/app/x.ts', "import '../persistence/store.ts'"],
   ['src/platform/x.ts', "import '@capacitor/app'"],
 ])('%s may contain %s', async (file, code) => expect(await rules(file, code)).toEqual([]))
 

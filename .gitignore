@@ -12,6 +12,8 @@ test-results/
 playwright-report/
 /screenshots/
 /artifacts/
+/android-files/
+/android-check/
 
 # Private study data
 mentarium-backup-*.json

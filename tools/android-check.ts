@@ -1,13 +1,20 @@
 /**
  * Installs the APK on the connected Android device or emulator, turns on airplane mode and uses the app.
- * Usage: node tools/android-check.ts <apk> <output folder> [benchmark.js]. Needs `adb`. Erases the app's data on that device.
- * The benchmark comes from tools/benchmark.ts.
+ * Usage: node tools/android-check.ts <apk> <output folder> [folder of tools/android-files.ts]. Needs `adb`. Erases the app's data on that device.
+ * It runs without `npm ci`, so it imports only files that need no package.
  */
 import { execFileSync } from 'node:child_process'
 import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
+import type { StudyEvent } from '../src/core/events.ts'
+import type { Locale } from '../src/i18n/index.ts'
+import type { ContentIndex } from '../src/knowledge/content.ts'
+import { readProfileFile } from '../src/persistence/backup.ts'
+import { isStudyEvent } from '../src/core/events.ts'
+import { entryFor } from '../tests/shared/answers.ts'
+import { addEvents, readEvents, sessionAt } from '../tests/shared/sessions.ts'
 import type { Timing } from './simulation/benchmark.ts'
 
-const [apk, out, benchmark] = process.argv.slice(2)
+const [apk, out, files] = process.argv.slice(2)
 if (!apk || !out) throw new Error('Usage: node tools/android-check.ts <apk> <output folder>')
 mkdirSync(out, { recursive: true })
 
@@ -67,6 +74,45 @@ const click = async (names: string) => { if (!await see(`!!${buttonNamed(names)}
 const choose = async (name: string, index: number) => { await evaluate(`document.querySelectorAll('input[name=${name}]')[${index}].click()`); await sleep(300) }
 const language = async (value: string) => { await evaluate(`(() => { const select = document.querySelector('select'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(select, '${value}'); select.dispatchEvent(new Event('change', { bubbles: true })) })()`); await sleep(300) }
 const root = (key: string) => evaluate<string>(`document.documentElement.dataset.${key} ?? document.documentElement.${key}`)
+
+/** Types like a keyboard would, as far as the page can tell. */
+const type = (selector: string, text: string) => evaluate(`(() => { const field = document.querySelector(${JSON.stringify(selector)}); Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), 'value').set.call(field, ${JSON.stringify(text)}); field.dispatchEvent(new Event('input', { bubbles: true })) })()`)
+type Shown = { id: string; stage: string; concept: string; item?: string; seed?: number }
+const shown = async () => await until(() => evaluate<Shown | null>(`JSON.parse(document.querySelector('[data-activity]:has(.study__title)')?.dataset.activity ?? 'null')`).catch(() => null), Boolean, 20_000)
+let index: ContentIndex | undefined
+/** Does one activity completely. */
+async function doOne(locale: Locale) {
+  const activity = await shown()
+  if (!activity) throw new Error('No activity on the screen')
+  if (activity.item && activity.stage === 'activity') {
+    index ??= await evaluate<ContentIndex>(`fetch('/content/index.json').then((response) => response.json())`)
+    const entry = entryFor(index.concepts.find(({ id }) => id === activity.concept)!.items.find(({ id }) => id === activity.item)!, activity.seed!, locale)
+    if ('option' in entry) await evaluate(`document.querySelector('input[value="${entry.option}"]').click()`)
+    else if ('typed' in entry) await type('.study__field input', entry.typed[0]!)
+    else {
+      await type('textarea', 'Texto'); await sleep(300)
+      await evaluate(`document.querySelector('.study__actions .button--primary').click()`); await sleep(300)
+      await evaluate(`document.querySelectorAll('.study__rubric input').forEach((input) => input.click())`)
+    }
+    await sleep(300)
+    await evaluate(`document.querySelector('.study__actions .button--primary').click()`)
+    if (!await see(`!!document.querySelector('.feedback--right')`)) throw new Error(`No feedback for ${JSON.stringify(activity)}`)
+  }
+  await click('Continue|Continuar')
+  return await until(() => evaluate<boolean>(`!(document.querySelector('[data-activity]')?.dataset.activity ?? '').includes(${JSON.stringify(activity.id)})`).catch(() => false), Boolean)
+}
+const events = () => evaluate<Record<string, StudyEvent[]>>(`(${readEvents.toString()})()`)
+const eventCount = async () => Object.values(await events()).flat().length
+/** Restarts the app inside a chosen activity. */
+async function situation(activity: Parameters<typeof sessionAt>[0], spent: number, device: string) {
+  // The clock of the device decides what "today" is.
+  const [at, utcOffsetMinutes] = await evaluate<[number, number]>('[Date.now(), -new Date().getTimezoneOffset()]')
+  await evaluate(`(${addEvents.toString()})(${JSON.stringify(sessionAt(activity, { at, utcOffsetMinutes, spent, device }))})`)
+  shell(`am force-stop ${id}`); start()
+  await click('Continue studying|Continuar estudo')
+  await shown()
+}
+const privateFile = (command: string) => attempt(`run-as ${id} ${command}`)
 
 /** Where the page sits on the screen, and the frames of the system bars, in physical pixels. */
 async function edges() {
@@ -128,8 +174,15 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
     await click('Pause|Pausar')
   }
 
+  // A real session, chosen by the engine.
+  await click('Continue studying')
+  let done = 0
+  for (; done < 4 && await doOne('en-US'); done++);
+  check('several activities can be studied', done === 4, done)
+  await click('Pause')
+
   // Typing with the real on-screen keyboard.
-  await click('Continue studying|Continuar estudo')
+  await situation({ concept: 'mat.porcentagem.variacao', item: 'preco-original' }, 0, 'check-1')
   const edge = await edges()
   const field = await evaluate<[number, number]>(`(() => { const box = document.querySelector('.field').getBoundingClientRect(); return [box.left + box.width / 2, box.top + box.height / 2] })()`)
   shell(`input tap ${Math.round(edge.left + field[0] * edge.scale)} ${Math.round(edge.offset + field[1] * edge.scale)}`)
@@ -161,6 +214,14 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   await closeKeyboard()
   press('KEYCODE_BACK')
   check('back pauses the session', await see(`!!${buttonNamed('Continue studying')}`))
+  const typed = await eventCount()
+  await click('Continue studying'); await type('.study__field input', '7/2'); await sleep(1500)
+  shell(`am force-stop ${id}`); start()
+  await click('Continue studying')
+  check('a forced stop inside a question keeps what was typed', await see(`document.querySelector('.field')?.value === '7/2'`))
+  check('and everything studied before', await eventCount() >= typed)
+  await type('.study__field input', '162'); await sleep(600)
+  press('KEYCODE_BACK'); await sleep(500)
   await click('Settings'); press('KEYCODE_BACK')
   check('back closes a window', await see(`!document.querySelector('dialog')`))
   check('the app is still in front', isInFront())
@@ -171,19 +232,69 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   start()
   check('and returning resumes it', pid() === before && await see(`!!${buttonNamed('Continue studying')}`))
 
-  // Finishing, with the answer typed before all the interruptions.
-  await click('Continue studying'); await click('Check')
-  check('the answer is checked', await see(`!!document.querySelector('.feedback--right')`))
-  await click('Continue'); await evaluate(`document.querySelectorAll('.pick input')[0].click()`); await click('Check'); await click('Finish')
-  check('the session finishes', await see(`!!${buttonNamed('Start studying')}`))
+  // Answering, with what was typed before all the interruptions.
+  await click('Continue studying')
+  check('the typed answer survived everything', await see(`document.querySelector('.field')?.value === '162'`))
+  await doOne('en-US')
+  await click('Pause')
 
   // Storage.
   const kept = async () => await see(`document.documentElement.dataset.style === 'aero' && document.documentElement.lang === 'en-US' && document.documentElement.dataset.theme === 'light'`)
   press('KEYCODE_HOME'); await sleep(2000)
   shell(`am force-stop ${id}`); start()
   check('settings survive a forced stop', await kept())
+  const known = await eventCount()
   adb('install', '-r', apk); start()
-  check('settings survive an app update', await kept())
+  check('settings and progress survive an app update', await kept() && await eventCount() === known)
+
+  if (files) {
+    const problems = await evaluate<string[]>(readFileSync(`${files}/storage.js`, 'utf8'), 120_000)
+    check('IndexedDB does everything a storage must', problems.length === 0, problems)
+
+    // A copy from the web comes in, is studied, and goes out again.
+    const copy = readFileSync(`${files}/web-copy.json`, 'utf8')
+    await click('Settings')
+    await evaluate(`(() => { const transfer = new DataTransfer(); transfer.items.add(new File([${JSON.stringify(copy)}], 'copy.json')); const input = document.querySelector('input[type=file]'); input.files = transfer.files; input.dispatchEvent(new Event('change', { bubbles: true })) })()`)
+    await see(`!!document.querySelector('.copy__found')`)
+    await evaluate(`document.querySelector('.copy__found .button--primary').click()`)
+    check('a copy from the web opens', await see(`document.querySelector('.home__today')?.textContent.includes('Web student')`))
+    await click('Start studying|Começar estudo|Continue studying|Continuar estudo')
+    await doOne(await root('lang') as Locale)
+    await click('Pause|Pausar'); await click('Settings|Configurações'); await click('Save a copy|Salvar uma cópia')
+    const saved = await until(() => privateFile('sh -c "cat cache/shared/*"'), (text) => text.endsWith('}'), 20_000)
+    screenshot('share')
+    const before = readProfileFile('mentarium', copy, isStudyEvent), after = readProfileFile('mentarium', saved, isStudyEvent)
+    if ('problem' in before || 'problem' in after) check('the copy to share is complete', false, { before: 'problem' in before, after: saved.slice(0, 200) })
+    else {
+      const kept = new Map(after.events.map((event) => [event.id, JSON.stringify(event)]))
+      check('the copy to share has everything from the web, and what was studied here', before.events.every((event) => kept.get(event.id) === JSON.stringify(event)) && after.events.length > before.events.length && after.profile.id === before.profile.id)
+    }
+    await sleep(1500); press('KEYCODE_BACK')
+    await until(isInFront, Boolean, 10_000)
+    check('closing the share sheet returns to the app', isInFront() && await see(`!!document.querySelector('dialog')`))
+    shell(`am force-stop ${id}`); start()
+    check('with two students, the app asks who is studying', await see(`document.querySelectorAll('.students__one').length === 2`))
+    // The first student goes on, alone.
+    await evaluate(`[...document.querySelectorAll('.students__one')].find((button) => button.textContent.includes('Web student')).click()`)
+    await click('Settings|Configurações'); await click('Delete this student|Excluir este estudante'); await click('Delete everything|Excluir tudo')
+    await see(`document.querySelectorAll('.students__one').length === 1`)
+    await evaluate(`document.querySelector('.students__one').click()`)
+    check('a deleted student leaves nothing behind', Object.keys(await events()).length === 1)
+  }
+
+  // The day ends, which writes an automatic backup. Then the system loses the databases.
+  await situation({ concept: 'mat.porcentagem.variacao', item: 'preco-original' }, 59.95 * 60_000, 'check-2')
+  check('the session ends by itself after 60 minutes', await see(`!!${buttonNamed('Back to home')}`, 60_000))
+  screenshot('summary')
+  await click('Back to home')
+  const all = await eventCount(), backups = privateFile('ls files/backups').split('\n').filter(Boolean)
+  check('the session leaves an automatic backup', backups.length === 1, backups)
+  for (const [what, prefix] of [['the database of the student', 'mentarium-profile-'], ['every database', 'mentarium-']] as const) {
+    await evaluate(`indexedDB.databases().then((list) => Promise.all(list.filter(({ name }) => name.startsWith('${prefix}')).map(({ name }) => new Promise((resolve) => { indexedDB.deleteDatabase(name).onsuccess = resolve }))))`)
+    shell(`am force-stop ${id}`); start()
+    check(`the backup brings everything back after losing ${what}`, await see(`!!document.querySelector('.notice')`) && await eventCount() === all && await kept(), { all, now: await eventCount() })
+    await click('Got it')
+  }
 
   // Rough measurements. Emulator numbers only show large changes; see docs/ARCHITECTURE.md for the targets.
   const times: number[] = []
@@ -192,8 +303,8 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   await kept(); await sleep(3000)
   note(`Memory in Aero: ${Math.round(Number(/TOTAL(?: PSS:)?\s+(\d+)/.exec(shell(`dumpsys meminfo ${id}`))?.[1]) / 1024)} MB, app process only`)
 
-  if (benchmark) {
-    const { expected, ...engine } = await evaluate<Timing & { expected: number }>(readFileSync(benchmark, 'utf8'), 240_000)
+  if (files) {
+    const { expected, ...engine } = await evaluate<Timing & { expected: number }>(readFileSync(`${files}/benchmark.js`, 'utf8'), 240_000)
     note(`Engine with one year of study (${engine.events} events, ${engine.megabytes.toFixed(1)} MB, ${engine.concepts} concepts): choosing takes ${engine.median.toFixed(1)} ms (median), ${engine.worst.toFixed(1)} ms (worst). Reading the whole log takes ${Math.round(engine.replay)} ms`)
     check('choosing the next activity takes less than 100 ms', engine.worst < 100, engine.worst)
     check('the engine makes the same choices as on a computer', engine.fingerprint === expected, engine)

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the folder where a copy is placed before it is shared. -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+</paths>

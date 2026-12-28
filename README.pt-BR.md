@@ -9,7 +9,7 @@ Você abre, clica em **Começar estudo** e segue as atividades por no máximo 60
 ![Estilo Moderno: um cartão branco sobre um fundo claro e discreto](docs/screenshots/modern-desktop-home-day-pt-BR.jpg)
 ![Estilo Frutiger Aero: um cartão de vidro sobre um lago ensolarado, colinas verdes e prédios brancos futuristas](docs/screenshots/aero-desktop-home-day-pt-BR.jpg)
 
-> **Situação: prévia do design. Já existem um primeiro conjunto de conteúdo de estudo e o motor de aprendizagem, mas nenhuma tela os usa ainda.** Veja [docs/PROGRESS.md](docs/PROGRESS.md).
+> **Situação: já dá para estudar todos os dias, com um primeiro conjunto de 25 assuntos.** O conteúdo foi conferido por IA, ainda não por professores. Veja [docs/PROGRESS.md](docs/PROGRESS.md).
 
 ## Princípios
 
@@ -22,7 +22,9 @@ Você abre, clica em **Começar estudo** e segue as atividades por no máximo 60
 
 ## Instalação e uso
 
-Ainda não há versão pública, apenas uma prévia do design com duas atividades de exemplo. Para executá-la, instale o [Node.js](https://nodejs.org/) 24 ou mais recente e então:
+Abra **<https://queirozzzzzzzzzz.github.io/mentarium/>** em um computador ou celular. Funciona sem internet depois da primeira visita e pode ser instalado como um aplicativo, sem conta. O [guia ilustrado](docs/guide/README.pt-BR.md) explica a instalação, o uso diário, vários estudantes no mesmo aparelho e como levar o progresso para outro aparelho.
+
+Para executá-lo a partir do código-fonte, instale o [Node.js](https://nodejs.org/) 24 ou mais recente e então:
 
 ```
 git clone https://github.com/Queirozzzzzzzzzz/mentarium.git
@@ -34,16 +36,7 @@ npm run preview
 
 Abra <http://localhost:4173/mentarium/>. Para executar todas as verificações, use `npx playwright install chromium` uma vez e depois `npm run check`.
 
-Há uma versão de teste para Android, voltada a desenvolvedores. Veja [como instalá-la](docs/TESTING.md#installing-a-test-build).
-
-A partir da Fase 4, o Mentarium vai:
-
-- Abrir em uma página pública e ser instalado em computadores e celulares, sem conta.
-- Oferecer um aplicativo Android, feito com o mesmo código. A publicação no Google Play está prevista para a última fase.
-- Permitir vários estudantes no mesmo dispositivo, cada um com seu próprio progresso.
-- Levar o progresso de um estudante para outro dispositivo por meio de um arquivo de exportação.
-
-Um guia ilustrado nos dois idiomas, para quem não tem conhecimento técnico, acompanhará essa versão. Veja o [roteiro](docs/ROADMAP.md).
+Um aplicativo Android é feito com o mesmo código. Por enquanto, ele é uma versão de teste para desenvolvedores. Veja [como instalá-la](docs/TESTING.md#installing-a-test-build). A publicação no Google Play está prevista para a última fase do [roteiro](docs/ROADMAP.md).
 
 ## Documentação
 

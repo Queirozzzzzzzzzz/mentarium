@@ -3,6 +3,7 @@
  * ("answered 12 after one hint"), never conclusions ("mastered").
  */
 export interface EventBase {
+  /** `<device>.<number>`, unique everywhere. Numbers count up on each device. */
   id: string
   /** Milliseconds since 1970. */
   at: number
@@ -37,3 +38,51 @@ export type StudyEvent = EventBase & (
   | { type: 'session_completed'; activeMs: number }
   | { type: 'settings_changed'; settings: Record<string, unknown> }
 )
+
+export const eventId = (device: string, number: number): string => `${device}.${number}`
+export function originOf(id: string): { device: string; number: number } {
+  const dot = id.lastIndexOf('.')
+  return { device: id.slice(0, dot), number: Number(id.slice(dot + 1)) }
+}
+
+/**
+ * The one order in which a log is read, whatever the order in which its events arrived.
+ * Sessions of two devices never mix, even when their times overlap: an answer always follows its own question.
+ */
+export function inOrder(events: readonly StudyEvent[]): StudyEvent[] {
+  const list = events.map((event) => ({ event, ...originOf(event.id), start: event.at }))
+  list.sort((a, b) => (a.device < b.device ? -1 : a.device > b.device ? 1 : a.number - b.number))
+  let device: string | undefined, session: number | undefined
+  for (const entry of list) {
+    if (entry.device !== device) { device = entry.device; session = undefined }
+    if (entry.event.type === 'session_started') session = entry.event.at
+    entry.start = session ?? entry.event.at
+    if (entry.event.type === 'session_completed') session = undefined
+  }
+  // Sorting is stable, so each device keeps its own order.
+  return list.sort((a, b) => a.start - b.start || (a.device < b.device ? -1 : a.device > b.device ? 1 : 0)).map(({ event }) => event)
+}
+
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value)
+const isText = (value: unknown) => typeof value === 'string'
+const isAmount = (value: unknown) => typeof value === 'number' && Number.isFinite(value)
+const isTime = (value: unknown) => isAmount(value) && (value as number) >= 0 && (value as number) <= 86_400_000
+const isGiven = (value: unknown) => isAmount(value) || isText(value) || (Array.isArray(value) && value.every(isAmount))
+const isActivity = (value: unknown) => isObject(value) && [value['kind'], value['concept'], value['level'], value['why']].every(isText)
+  && [value['item'], value['part'], value['onBehalfOf']].every((part) => part === undefined || isText(part)) && (value['seed'] === undefined || isAmount(value['seed']))
+  && isObject(value['terms']) && Object.values(value['terms']).every(isAmount)
+const shapes: Record<StudyEvent['type'], (event: Record<string, unknown>) => boolean> = {
+  session_started: (event) => isText(event['session']) && isAmount(event['utcOffsetMinutes']) && isText(event['engine']) && isText(event['content']),
+  activity_presented: (event) => isActivity(event['activity']),
+  hint_used: (event) => isTime(event['activeMs']),
+  answer_submitted: (event) => isGiven(event['given']) && typeof event['correct'] === 'boolean' && (event['misconception'] === undefined || isText(event['misconception'])) && isTime(event['activeMs']),
+  explanation_viewed: (event) => isTime(event['activeMs']),
+  session_paused: (event) => isTime(event['activeMs']),
+  session_completed: (event) => isTime(event['activeMs']),
+  settings_changed: (event) => isObject(event['settings']),
+}
+/** For events that come from outside, such as an imported file. */
+export function isStudyEvent(value: unknown): value is StudyEvent {
+  return isObject(value) && typeof value['id'] === 'string' && /^.+\.\d+$/.test(value['id']) && isAmount(value['at']) && value['schema'] === 1
+    && typeof value['type'] === 'string' && Object.hasOwn(shapes, value['type']) && shapes[value['type'] as StudyEvent['type']](value)
+}

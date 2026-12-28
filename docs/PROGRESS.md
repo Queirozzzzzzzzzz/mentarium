@@ -4,21 +4,17 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 
 ## Now
 
-- **Phase 3 is built**: the adaptive engine, reviews, and the simulated students that test it. No screen uses it yet.
-- **The 25 seed concepts are `cross_checked` by AI, not by people.** See [validation status](CONTENT_FORMAT.md#validation-status) and [what needs a person](#for-human-review).
-- **Two of the engine's initial targets are not met in simulation:** time spent on known material, and beating random choice for students already at ENEM level. See [the results](TESTING.md#simulated-students).
-- **Waiting for the owner:** the [checklist on a real phone](TESTING.md#checklist-for-a-real-phone), which also includes uninstalling any copy from before Phase 2 once.
-- **Next:** Phase 4, the guided daily session. It needs the owner's go-ahead.
+- **Phase 4 is built**: daily sessions chosen by the engine, student profiles, copies, automatic backups on Android, and a public web app at <https://queirozzzzzzzzzz.github.io/mentarium/>.
+- **Next:** Phases 5 and 6, approved by the owner on 2026-12-27. Phase 7 needs a new go-ahead.
+- **Waiting for a person:** the [phone checklist](TESTING.md#checklist-for-a-real-phone), the [installation checklist](TESTING.md#checklist-for-installing-the-web-app) on Windows, Android and iOS, and the [content review](#for-human-review). The 25 seed concepts are `cross_checked` by AI only.
+- **Two of the engine's initial targets are improved but still not met in simulation:** time spent on known material, and beating random choice for students already at ENEM level. See [the results](TESTING.md#simulated-students).
 
 ## What exists
 
-- Home, study and settings screens, in pt-BR and en-US, in two visual styles (Modern by default, and Frutiger Aero), light and dark.
-- The study screen runs two sample activities from `src/ui/preview/`. They are temporary: Phase 4 replaces them with the engine's choices.
-- `src/engine` turns an event log into the next activity and its reason. Nothing is stored yet: profiles and IndexedDB come in Phase 4.
+- `src/study` runs a session on top of the engine, `src/app` opens profiles and joins them with storage, and `src/ui` shows it. Start reading at `src/main.tsx`.
 - History, Progress and World open a "still being built" message.
-- Preferences are saved in `localStorage` through `PreferenceStore`. Phase 4 moves them into student profiles. A half-finished activity is kept in memory only, so it is lost if the app is closed.
 - An Android debug APK, built by CI and checked on emulators. See [how to install it](TESTING.md#installing-a-test-build).
-- The web app was tested in Chromium only. Real Windows, Android and iOS installs of the PWA are checked in Phase 4, after deployment.
+- No published question uses several steps yet. The app supports them, tested with an invented one.
 
 ## For human review
 
@@ -37,15 +33,6 @@ AI review found no wrong answer key, and its corrections are applied. These poin
 
 - With a WebView older than 140, the strips behind the system bars take the phone's light or dark colour, not the app's.
 - With Android 10, only the installation and the message about an outdated WebView were tested. Emulators there have no newer WebView.
-
-## Phase 4 starting point
-
-1. Read Persistence and Internationalization in ARCHITECTURE, and `src/core/events.ts`.
-2. The loop is `planNext(state, graph, now)`, then events, then `apply(state, event, graph)`. `tools/simulation/run.ts` is a complete example. At startup, `replay` the log.
-3. Build the graph from concepts that pass `isPublished`. Always pass an item through `instantiate(item, seed)`, with the seed of the activity.
-4. The interface must stop at 60 active minutes, even inside an activity: the engine only refuses to start one that may not fit.
-5. `src/ui/reasons.ts` gives the message for each reason.
-6. Add the license of `ts-fsrs` to `public/third-party-licenses.txt` when the app first ships it.
 
 ## Decisions
 
@@ -77,13 +64,15 @@ AI review found no wrong answer key, and its corrections are applied. These poin
 | 2026-12-27 | A level opens when the easier ones are probably sufficient, not fully proven. |
 | 2026-12-27 | The engine learns how well lessons work for each student. It cut false mastery for slow learners from about 27% to 9%. |
 | 2026-12-27 | Engine maths gives the same bits in every browser. |
+| 2026-12-27 | Automatic backups are restored without asking, because restoring only adds. |
+| 2026-12-27 | One window at a time uses a profile. Each copy of a profile numbers its events apart. |
 
 ## Open questions
 
 - Which real Android phone will be used for testing, and its Android version and memory?
 - Is the name "Mentarium" free to use on Google Play and as a trademark?
 - What does the *ECA Digital* require of a free educational app without data collection?
-- Does IndexedDB survive low storage and phone transfer in the Android app? Test in Phase 4.
+- Does IndexedDB survive low storage and phone transfer in the Android app? Needs a real phone. The automatic backup covers low storage.
 - ENEM 2027 dates and rules: check when Inep publishes the edital.
 - USP weights for ENEM 2027 results: check the next ENEM-USP resolution.
 - Fuvest 2028 question counts: confirm in the official manual.

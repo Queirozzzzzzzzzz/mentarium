@@ -8,6 +8,9 @@ const translators: Record<Locale, Translate<typeof enUS>> = {
   'pt-BR': createTranslator<typeof enUS>(ptBR, 'pt-BR'),
 }
 
+/** For text needed before there is a screen. */
+export const translatorFor = (locale: Locale) => translators[locale]
+
 const LocaleContext = createContext<Locale>('en-US')
 
 export function LanguageProvider({ locale, children }: { locale: Locale; children: ReactNode }) {

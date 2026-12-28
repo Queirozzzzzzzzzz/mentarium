@@ -28,3 +28,8 @@ export function formatNumber(value: number, locale: Locale, options?: Intl.Numbe
 export function formatReais(value: number, locale: Locale): string {
   return formatNumber(value, locale, { style: 'currency', currency: 'BRL' })
 }
+
+/** A day, as "5 de janeiro de 2027". */
+export function formatDate(at: number, locale: Locale, options: Intl.DateTimeFormatOptions = { dateStyle: 'long' }): string {
+  return new Intl.DateTimeFormat(locale, options).format(at)
+}

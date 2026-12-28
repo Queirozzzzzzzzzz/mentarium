@@ -29,6 +29,7 @@ describe.each([['modern', 'light'], ['modern', 'dark'], ['aero', 'light'], ['aer
     for (const surface of ['surface', 'surface-2']) for (const base of [0, 255]) expect(contrast(token(name), over(token(surface), base))).toBeGreaterThanOrEqual(4.5)
   })
   test('primary button', () => expect(contrast(token('on-primary'), token('primary'))).toBeGreaterThanOrEqual(4.5))
+  test('symbol keys and notices', () => { for (const base of ['key', 'notice']) expect(contrast(token('text'), token(base))).toBeGreaterThanOrEqual(4.5) })
   test('focus ring', () => expect(contrast(token('focus'), token('field'))).toBeGreaterThanOrEqual(3))
 })
 

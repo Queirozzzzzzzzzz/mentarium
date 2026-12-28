@@ -77,22 +77,24 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 
 ## Phase 4: Guided daily session
 
-- [ ] Open, click, study, summary: no planning decisions required.
-- [ ] Supports numeric, choice, open and multistep answers.
-- [ ] A reload at any point loses at most the answer being typed.
-- [ ] Two profiles on one device share no data: mastery, history, schedule, reviews, XP, settings or world.
-- [ ] A profile exported on one device imports completely on another. Importing twice changes nothing.
-- [ ] Storage is used only through the `ProfileStore` interface, shown by an in-memory version passing the same tests.
-- [ ] Each profile keeps its own language. Switching mid-session keeps the activity, the typed answer and all progress.
-- [ ] Updating from the previous build preserves all progress.
-- [ ] A complete session works offline.
+- [x] Open, click, study, summary: no planning decisions required.
+- [x] Supports numeric, choice, open and multistep answers.
+- [x] A reload at any point loses at most the answer being typed.
+- [x] Two profiles on one device share no data: mastery, history, schedule, reviews, XP, settings or world.
+- [x] A profile exported on one device imports completely on another. Importing twice changes nothing.
+- [x] Storage is used only through the `ProfileStore` interface, shown by an in-memory version passing the same tests.
+- [x] Each profile keeps its own language. Switching mid-session keeps the activity, the typed answer and all progress.
+- [x] Updating from the previous build preserves all progress.
+- [x] A complete session works offline.
 - [ ] The Android app passes the same session, profile and storage tests as the web app.
 - [ ] Closing the Android app from the system at any point loses at most the last moments of typing.
 - [ ] The automatic backup restores a profile after its database is deleted.
 - [ ] A profile moves from web to Android and back with nothing lost.
-- [ ] Fractions, powers, roots and negative numbers can be entered by touch, without switching keyboards.
-- [ ] Publicly deployed to GitHub Pages, and installed successfully on Windows, Android and iOS.
-- [ ] An illustrated user guide in both languages covers installing, profiles, daily use, backup and moving devices. A non-technical person can follow it unaided.
+- [x] Fractions, powers, roots and negative numbers can be entered by touch, without switching keyboards.
+- [ ] Publicly deployed to GitHub Pages.
+- [ ] Installed successfully on Windows, Android and iOS. *Needs a person: see the [checklist](TESTING.md#checklist-for-installing-the-web-app).*
+- [x] An illustrated [user guide](guide/README.md) in both languages covers installing, profiles, daily use, backup and moving devices.
+- [ ] A non-technical person can follow it unaided. *Needs a person.*
 
 ## Phase 5: History and progress
 

@@ -8,15 +8,15 @@ One TypeScript codebase for web, desktop, Android and, later, iOS. No backend.
 |---|---|---|
 | App | React 19, Vite 8, `vite-plugin-pwa` | Static hosting, offline support |
 | Language | TypeScript 6.0.x | On 2026-12-27, `typescript-eslint` required `<6.1`, which rules out TypeScript 7 |
-| Storage | IndexedDB through `idb` | Few stores and simple queries, so Dexie is unnecessary |
+| Storage | IndexedDB through `idb` (about 1 kB) | Few stores and simple queries, so Dexie is unnecessary |
 | Spaced repetition | `ts-fsrs`, behind `src/engine/memory.ts` | Maintained, MIT, replaceable. Only its FSRS-6 formulas are used, about 5 kB |
-| Maths | KaTeX; small custom SVG plotter | Avoids a heavy graphing library |
+| Maths | KaTeX; small custom SVG plotter | Avoids a heavy graphing library. KaTeX (77 kB compressed) loads apart from the app, and only its WOFF2 fonts ship |
 | Content | YAML compiled to JSON, validated with Zod | In JSON, an unescaped `\frac` silently becomes a form feed |
-| Android | Capacitor 9 around the same web build | See [Platforms](#platforms) |
+| Android | Capacitor 9 around the same web build, with its App, Filesystem and Share plugins | See [Platforms](#platforms). Filesystem writes the automatic backups, and Share hands over a saved copy |
 | Languages | Small typed `src/i18n` module and the browser's `Intl` | Two languages need no library; missing messages become type errors |
 | Tests | Vitest, Playwright, axe | Unit, property, end-to-end, accessibility. Random histories come from our own seeded generator, so no property-testing library is needed |
 
-Versions are pinned exactly. `idb` is added in Phase 4, which first needs it. That phase is also the first to ship `ts-fsrs` to students, with its license. YAML, Zod and KaTeX are used only while building for now, so they add nothing to the app. KaTeX will ship from Phase 4, to draw formulas. There is no state library or router: the app has few screens, and React's built-ins are enough.
+Versions are pinned exactly. YAML and Zod are used only while building, so they add nothing to the app. There is no state library or router: the app has few screens, and React's built-ins are enough.
 
 ## Modules
 
@@ -28,7 +28,9 @@ src/engine        mastery, diagnosis, retention, scheduler
 src/knowledge     knowledge graph, content loading
 src/exercises     templates, answer checking
 src/exams         blueprints, assessments, simulations
-src/persistence   storage, migrations, backup
+src/study         one session: the log, the active time, what is on the screen
+src/app           one open profile, the list of profiles, copies and backups
+src/persistence   storage, migrations, backup files
 src/platform      adapters for files, lifecycle and storage durability
 src/progress      history and metrics
 src/world         XP, achievements, world state
@@ -41,7 +43,8 @@ src/ui            Mentarium's screens and message catalogs
 Folders appear when first needed. Dependency rules, enforced by `eslint.config.js` and tested in `tests/unit/boundaries.test.ts`:
 
 - `core` imports nothing from other modules.
-- `engine`, `knowledge`, `exercises`, `exams`, `progress` and `world` are pure. They never import React, the DOM, `persistence` or `platform`.
+- `engine`, `knowledge`, `exercises`, `exams`, `study`, `progress` and `world` are pure. They never import React, the DOM, `persistence` or `platform`.
+- `app` joins `study` and `persistence`. It knows no screens or languages, and receives what it needs from `platform`.
 - Only `platform` may import `@capacitor/*`. Everything else uses its interfaces.
 - `design`, `i18n` and `platform` import nothing from the project, and `persistence` never imports the interface.
 - Only `ui` and `design` import React.
@@ -53,7 +56,7 @@ Folders appear when first needed. Dependency rules, enforced by `eslint.config.j
 
 | Platform | Delivery | Status |
 |---|---|---|
-| Web, Windows, macOS, Linux | PWA on GitHub Pages | Phase 4 |
+| Web, Windows, macOS, Linux | PWA on GitHub Pages | Published from Phase 4 |
 | Android 10 or newer | Capacitor app, eventually on Google Play. The PWA also works | Built from Phase 1, published in Phase 10 |
 | iOS | PWA first. A Capacitor app is possible later | Kept possible, not planned |
 
@@ -87,14 +90,16 @@ Capacitor's cost is that the interface runs in Android's WebView, so speed depen
 
 ### Platform adapters
 
-`src/platform` holds small interfaces, each with a web version and a native one. An adapter is added only when a feature needs it: today, the back button and system bars.
+`src/platform` holds small interfaces, each with a web version and a native one. An adapter is added only when a feature needs it.
 
 | Adapter | Web | Android |
 |---|---|---|
-| Backup files | Download and file picker | System share sheet and file picker |
+| Saved copies | Download and file picker | System share sheet and file picker |
+| Private files | None | A folder of the app, for automatic backups |
+| One window at a time | Web Locks | The same |
 | Lifecycle | Page visibility events | The same, plus the back button |
 | System bars | Not needed | Clock and battery icons follow the app's light or dark appearance |
-| Storage durability | Request persistent storage | The same, plus an automatic backup file |
+| Storage durability | Request persistent storage when study starts | The same, plus an automatic backup file |
 
 No adapter is needed for language, visual style, theme, reduced motion or number entry: web standards cover them. Mentarium should need **no runtime permission**. Future reminders or sounds would each need their own decision.
 
@@ -113,12 +118,12 @@ No adapter is needed for language, visual style, theme, reduced motion or number
 | `INTERNET` | Capacitor's default, **removed**. All files are inside the app, so it cannot reach the network at all |
 | `io.github.queirozzzzzzzzzz.mentarium.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` | Added by AndroidX and private to the app. It stops other apps from sending it internal messages, and is never shown to the user |
 
-CI fails if any other permission appears. Capacitor's file-sharing component is also removed until the backup feature needs it.
+CI fails if any other permission appears. The file-sharing component can hand over only the folder where a copy is placed before it is shared.
 
 ### Content packaging
 
 - All content ships inside the app: no download server and no first-run wait.
-- The compiler produces one pack per area, loaded when needed, which keeps memory low.
+- The compiler produces one pack per area, loaded when needed, which keeps memory low. `content/index.json` holds what the engine needs about every published concept, plus titles, and is loaded at startup.
 - Measured on the 25 seed concepts: 0.26 MB, or about 10 kB per concept in both languages. At the [planned 600 concepts](CURRICULUM.md), that is about 6 MB, or 2 MB compressed. Even with three times as many items per concept it stays far below the size target. Images are not included.
 
 ### Performance targets
@@ -205,20 +210,20 @@ Planned parts with the same potential:
 
 | Part | Linguarium | Cantarium |
 |---|---|---|
-| Event log, profiles, backup, merge | Yes | Yes |
-| Later parts of `src/platform` | Yes | Yes, plus microphone access and low-delay audio, which may need native code |
+| Event log and profiles (`src/persistence` is generic; `src/app/profiles.ts` nearly so) | Yes | Yes |
+| `src/platform` | Yes | Yes, plus microphone access and low-delay audio, which may need native code |
 | Review scheduling (FSRS wrapper) | Yes, and closer to its original use | Partly: a motor skill is not a remembered fact |
 | Mastery estimate and next-activity scoring | Yes, with other concepts and weights | The structure, not the evidence model |
 | Content compiler and translation checks | Yes | Yes |
 | XP rules and world | Yes | Yes |
 
-Not reusable yet: `StudyScreen` mixes its generic frame (pause, progress, feedback) with exercise types. Split it in Phase 4, when real activity types show where the line belongs. History, progress and gamification follow the same rule when built.
+In `src/ui`, `StudyScreen` is the frame of an activity and `answers.tsx` holds the ways of answering. History, progress and gamification follow the same rule when built.
 
 ## Event log
 
 The source of truth is an append-only list of events: `session_started`, `activity_presented`, `answer_submitted`, `hint_used`, `explanation_viewed`, `session_paused`, `session_completed`, `settings_changed`.
 
-Each event has an id, timestamp, schema version, content version and engine version. Mastery, reviews, history, XP and world are computed from the log, with a cached snapshot for fast startup.
+Each event has an id, a timestamp and a schema version, and each session records the content and engine versions. Mastery, reviews, history, XP and world are computed from the log, with a cached snapshot for fast startup.
 
 Benefits:
 
@@ -231,10 +236,12 @@ Consequences to respect:
 - Events record facts ("answered 12 after one hint"), never conclusions ("mastered").
 - Content ids are permanent. Retired items stay resolvable.
 - Old events are upgraded when read. The stored log is never rewritten.
+- Reading order is fixed: by the start of each session, then by device. Sessions of two devices never mix, so an answer always follows its question.
 
 ## Persistence and backup
 
-- An answer is saved before its feedback appears.
+- Every event is saved before the screen changes. If saving fails, the student stays where they were and is told.
+- Drafts are saved 0.4 seconds after typing stops, and when the app leaves the screen.
 - **IndexedDB is used on every platform.** SQLite is not adopted: it would add a second storage implementation, a native library and a migration, to serve a log that is only appended to and read in order.
 - Reconsider SQLite only if tests show data loss that backups cannot cover, or if startup misses its target after snapshots. The `ProfileStore` interface keeps that change contained.
 - Capacitor [documents](https://capacitorjs.com/docs/guides/storage) that Android can mark IndexedDB as persistent, while iOS may delete it. The automatic backup below covers both, and iOS needs this decision reviewed first.
@@ -245,9 +252,11 @@ Consequences to respect:
 Several independent students can share a device, without accounts.
 
 - Each profile has its **own IndexedDB database**: `mentarium-profile-<uuid>`, with stores `events`, `snapshots`, `settings` and `drafts`. Isolation comes from the structure, not from remembering to filter queries.
-- A small `mentarium-app` database holds only the profile list (id, name, avatar, last used).
+- A small `mentarium-app` database holds only the profile list: id, name, device id, last use and number of events.
+- The first profile is created without asking. The app asks who is studying only when there are several.
+- One window at a time can use a profile. Another one can take it over.
 - Mastery, history, schedule, reviews, XP, settings and world are therefore separate per profile.
-- One profile is active at a time. With a single profile, the app opens straight to the home screen.
+- One profile is active at a time.
 - Profiles separate progress, not access: anyone using the device can open them. The interface says so.
 - Deleting a profile requires confirmation and offers an export first.
 
@@ -260,7 +269,9 @@ Several independent students can share a device, without accounts.
 ### Automatic local backup
 
 - In the native app, each completed session writes the same export file to the app's private folder, keeping the last three.
-- If a profile's database is missing or unreadable at startup, the app offers to restore the newest backup.
+- If a profile's database is empty although it had events, or the whole list is gone, the newest readable backup is restored at once, and the student is told. Restoring only adds, so there is nothing to ask.
+- If a database exists but cannot be read, the app asks before replacing it with a backup.
+- On the web there is no such folder. A loss is said openly, and copies saved by the student are the only protection.
 - Uninstalling removes these files, so the app still reminds the student to export a copy.
 - Android's cloud backup is turned off, because it would send study data to Google. Direct transfer to a new phone stays allowed if tests show it restores correctly.
 
@@ -268,8 +279,8 @@ Several independent students can share a device, without accounts.
 
 Cloud sync is not planned work, but these choices keep it possible without redesign:
 
-- The app depends on a `ProfileStore` interface (append events, read events since a cursor, read and write settings and drafts), never on IndexedDB directly.
-- Every event has a globally unique id, a device id and a per-device sequence number.
+- The app depends on the `ProfileStore` interface (read everything, merge, snapshot), never on IndexedDB directly.
+- Every event id joins a device id and a sequence number. Each copy of a profile gets its own device id, so two copies never give one id to different events.
 - Merging is the union of events by id, in a fixed order. It gives the same result however often it is repeated, and import already uses it.
 - Settings and drafts carry a modification time, and the newest wins.
 
@@ -318,7 +329,7 @@ The preference lives in each profile's settings, changed by a discreet selector.
 
 ## Deployment
 
-- Public on GitHub Pages. GitHub Actions runs checks on every push and deploys `main` from Phase 4.
+- Public on GitHub Pages. GitHub Actions runs checks on every push. When they pass on `main`, it publishes the files that were tested.
 - Installable as a PWA on desktop and mobile. The same build serves both.
 - The deployment contains only the app and content, never student data.
 - Android builds run in GitHub Actions, so no Android tools are needed on the development computer. See [Platforms](#platforms).
@@ -337,7 +348,7 @@ The preference lives in each profile's settings, changed by a discreet selector.
 | Yearly Android target updates | One maintenance update a year, following Capacitor releases |
 | Play policies or review delay publication | The PWA never depends on Play |
 | Live blur is slow on weak phones | Pre-rendered blur (see [VISUAL_IDENTITY](VISUAL_IDENTITY.md)) |
-| Replaying years of events is slow | One year takes about 0.1 s on a computer, and 1.7 s in a browser slowed six times. Snapshots from Phase 4; three years measured in Phase 9 |
+| Replaying years of events is slow | One year takes about 0.1 s on a computer, and 1.7 s in a browser slowed six times. A saved snapshot avoids it at startup; three years measured in Phase 9 |
 | Studying in English does not train reading exams in Portuguese | Official items and simulations stay in Portuguese; settings explain this |
 | Exam rules change | Exams are versioned data, not code |
 | Incorrect educational content | Validation pipeline (see [CONTENT_FORMAT](CONTENT_FORMAT.md)) |

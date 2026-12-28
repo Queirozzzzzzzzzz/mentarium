@@ -71,3 +71,8 @@ export interface ConceptText {
 export type Concept = ConceptStructure & { text: Record<ContentLocale, ConceptText> }
 export interface Source { title: string; author: string; url: string; accessed: string }
 export interface Pack { format: '1.0'; area: Area; sources: Record<string, Source>; concepts: Concept[] }
+
+/** What the engine needs to know about a concept: its logic, never its text. */
+export type ConceptLogic = Pick<ConceptStructure, 'id' | 'area' | 'minutes' | 'prerequisites' | 'relevance' | 'explanations' | 'examples' | 'misconceptions' | 'items'>
+/** Everything about every published concept except its text, which stays in the pack of its area until needed. */
+export interface ContentIndex { format: '1.0'; version: string; concepts: ConceptLogic[]; titles: Record<string, Record<ContentLocale, string>> }

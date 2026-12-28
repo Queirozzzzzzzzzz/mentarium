@@ -18,6 +18,7 @@ Local-first adaptive tutor (ENEM, Fuvest, ITA) with two visual styles: Modern (d
 | Any UI work | [VISUAL_IDENTITY](docs/VISUAL_IDENTITY.md) |
 | XP, achievements, world | [GAMIFICATION](docs/GAMIFICATION.md) |
 | Tests, simulated students | [TESTING](docs/TESTING.md) |
+| Help for students, in both languages | [guide](docs/guide/README.md) |
 
 ## Commands
 
@@ -53,7 +54,7 @@ Local-first adaptive tutor (ENEM, Fuvest, ITA) with two visual styles: Modern (d
 
 - UI and educational content exist in pt-BR and en-US. No user-facing text in code: see [Internationalization](docs/ARCHITECTURE.md#internationalization).
 - Code, technical docs and commit messages in English.
-- Update `README.md` and `README.pt-BR.md` together.
+- Update `README.md` and `README.pt-BR.md` together, and also the two files of `docs/guide`.
 - Every screen works in both visual styles. Colours and materials live only in `src/design/styles`.
 - `src/design`, `src/i18n`, `src/persistence` and `src/platform` stay free of academic logic: see [Reusable parts](docs/ARCHITECTURE.md#reusable-parts).
 - Prefer deleting to abstracting. Justify every new runtime dependency in ARCHITECTURE.

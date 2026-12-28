@@ -3,7 +3,8 @@ import katex from 'katex'
 import { choicesOf, instantiate, isAllowed, toleranceOf, withDerived } from '../../src/exercises/instance.ts'
 import { checkAnswer } from '../../src/exercises/check.ts'
 import { evaluate, namesIn, parseExpression, type Values } from '../../src/exercises/expression.ts'
-import { areas, contentLocales, levels, type Concept, type ConceptText, type Item, type NumericAnswer, type Pack, type Shown, type Source } from '../../src/knowledge/content.ts'
+import { areas, contentLocales, levels, type Concept, type ConceptText, type ContentIndex, type Item, type NumericAnswer, type Pack, type Shown, type Source } from '../../src/knowledge/content.ts'
+import { isPublished } from '../../src/knowledge/graph.ts'
 import { units, type Dimensions } from '../../src/knowledge/units.ts'
 import { placeholder, readText, showNumber } from '../../src/ui/contentText.ts'
 import { createRandom, pick } from '../../src/core/random.ts'
@@ -323,6 +324,13 @@ function checkSimilar(concepts: Concept[], add: Add) {
       if (shared / (a.words.size + b.words.size - shared) > 0.6) add('near-duplicate', a.where, `Almost the same text as ${b.where}`)
     }
   })
+}
+
+/** Read once when the app starts. Only what students may see. */
+export function buildIndex(packs: Pack[]): ContentIndex {
+  const published = packs.flatMap(({ concepts }) => concepts).filter(isPublished)
+  const concepts = published.map(({ id, area, minutes, prerequisites, relevance, explanations, examples, misconceptions, items }) => ({ id, area, minutes, prerequisites, relevance, explanations, examples, misconceptions, items }))
+  return { format: '1.0', version: fingerprint(concepts), concepts, titles: Object.fromEntries(published.map(({ id, text }) => [id, { 'pt-BR': text['pt-BR'].title, 'en-US': text['en-US'].title }])) }
 }
 
 /** One pack per area. Drafts are never packaged. */
