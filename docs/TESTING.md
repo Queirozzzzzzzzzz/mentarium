@@ -88,7 +88,7 @@ Each has a hidden true ability, learning rate and forgetting rate. The engine se
 | Lucky guesser, who also learns slowly | False mastery stays below 10%; gets numeric or unfamiliar items |
 | Missing one prerequisite | The prerequisite is found and repaired, then the topic resumes |
 
-`npm run simulate` prints every measurement for every student, `-- sweep` compares mastery thresholds, and `-- set mastery.ready=0.7` tries a change. Add `--seeds 11,12` or `--students beginner,nearlyReady` to choose what runs. Settings are chosen on seeds 1 to 5, and confirmed on others. A run of one student takes about 3 seconds. The students are in `tools/simulation/student.ts`, on an invented curriculum of 300 concepts, because 25 real ones would run out within weeks. Their model differs from the engine's on purpose, and new learning fades quickly.
+`npm run simulate` prints every measurement for every student, `-- sweep` compares mastery thresholds, and `-- set mastery.ready=0.7` tries a change. Add `--rereading 0.33` to make each new reading of the same text teach a third of the one before. Add `--seeds 11,12` or `--students beginner,nearlyReady` to choose what runs. Settings are chosen on seeds 1 to 5, and confirmed on others. A run of one student takes about 3 seconds. The students are in `tools/simulation/student.ts`, on an invented curriculum of 300 concepts, because 25 real ones would run out within weeks. Their model differs from the engine's on purpose, and new learning fades quickly.
 
 Baselines for comparison: a fixed weekly schedule, and random selection.
 
@@ -107,6 +107,7 @@ Results on 2026-12-27 with engine configuration 2, after 180 days, on average ov
 
 - **Met:** false mastery at the end below 10% for every student. More knowledge per hour than a fixed schedule for every student. More than random selection for six of eight. No day over 60 minutes.
 - **Not met:** beating random selection for two students, one tied and one slightly behind; and spending under 5% of the time on what is already known. For the lucky guesser, false mastery at the moment of the claim is 11%, just over the limit. Later questions correct it. See [the limitations](ADAPTIVE_ENGINE.md#limitations).
+- **Confirmed** on 2026-12-29 with seeds 201 to 204, also unused before: false at the end 1.2% on average and 3.5% at most, 24.9% of the time on what was known, and no day over 60 minutes. The same two students do not beat random selection: 0.15 against 0.16, and 0.13 against 0.17. With `--rereading 0.33` they get 0.15 against 0.14, and 0.11 against 0.11. The targets are judged without that option.
 - The tests in `tests/unit/engine/students-*.test.ts` check the behaviours in the first table. Their limits were set after seeing the first results, and then confirmed with two other random seeds.
 
 Simulations validate the logic, not the teaching. Only real delayed-recall data can do that.

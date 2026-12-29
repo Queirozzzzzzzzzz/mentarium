@@ -20,6 +20,8 @@ export interface Traits {
   luck?: number
   speed?: number
   attends?: (dayNumber: number) => boolean
+  /** What each new reading of the same text teaches, compared with the one before. 1 when not given: as much every time. */
+  rereading?: number
 }
 interface Skill { ability: number; stability: number; at: number; /** Before studying here. */ start: number }
 /** Share remembered after some days. Stability is the number of days until it falls to 0.9. */
@@ -31,6 +33,7 @@ export const sufficientMargin = Math.log(4) / 1.7
 
 export class Student {
   private skills = new Map<string, Skill>()
+  private read = new Map<string, number>()
   private random: () => number
   readonly traits: Traits
   private graph: Graph
@@ -67,8 +70,10 @@ export class Student {
     const first = skill.at === this.start, known = this.isSufficient(id, level, at)
     this.skills.set(id, { ability: now + gain + (skill.ability - now) * 0.7, stability: Math.min(400, first ? (known ? skill.stability * recalled : 4 / (this.traits.forgetting ?? 1)) : skill.stability * spacing), at, start: skill.start })
   }
-  study(id: string, at: number, kind: 'explanation' | 'example', level: number): number {
-    this.grow(id, at, kind === 'explanation' ? 0.45 : 0.4, level)
+  study(id: string, at: number, kind: 'explanation' | 'example', level: number, part: string): number {
+    const text = `${id}/${part}`, times = this.read.get(text) ?? 0
+    this.read.set(text, times + 1)
+    this.grow(id, at, (kind === 'explanation' ? 0.45 : 0.4) * (this.traits.rereading ?? 1) ** times, level)
     return config.time[kind] * 60_000 * (this.traits.speed ?? 1) * (0.7 + 0.6 * this.random())
   }
   answer(id: string, item: Item, at: number): { correct: boolean; hint: boolean; misconception: boolean; ms: number } {

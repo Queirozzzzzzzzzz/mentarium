@@ -166,6 +166,19 @@ Simulated students with a known true ability measure the engine. See [TESTING](T
 - What was tried and dropped, because it did not help on several seeds: treating unconfirmed knowledge as fading, choosing easier questions for reviews, more reviews, and opening concepts with less certainty.
 - One trap: spacing without exceptions raised knowledge per hour, but the beginner ran out of open concepts and studied 26 hours instead of 175. `npm run simulate` now also prints total knowledge and hours.
 
+**A second attempt**, on 2026-12-29, looked for less waste and found none that was real. Configuration 2 stays. Averages on seeds 1 to 5:
+
+| | False at the end | Still true after 90 days | Time on what was known | Knowledge per hour |
+|---|---|---|---|---|
+| Configuration 2 | 1.2% | 96.3% | 24.5% | 0.43 |
+| Learning from each student how much practice teaches, and no value for information | 1.7% | 95.0% | 22.5% | 0.42 |
+| The same, with threshold 0.88 | 1.2% | 96.3% | 24.6% | 0.42 |
+
+- The change seemed to save time, but only by accepting weaker proof. At equal reliability nothing was left. **Compare candidates at equal reliability**, or a looser standard looks like progress.
+- Results on two seeds pointed the wrong way more than once. Use at least five.
+- Also without benefit on two seeds: moving up a level with less certainty, ending the day instead of practising early, and checking prerequisites less often.
+- Rejected without a test: opening a harder level with a lesson. It would probably beat random choice in simulation, but it breaks [the teaching rules](LEARNING_SCIENCE.md#techniques): an attempt comes before any explanation.
+
 - In real use, delayed review results show whether "mastered" held up.
 - Config changes are versioned, noted in PROGRESS, and applied by replaying the log.
 
@@ -173,6 +186,6 @@ Simulated students with a known true ability measure the engine. See [TESTING](T
 
 - With one student, item difficulty begins as an author's estimate.
 - Simulated students test the logic, not whether the teaching works. Their learning and forgetting are invented, and the settings were chosen on them.
-- **About a quarter of simulated time goes to levels the student already knows**, beyond the two questions needed to show it. The original target was 5%, and it is **not met**. Most of the rest comes from the proof itself: a student who has just become sufficient still misses one question in five, so certainty takes several answers. Lessons on known levels take about 6%.
-- For students already at ENEM level, the engine is about as good as choosing questions at random, not better. In this model any hard question teaches, even one never explained, and the engine spends time on confirming and reviewing. Whether this is true of people is unknown.
+- **About a quarter of simulated time goes to levels the student already knows**, beyond the two questions needed to show it. The original target was 5%, and it is **not met**. Most of the rest comes from the proof itself: a student who has just become sufficient still misses one question in five, so certainty takes several answers. Lessons on known levels take about 6%. Even with a threshold of 0.75 it is 21%, so 5% looks out of reach without giving up reliable proof.
+- For students already at ENEM level, choosing at random does as well as the engine or slightly better. The target is **not met**. Much of the reason is in the model: reading the same explanation again teaches as much every time, and random choice gets about a third of its learning from such lessons, while the engine explains only after a mistake. If each new reading taught a third of the one before, the two would be about equal, with the engine slightly ahead. Whether either is true of people is unknown.
 - No numeric exam score is predicted until a method is validated. The app shows readiness indicators.

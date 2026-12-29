@@ -7,7 +7,7 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 - **Phases 4, 5 and 6 are built**: daily sessions, student profiles and copies; History and Progress; XP, achievements and a world that grows with what is mastered. The web app is public at <https://queirozzzzzzzzzz.github.io/mentarium/>.
 - **Next:** Phase 7, which needs the owner's go-ahead. Do not start it without one.
 - **Waiting for a person:** the [phone checklist](TESTING.md#checklist-for-a-real-phone), the [installation checklist](TESTING.md#checklist-for-installing-the-web-app) on Windows, Android and iOS, and the [content review](#for-human-review). The 25 seed concepts are `cross_checked` by AI only.
-- **Two of the engine's initial targets are improved but still not met in simulation:** time spent on known material, and beating random choice for students already at ENEM level. See [the results](TESTING.md#simulated-students).
+- **Two of the engine's initial targets are still not met in simulation:** time spent on known material (25%, target 5%), and beating random choice for students already at ENEM level. A second attempt changed nothing in the engine, because its gain disappeared at equal reliability. Read [what was tried](ADAPTIVE_ENGINE.md#calibration) before trying again.
 - **Memory:** within the 200 MB target on the Android 14 emulator, above it on Android 17 (up to 226 MB). See [the measurements](ARCHITECTURE.md#performance-targets). Measure on the real phone before changing anything.
 
 ## What exists
@@ -72,6 +72,7 @@ AI review found no wrong answer key, and its corrections are applied. These poin
 
 ## Open questions
 
+- Should the 5% target for time on known material be replaced? Reliable proof seems to need more. The owner decides.
 - Which real Android phone will be used for testing, and its Android version and memory?
 - Is the name "Mentarium" free to use on Google Play and as a trademark?
 - What does the *ECA Digital* require of a free educational app without data collection?

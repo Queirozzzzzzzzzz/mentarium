@@ -45,7 +45,7 @@ export function simulate(traits: Traits, graph: Graph, { days = 180, seed = 1, c
       log(now, { type: 'activity_presented', activity })
       const left = config.time.dailyMinutes * minute - activeToday(state, now, config)
       const result = item ? student.answer(activity.concept, item, now) : undefined
-      const ms = result ? result.ms : student.study(activity.concept, now, activity.kind === 'example' ? 'example' : 'explanation', level)
+      const ms = result ? result.ms : student.study(activity.concept, now, activity.kind === 'example' ? 'example' : 'explanation', level, activity.part ?? '')
       if (ms > left) { // The app stops at the limit, whatever is open.
         log(now + left, { type: 'session_paused', activeMs: left }); dayMinutes[n]! += left / minute; cut++
         break
