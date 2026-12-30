@@ -3,7 +3,7 @@
  * After any change, raise `version`, run `npm run simulate` and note the reason in docs/PROGRESS.md.
  */
 export const config = {
-  version: '2',
+  version: '3',
 
   /** Indexes follow `levels`: foundation, enem, enem_advanced, fuvest, ita. */
   difficulty: [-2, -0.8, 0.1, 0.9, 1.9],
@@ -22,9 +22,10 @@ export const config = {
 
   /**
    * How much an answer counts, from 0 to 1. A repeated question counts less, and recovers over `repeatDays`: with new numbers, or with the same text.
+   * After the student read the lesson by choice, a right answer counts like one after a hint for `readingDays`.
    * Below `useful`, an answer proves nothing, so the engine waits or asks something else.
    */
-  evidence: { afterHint: 0.4, selfGraded: 0.5, newNumbers: 0.35, newNumbersAfterLesson: 0.6, sameText: 0.2, repeatDays: 21, sameFamilyToday: 0.7, toPrerequisite: 0.3, againstPrerequisite: 0.1, useful: 0.4, oddsPerAnswer: 0.6 },
+  evidence: { afterHint: 0.4, readingDays: 0.5, selfGraded: 0.5, newNumbers: 0.35, newNumbersAfterLesson: 0.6, sameText: 0.2, repeatDays: 21, sameFamilyToday: 0.7, toPrerequisite: 0.3, againstPrerequisite: 0.1, useful: 0.4, oddsPerAnswer: 0.6 },
 
   /** Chance that ability changed, and by how much. */
   change: { explanation: [0.6, 0.8], example: [0.5, 0.6], wrongAnswer: [0.3, 0.4], rightAnswer: [0.1, 0.4], forgetting: 1.2 },
@@ -64,6 +65,7 @@ export const config = {
    */
   practice: { spacing: 4, known: 2, longest: 30, sureAfterLesson: 0.6 },
 
+  /** `explanation` and `example` are for content that does not say how long it takes. */
   time: { dailyMinutes: 60, startsAtHour: 4, smallestMinutes: 1.5, safety: 1.25, explanation: 2, example: 2, sampleAreaDays: 20, deepMinutes: 25, deepEvery: 5 },
 
   examRamp: { days: 120, peak: 2 },

@@ -39,6 +39,7 @@ Local-first adaptive tutor (ENEM, Fuvest, ITA) with two visual styles: Modern (d
 - Never schedule more than 60 active minutes per day, and never raise workload automatically.
 - Never make the student study what they have demonstrably mastered.
 - Never gate advanced material on overall ENEM readiness. Progress is per concept.
+- Everything needed to learn a concept is inside the app and works offline. Outside resources are optional.
 - Engine code is pure and deterministic: clock and random seed are passed in; no DOM, React or storage imports.
 - The event log is the source of truth. Everything else must be rebuildable from it.
 - Every stored item belongs to one student profile. Profiles never share data.

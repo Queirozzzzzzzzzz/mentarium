@@ -33,5 +33,7 @@ function sorted(value: unknown): unknown {
   if (typeof value !== 'object' || value === null) return value
   return Object.fromEntries(Object.entries(value).sort(([a], [b]) => (a < b ? -1 : 1)).map(([key, inner]) => [key, sorted(inner)]))
 }
+/** What a translation has to match: everything but the search words, which each language chooses for itself. */
+export const translated = (text: unknown): unknown => (typeof text === 'object' && text !== null ? Object.fromEntries(Object.entries(text).filter(([key]) => key !== 'search')) : text)
 /** Changes when the meaning changes, not when comments or spacing do. */
 export const fingerprint = (value: unknown): string => createHash('sha256').update(JSON.stringify(sorted(value))).digest('hex').slice(0, 12)

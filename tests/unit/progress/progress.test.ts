@@ -28,12 +28,20 @@ describe('history', () => {
       started(at('2027-06-01T23:50:00-03:00')), { type: 'activity_presented', at: at('2027-06-01T23:50:00-03:00'), activity: activity('a') }, { type: 'hint_used', at: night, activeMs: minute }, { type: 'answer_submitted', at: night, given: 1, correct: true, activeMs: 2 * minute },
       { type: 'activity_presented', at: night, activity: activity('b') }, { type: 'answer_submitted', at: night, given: 1, correct: false, activeMs: minute }, { type: 'activity_presented', at: night, activity: activity('b') }, { type: 'answer_submitted', at: night, given: 'x', correct: true, self: true, activeMs: minute }, { type: 'session_completed', at: night, activeMs: 0 },
     ]))
-    expect(days).toEqual([{ day: Date.UTC(2027, 5, 1) / day, ms: 5 * minute, lessons: 0, concepts: ['a', 'b'], completed: true, questions: 2, right: 1, helped: 1, self: 1 }])
+    expect(days).toEqual([{ day: Date.UTC(2027, 5, 1) / day, ms: 5 * minute, readMs: 0, lessons: 0, concepts: ['a', 'b'], completed: true, questions: 2, right: 1, helped: 1, self: 1 }])
   })
   test('a session closed by the next one is partial, and leaves no trace on the new day', () => {
     const { days } = historyOf(log([started(at('2027-06-01T19:00:00-03:00')), { type: 'activity_presented', at: at('2027-06-01T19:00:00-03:00'), activity: activity('a') }, { type: 'session_paused', at: at('2027-06-01T19:05:00-03:00'), activeMs: 5 * minute }, { type: 'session_completed', at: at('2027-06-03T19:00:00-03:00'), activeMs: 0 }]))
     expect(days).toHaveLength(1)
     expect(statusOf(days[0]!.day, days[0], days[0]!.day, days[0]!.day + 2)).toBe('partial')
+  })
+  test('lessons opened by choice are shown apart, and never as time of the day', () => {
+    const read = (when: string): Loose => ({ type: 'lesson_read', at: at(when), concept: 'a', readMs: 8 * minute, utcOffsetMinutes: offset } as Loose)
+    // Before any session, inside one, and after it.
+    const { days, answers } = historyOf(log([read('2027-05-30T10:00:00-03:00'), started(at('2027-06-01T19:00:00-03:00')), { type: 'session_paused', at: at('2027-06-01T19:05:00-03:00'), activeMs: 5 * minute }, read('2027-06-01T19:20:00-03:00'), { type: 'session_completed', at: at('2027-06-01T20:00:00-03:00'), activeMs: 0 }, read('2027-06-01T21:00:00-03:00')]))
+    expect(days.map(({ ms, readMs, completed, concepts }) => [ms, readMs, completed, concepts])).toEqual([[0, 8 * minute, false, []], [5 * minute, 16 * minute, true, []]])
+    expect(answers).toEqual([])
+    expect(statusOf(days[0]!.day, days[0], days[0]!.day, days[1]!.day)).toBe('partial')
   })
   test('days without study are only named between the first day and today', () => {
     const [first, today] = [100, 110]

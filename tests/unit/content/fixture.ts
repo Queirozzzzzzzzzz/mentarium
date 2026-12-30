@@ -1,5 +1,5 @@
 /** A small valid concept. Tests break one thing at a time. */
-import { fingerprint, type RawContent } from '../../../tools/content/load.ts'
+import { fingerprint, translated, type RawContent } from '../../../tools/content/load.ts'
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- broken fixtures do not follow the types on purpose. */
 export type Loose = Record<string, any>
@@ -30,5 +30,24 @@ export const draft = (): Draft => ({
   en: text(['Test', 'Add', 'Half', 'What is one plus one?', 'Add', 'Two', 'Subtracts', 'What comes after', 'Count', 'plus one', 'Which shape has three sides?', 'It has three sides', 'Triangle', 'Square', 'Circle', 'Pentagon']),
   reviews: {}, sources: { s: { title: 'T', author: 'A', url: 'https://example.org/', accessed: '2026-01-01' } }, official: [], file: 'concepts/matematica/mat.teste.yaml',
 })
-const entry = ({ file, structure, pt, en }: Draft): RawContent['concepts'][number] => ({ file, structure, texts: { 'pt-BR': pt, 'en-US': { matches: fingerprint(pt), ...en } } })
+const entry = ({ file, structure, pt, en }: Draft): RawContent['concepts'][number] => ({ file, structure, texts: { 'pt-BR': pt, 'en-US': { matches: fingerprint(translated(pt)), ...en } } })
 export const rawOf = (main: Draft, ...others: Draft[]): RawContent => ({ concepts: [main, ...others].map(entry), sources: main.sources, official: main.official, reviews: main.reviews })
+
+/** The same concept as a complete lesson, in format 1.1. */
+export const lesson = (): Draft => {
+  const made = draft(), { structure } = made
+  structure.format = '1.1'
+  structure.explanations.push({ id: 'p', kind: 'precise' }, { id: 'a', kind: 'alternative' })
+  structure.figures = { f: { size: [100, 60], svg: '<path class="axis" d="M0 0L9 9"/><g transform="translate(5 5)"><text x="1" y="2" text-anchor="middle">{lado}</text></g>' } }
+  const complete = (text: Loose, [idea, side, fix, why, words]: string[]) => {
+    text.explanations.p = idea; text.explanations.a = `${idea}\n{{f}}\n- ${side}`
+    text.figures = { f: { caption: side, description: idea, labels: { lado: side } } }
+    text.misconceptions.m = { mistake: text.misconceptions.m, fix }
+    text.items.escolha.why = { b: why, c: why, d: why }
+    text.items.soma.solution = [text.items.soma.solution, side]
+    text.search = { enem: { youtube: [words], google: [words] } }
+  }
+  complete(made.pt, ['Uma linha', 'Lado', 'Some', 'Tem outro número de lados', 'soma aula'])
+  complete(made.en, ['A line', 'Side', 'Add', 'It has another number of sides', 'adding lesson'])
+  return made
+}

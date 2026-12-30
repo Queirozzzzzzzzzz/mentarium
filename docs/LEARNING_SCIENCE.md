@@ -17,9 +17,9 @@ Academic excellence is not the same as difficulty. A harder problem is worth giv
 | Retrieval practice [1, 2] | The student attempts an answer before any explanation | Needs feedback, or errors persist |
 | Spaced practice [2, 3] | Reviews timed by estimated forgetting | The best interval depends on the material |
 | Interleaving [4] | Mixes related, confusable concepts once each is understood | Average effect is moderate (g ≈ 0.42) and varies with the material |
-| Worked examples, then fading [5] | Full example, partial example, independent problem | Hurts advanced learners, so mastery skips it |
+| Worked examples, then fading [5] | Full example, then a question. The step between them, a question solved in parts (`multistep`), works in the app, but no concept has one yet | Hurts advanced learners, so mastery skips it |
 | Mastery learning | Moves on when evidence is sufficient, never by lesson count | Needs varied evidence, not one correct answer |
-| Self-explanation [2] | Occasional "por que este passo funciona?" prompts | Costs time, so used only at key ideas |
+| Self-explanation [2] | Not used yet | Costs time, so it would be only for key ideas |
 | Transfer | New contexts are required before a concept counts as mastered | Transfer to distant contexts is hard to produce |
 
 ## Teaching sequence
@@ -31,7 +31,7 @@ Academic excellence is not the same as difficulty. A harder problem is worth giv
 5. Independent problem.
 6. Unfamiliar situation.
 
-A new concept starts with a short probe. The result decides where in the sequence to begin, and strong students may go straight to step 6.
+A new concept starts with a short probe. The result decides where in the sequence to begin, and strong students may go straight to step 6. This keeps Mentarium from teaching what is known. It must not hide the theory: [Phase 6B](ROADMAP.md#phase-6b-complete-lessons) lets the student say "I don't know yet", and open the full lesson of any topic at any time.
 
 Rigor starts at the foundations: explain where a formula comes from, when it fails, and how to check a result.
 
@@ -40,7 +40,7 @@ Rigor starts at the foundations: explain where a formula comes from, when it fai
 - One activity at a time, with immediate explanatory feedback.
 - Explanations are short, and followed by retrieval.
 - Aim for productive difficulty: usually a 65–85% expected chance of success. This range is a design choice, not a scientific constant.
-- After repeated failure, change the representation or strategy instead of repeating it.
+- After repeated failure, change the representation or strategy instead of repeating it. **Not true yet** for 24 of the 25 concepts, which have no other explanation to offer: see [the limitations](ADAPTIVE_ENGINE.md#limitations).
 - A full session may be a single essay or complex problem when that is the best use of the time.
 - Suggest a short break when performance drops within a session. Breaks count toward the 60 minutes.
 

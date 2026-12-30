@@ -11,7 +11,7 @@ import { instantiate } from '../src/exercises/instance.ts'
 import { evaluate } from '../src/exercises/expression.ts'
 import { readText, showNumber } from '../src/ui/contentText.ts'
 import { buildPacks, checkContent, conceptFingerprint, shownIn } from './content/check.ts'
-import { fingerprint, loadContent } from './content/load.ts'
+import { fingerprint, loadContent, translated } from './content/load.ts'
 
 const root = join(import.meta.dirname, '../content')
 const [command = 'check', ...ids] = process.argv.slice(2)
@@ -21,7 +21,7 @@ if (command === 'stamp') {
   for (const { file, texts } of raw.concepts) {
     if (!ids.some((id) => id === 'all' || file.endsWith(`/${id}.yaml`))) continue
     const path = join(root, file.replace(/yaml$/, 'en-US.yaml'))
-    const line = `matches: ${JSON.stringify(fingerprint(texts['pt-BR']))}\n`
+    const line = `matches: ${JSON.stringify(fingerprint(translated(texts['pt-BR'])))}\n`
     const text = readFileSync(path, 'utf8')
     writeFileSync(path, /^matches:.*\n/m.test(text) ? text.replace(/^matches:.*\n/m, line) : line + text)
   }

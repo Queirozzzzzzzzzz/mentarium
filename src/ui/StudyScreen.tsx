@@ -5,17 +5,19 @@ import { minute } from '../core/time.ts'
 import type { Reason } from '../engine/plan.ts'
 import { checkAnswer } from '../exercises/check.ts'
 import { instantiate } from '../exercises/instance.ts'
-import type { Item } from '../knowledge/content.ts'
+import type { Item, Level } from '../knowledge/content.ts'
 import type { Locale } from '../i18n/index.ts'
 import type { Answer, View } from '../study/study.ts'
-import { ChoiceAnswer, NumberField, OptionText, showAnswer, StepsAnswer, WrittenAnswer } from './answers.tsx'
+import { ChoiceAnswer, NumberField, OptionText, showAnswer, StepsAnswer, WrittenAnswer, type Filling } from './answers.tsx'
 import { showNumber } from './contentText.ts'
 import { readEntry } from './entry.ts'
 import { useLanguage } from './language.tsx'
 import { prepare, type Ready } from './lessons.ts'
+import { Mistake } from './LessonScreen.tsx'
+import { ReportLink, SearchWords } from './links.tsx'
 import { reasonMessage } from './reasons.ts'
 import { Rescue } from './Rescue.tsx'
-import { FormulaContext, RichLine, RichText } from './RichText.tsx'
+import { LessonContext, RichSteps, RichText } from './RichText.tsx'
 import { useAttention } from './useAttention.ts'
 import { useStore } from './useStore.ts'
 
@@ -55,13 +57,13 @@ function ActivityCard({ student, view }: { student: Student; view: Open }) {
   useEffect(() => { heading.current?.focus(); window.scrollTo(0, 0) }, [])
   const { activity } = view, item = lesson.concept.items.find(({ id }) => id === activity.item)
   return (
-    <FormulaContext value={lesson.formula}>
+    <LessonContext value={lesson}>
       <Panel className="study__card">
         <h1 ref={heading} tabIndex={-1} className="study__title">{lesson.concept.text[locale].title}</h1>
         <p className="study__why"><span className="visually-hidden">{t('whyThis')} </span>{t(reasonMessage({ why: activity.why as Reason }))}</p>
         {item ? <Question student={student} view={view} lesson={lesson} item={item} /> : <Reading student={student} view={view} lesson={lesson} />}
       </Panel>
-    </FormulaContext>
+    </LessonContext>
   )
 }
 
@@ -78,10 +80,12 @@ function Reading({ student, view: { activity }, lesson }: CardProps) {
             <>
               <h2>{t('example')}</h2>
               <RichText text={example.prompt} />
-              <ol className="study__solution">{example.steps.map((step, i) => <li key={i}><RichText text={step} /></li>)}</ol>
+              <RichSteps steps={example.steps} />
             </>
           )
           : <RichText text={text.explanations[activity.part!]!} />}
+        {/* When explaining here has not been enough, someone else's words may be. */}
+        {text.search && (activity.why === 'new-strategy' || activity.why === 'read-again') && <section><h2>{t('searchTitle')}</h2><SearchWords search={text.search} level={activity.level as Level} /></section>}
       </div>
       <Actions><Button primary onClick={() => { void student.next() }}>{t('continue')}</Button></Actions>
     </>
@@ -90,6 +94,7 @@ function Reading({ student, view: { activity }, lesson }: CardProps) {
 const Actions = ({ children }: { children: ReactNode }) => <div className="study__actions">{children}</div>
 
 function answeredInput(input: Input, given: Answer['given'], locale: Locale): Input {
+  if (given === null) return input
   const typed = (text: string, value: number) => readEntry(text, locale) === value ? text : showNumber(value, { format: 'number' }, locale)
   if (typeof given === 'number') return { ...input, text: typed(input.text, given) }
   return typeof given === 'string' ? { ...input, text: given } : { ...input, steps: given.map((value, i) => typed(input.steps[i] ?? '', value)) }
@@ -109,7 +114,7 @@ function Question({ student, view, lesson, item }: CardProps & { item: Item }) {
   const shared = { text, filling, input, locked: answered, onInput }
 
   const steps = item.type === 'multistep' ? item.steps.map((_, i) => readEntry(input.steps[i] ?? '', locale)) : []
-  const given = item.type === 'numeric' ? readEntry(input.text, locale)
+  const given: Exclude<Answer['given'], null> | null = item.type === 'numeric' ? readEntry(input.text, locale)
     : item.type === 'multistep' ? (steps.every((step) => step !== null) ? steps : null)
       : input.text.trim() || null
   const submit = (event: FormEvent) => {
@@ -138,10 +143,11 @@ function Question({ student, view, lesson, item }: CardProps & { item: Item }) {
       {written && <WrittenAnswer {...shared} item={item} rubric={item.rubric} />}
       <div aria-live="polite">
         {!answered && view.hinted && text.hint && <section className="study__hint"><h2>{t('hintTitle')}</h2><RichText text={text.hint} {...filling} /></section>}
-        {written && input.revealed && !answered && <section className="feedback"><h2>{t('solution')}</h2><RichText text={text.solution} {...filling} /></section>}
-        {answered && <Feedback view={view} lesson={lesson} item={item} filling={filling} />}
+        {written && input.revealed && !answered && <section className="feedback"><h2>{t('solution')}</h2><Solution solution={text.solution} filling={filling} /></section>}
+        {answered && <Feedback student={student} view={view} lesson={lesson} item={item} filling={filling} />}
       </div>
       <div className="study__actions" ref={next}>
+        {!answered && !input.revealed && <Button onClick={() => { void student.unknown() }}>{t('unknown')}</Button>}
         {!answered && !view.hinted && !input.revealed && text.hint && <Button onClick={() => { void student.hint() }}>{t('hint')}</Button>}
         {answered
           ? <Button primary onClick={() => { void student.next() }}>{t('continue')}</Button>
@@ -151,22 +157,36 @@ function Question({ student, view, lesson, item }: CardProps & { item: Item }) {
   )
 }
 
-function Feedback({ view, lesson, item, filling }: { view: Extract<View, { stage: 'feedback' }>; lesson: Ready; item: Item; filling: Parameters<typeof showAnswer>[1] }) {
+function Solution({ solution, filling }: { solution: string | string[]; filling: Filling }) {
+  return typeof solution === 'string' ? <RichText text={solution} {...filling} /> : <RichSteps steps={solution} {...filling} />
+}
+
+function Feedback({ student, view, lesson, item, filling }: { student: Student; view: Extract<View, { stage: 'feedback' }>; lesson: Ready; item: Item; filling: Filling }) {
   const { t, locale } = useLanguage()
-  const { correct, misconception } = view.answer, all = lesson.concept.text[locale], text = all.items[item.id]!
+  const { correct, misconception, given } = view.answer, all = lesson.concept.text[locale], text = all.items[item.id]!
   const written = item.type === 'open' || item.type === 'essay'
   const right = item.type === 'numeric' ? showAnswer(item, filling, locale)
     : item.type === 'multistep' ? item.steps.map((step) => showAnswer(step, filling, locale)).join('; ') : undefined
   const option = item.type === 'choice' ? item.options.find((other) => other.correct) : undefined
+  const wrong = item.type === 'choice' ? item.options.filter((other) => !other.correct && text.why?.[other.id]) : []
+  const chosen = wrong.find(({ id }) => id === given), others = wrong.filter((other) => other !== chosen)
   return (
     <section className={`feedback ${correct ? 'feedback--right' : 'feedback--retry'}`}>
-      <h2>{t(written ? 'compared' : correct ? 'correct' : 'notYet')}</h2>
-      {written && <p>{t(correct ? 'comparedAll' : 'comparedKept')}</p>}
+      <h2>{t(given === null ? 'unknownTitle' : written ? 'compared' : correct ? 'correct' : 'notYet')}</h2>
+      {written && given !== null && <p>{t(correct ? 'comparedAll' : 'comparedKept')}</p>}
       {right !== undefined && <p className="feedback__answer">{t('rightAnswer', { answer: right })}</p>}
       {!correct && option && <p className="feedback__answer"><OptionText option={option} text={text} filling={filling} /></p>}
-      {!correct && misconception && all.misconceptions[misconception] && <><h3>{t('likelyCause')}</h3><p><RichLine text={all.misconceptions[misconception]} /></p></>}
+      {chosen && <><h3>{t('whyWrong')}</h3><RichText text={text.why![chosen.id]!} {...filling} /></>}
+      {!correct && misconception && all.misconceptions[misconception] && <><h3>{t('likelyCause')}</h3><Mistake entry={all.misconceptions[misconception]} /></>}
       <h3>{t('solution')}</h3>
-      <RichText text={text.solution} {...filling} />
+      <Solution solution={text.solution} filling={filling} />
+      {others.length > 0 && (
+        <details className="feedback__others">
+          <summary>{t('otherOptions')}</summary>
+          <dl>{others.map((other) => <div key={other.id}><dt><OptionText option={other} text={text} filling={filling} /></dt><dd><RichText text={text.why![other.id]!} {...filling} /></dd></div>)}</dl>
+        </details>
+      )}
+      <ReportLink title={all.title} concept={lesson.concept.id} item={`${item.id} #${view.activity.seed ?? 0}`} version={student.content.index.version} />
     </section>
   )
 }

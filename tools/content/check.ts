@@ -9,7 +9,8 @@ import { units, type Dimensions } from '../../src/knowledge/units.ts'
 import { placeholder, readText, showNumber } from '../../src/ui/contentText.ts'
 import { createRandom, pick } from '../../src/core/random.ts'
 import { describe, dimensionsOf, sameDimensions } from './dimensions.ts'
-import { fingerprint, type RawContent } from './load.ts'
+import { figureNames, figureProblem } from './figure.ts'
+import { fingerprint, translated, type RawContent } from './load.ts'
 import { officialSchema, reviewSchema, sourcesSchema, structureSchema, textSchema, translationSchema } from './schema.ts'
 
 export type Code =
@@ -17,6 +18,7 @@ export type Code =
   | 'duplicate-id' | 'file-name' | 'reference' | 'cycle' | 'prerequisite-level' | 'unused'
   | 'expression' | 'no-values' | 'not-finite' | 'out-of-bounds' | 'rounding' | 'units'
   | 'wrong-answer' | 'one-correct' | 'same-options' | 'latex' | 'near-duplicate' | 'evidence' | 'official' | 'not-cross-checked'
+  | 'incomplete-lesson' | 'figure'
 export interface Problem { code: Code; where: string; message: string }
 export interface Checked { problems: Problem[]; concepts: Concept[]; sources: Record<string, Source> }
 
@@ -61,7 +63,7 @@ export function checkContent(raw: RawContent): Checked {
         continue
       }
       if (locale === 'en-US' && 'matches' in result.data) {
-        if (result.data.matches !== fingerprint(texts['pt-BR'])) add('outdated', where, 'The Portuguese text changed. Compare the translation, then run: npm run content -- stamp <id>')
+        if (result.data.matches !== fingerprint(translated(texts['pt-BR']))) add('outdated', where, 'The Portuguese text changed. Compare the translation, then run: npm run content -- stamp <id>')
         delete (result.data as { matches?: string }).matches
       }
       text[locale] = result.data
@@ -73,6 +75,8 @@ export function checkContent(raw: RawContent): Checked {
   checkGraph(concepts, sources, add)
   for (const concept of concepts) {
     checkTexts(concept, add)
+    checkFigures(concept, add)
+    if (concept.format === '1.1') checkLesson(concept, add)
     for (const item of concept.items) checkItem(concept, item, add)
     checkEvidence(concept, add)
     checkReview(concept, raw.reviews[concept.id], add)
@@ -136,13 +140,15 @@ function textsOf(concept: Concept, text: ConceptText): { path: string; value: st
   const record = (path: string, entries: Record<string, string> | undefined, item?: Item) => Object.entries(entries ?? {}).map(([key, value]) => ({ path: `${path}/${key}`, value, ...(item && { item }) }))
   return [
     { path: 'title', value: text.title },
-    ...record('objectives', text.objectives), ...record('explanations', text.explanations), ...record('misconceptions', text.misconceptions),
+    ...record('objectives', text.objectives), ...record('explanations', text.explanations), 
+    ...Object.entries(text.misconceptions).flatMap(([key, entry]) => (typeof entry === 'string' ? [{ path: `misconceptions/${key}`, value: entry }] : record(`misconceptions/${key}`, { ...entry }))),
+    ...Object.entries(text.figures ?? {}).flatMap(([key, { labels, ...entry }]) => [...record(`figures/${key}`, entry), ...record(`figures/${key}/labels`, labels)]),
     ...Object.entries(text.examples).flatMap(([key, example]) => [{ path: `examples/${key}/prompt`, value: example.prompt }, ...example.steps.map((value, i) => ({ path: `examples/${key}/steps/${i + 1}`, value }))]),
     ...Object.entries(text.items).flatMap(([key, entry]) => {
       const item = concept.items.find(({ id }) => id === key)
-      const { options, steps, rubric, ...rest } = entry
+      const { options, steps, rubric, why, solution, ...rest } = entry
       const plain = Object.fromEntries(Object.entries(rest).filter((pair): pair is [string, string] => pair[1] !== undefined))
-      return [...record(`items/${key}`, plain, item), ...record(`items/${key}/options`, options, item), ...record(`items/${key}/steps`, steps, item), ...record(`items/${key}/rubric`, rubric, item)]
+      return [...record(`items/${key}`, plain, item), ...record(`items/${key}/solution`, typeof solution === 'string' ? { text: solution } : Object.fromEntries(solution.entries()), item), ...record(`items/${key}/why`, why, item), ...record(`items/${key}/options`, options, item), ...record(`items/${key}/steps`, steps, item), ...record(`items/${key}/rubric`, rubric, item)]
     }),
   ]
 }
@@ -165,6 +171,7 @@ function checkTexts(concept: Concept, add: Add) {
     same(`${where} explanations`, concept.explanations.map(({ id }) => id), Object.keys(text.explanations))
     same(`${where} examples`, concept.examples.map(({ id }) => id), Object.keys(text.examples))
     same(`${where} misconceptions`, concept.misconceptions.map(({ id }) => id), Object.keys(text.misconceptions))
+    same(`${where} figures`, Object.keys(concept.figures ?? {}), Object.keys(text.figures ?? {}))
     same(`${where} items`, concept.items.map(({ id }) => id), Object.keys(text.items))
     for (const item of concept.items) {
       const entry = text.items[item.id]
@@ -182,7 +189,7 @@ function checkTexts(concept: Concept, add: Add) {
   const [source, translation] = contentLocales.map((locale) => new Map(textsOf(concept, concept.text[locale]).map(({ path, value }) => [path, placeholdersOf(value).sort().join(' ')])))
   for (const [path, names] of source!) {
     const other = translation!.get(path)
-    if (other === undefined) { if (/\/(hint|steps\/\d+)$/.test(path)) add('text-keys', `${concept.id} ${path}`, 'Not translated') }
+    if (other === undefined) { if (/\/(hint|steps\/\d+|solution\/\d+|why\/.+)$/.test(path)) add('text-keys', `${concept.id} ${path}`, 'Not translated') }
     else if (other !== names) add('placeholders', `${concept.id} ${path}`, `The languages use different values: "${names}" and "${other}"`)
   }
 }
@@ -326,11 +333,63 @@ function checkSimilar(concepts: Concept[], add: Add) {
   })
 }
 
+/** Drawings are part of the app's own page, so they may only draw: no scripts, no addresses, no colors of their own. */
+function checkFigures(concept: Concept, add: Add) {
+  for (const [id, figure] of Object.entries(concept.figures ?? {})) {
+    const where = `${concept.id} figures/${id}`, { problem, labels } = figureProblem(figure.svg)
+    if (problem) { add('figure', where, problem); continue }
+    for (const locale of contentLocales) {
+      const text = concept.text[locale], given = Object.keys(text.figures?.[id]?.labels ?? {})
+      const missing = labels.filter((label) => !given.includes(label)), extra = given.filter((label) => !labels.includes(label))
+      if (text.figures?.[id] && (missing.length || extra.length)) add('figure', where, `Labels in ${locale}: missing ${missing.join(', ') || 'none'}; unexpected ${extra.join(', ') || 'none'}`)
+    }
+  }
+  const places = contentLocales.map((locale) => textsOf(concept, concept.text[locale]).flatMap(({ path, value }) => figureNames(value).map((name) => `${path} ${name}`)).sort())
+  const allowed = /^(explanations\/|examples\/)/
+  for (const place of places[0]!) {
+    const [path, name] = place.split(' ') as [string, string]
+    if (!allowed.test(path)) add('figure', `${concept.id} ${path}`, 'Figures belong in explanations and examples')
+    else if (!concept.figures?.[name]) add('figure', `${concept.id} ${path}`, `Unknown figure ${name}`)
+  }
+  if (places[0]!.join() !== places[1]!.join()) add('figure', concept.id, 'The languages show different figures, or in different places')
+  for (const id of Object.keys(concept.figures ?? {})) if (!places[0]!.some((place) => place.endsWith(` ${id}`))) add('figure', concept.id, `No text shows the figure ${id}`)
+}
+
+/** Format 1.1: everything that a student needs in order to learn the concept here, and not only to be asked about it. */
+function checkLesson(concept: Concept, add: Add) {
+  const fail = (message: string) => { add('incomplete-lesson', concept.id, message) }
+  for (const kind of ['intuition', 'precise', 'alternative'] as const) if (!concept.explanations.some((other) => other.kind === kind && other.level === undefined)) fail(`There is no explanation of the kind ${kind} for every level`)
+  const asked = levels.filter((level) => concept.items.some((item) => item.level === level))
+  const needed = asked.filter((level, i) => i === 0 || levels.indexOf(level) > levels.indexOf('enem'))
+  for (const level of needed) if (!concept.examples.some((example) => example.level === level)) fail(`There is no worked example at level ${level}`)
+  for (const item of concept.items) if (item.type === 'numeric' && item.wrong.length === 0) fail(`${item.id} foresees no wrong answer`)
+  for (const locale of contentLocales) {
+    const text = concept.text[locale]
+    for (const [id, entry] of Object.entries(text.misconceptions)) if (typeof entry === 'string') fail(`${locale}: the misconception ${id} does not say how to avoid it`)
+    for (const item of concept.items) if (item.type === 'choice') {
+      const wrong = item.options.filter(({ correct }) => !correct).map(({ id }) => id), given = Object.keys(text.items[item.id]?.why ?? {})
+      if (wrong.some((id) => !given.includes(id)) || given.some((id) => !wrong.includes(id))) fail(`${locale}: ${item.id} must say why each wrong option is wrong, and only those`)
+    }
+    for (const level of needed) if (!text.search?.[level]) fail(`${locale}: there are no search words for level ${level}`)
+    for (const level of Object.keys(text.search ?? {})) if (!asked.includes(level as (typeof levels)[number])) fail(`${locale}: there are search words for ${level}, which has no questions`)
+  }
+}
+
 /** Read once when the app starts. Only what students may see. */
 export function buildIndex(packs: Pack[]): ContentIndex {
   const published = packs.flatMap(({ concepts }) => concepts).filter(isPublished)
-  const concepts = published.map(({ id, area, minutes, prerequisites, relevance, explanations, examples, misconceptions, items }) => ({ id, area, minutes, prerequisites, relevance, explanations, examples, misconceptions, items }))
+  const concepts = published.map(({ id, area, minutes, prerequisites, relevance, explanations, examples, misconceptions, items, text: { 'pt-BR': text } }) => ({
+    id, area, minutes, prerequisites, relevance, misconceptions, items,
+    explanations: explanations.map((explanation) => ({ ...explanation, minutes: readingMinutes(text.explanations[explanation.id]!) })),
+    examples: examples.map((example) => ({ ...example, minutes: readingMinutes([text.examples[example.id]!.prompt, ...text.examples[example.id]!.steps].join('\n')) })),
+  }))
   return { format: '1.0', version: fingerprint(concepts), concepts, titles: Object.fromEntries(published.map(({ id, text }) => [id, { 'pt-BR': text['pt-BR'].title, 'en-US': text['en-US'].title }])) }
+}
+
+/** Time to study a text, to the half minute. Slower than plain reading, since it has formulas to follow and figures to look at. */
+export function readingMinutes(text: string): number {
+  const formulas = text.split(/\\[([]/).length - 1, words = text.replace(/\\\([^]*?\\\)|\\\[[^]*?\\\]/g, ' ').split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.round(2 * (words / 130 + formulas * 0.07 + figureNames(text).length * 0.5)) / 2)
 }
 
 /** One pack per area. Drafts are never packaged. */

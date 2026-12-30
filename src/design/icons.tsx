@@ -7,6 +7,7 @@ const icon = (content: ReactNode) => (
 )
 
 export const icons = {
+  book: icon(<path d="M12 6.500C10 5 7 4.500 4 4.800v13c3-.3 6 .2 8 1.700 2-1.500 5-2 8-1.700v-13c-3-.3-6 .2-8 1.700Zm0 0v13" />),
   calendar: icon(<><rect x="4" y="5.5" width="16" height="14" rx="2.5" /><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" /></>),
   growth: icon(<><path d="M12 20v-9" /><path d="M12 13c-5 0-7-2.6-7-6.5 4.600 0 7 2 7 6.500Z" fill="currentColor" /><path d="M12 10.500c0-4 2.400-6 7-6 0 4-2 6-7 6Z" fill="currentColor" /></>),
   globe: icon(<><circle cx="12" cy="12" r="8.500" /><path d="M3.500 12h17M12 3.500c5 5 5 12 0 17M12 3.500c-5 5-5 12 0 17" /></>),

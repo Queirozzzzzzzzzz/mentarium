@@ -10,7 +10,7 @@ One TypeScript codebase for web, desktop, Android and, later, iOS. No backend.
 | Language | TypeScript 6.0.x | On 2026-12-27, `typescript-eslint` required `<6.1`, which rules out TypeScript 7 |
 | Storage | IndexedDB through `idb` (about 1 kB) | Few stores and simple queries, so Dexie is unnecessary |
 | Spaced repetition | `ts-fsrs`, behind `src/engine/memory.ts` | Maintained, MIT, replaceable. Only its FSRS-6 formulas are used, about 5 kB |
-| Maths | KaTeX; small custom SVG plotter | Avoids a heavy graphing library. KaTeX (77 kB compressed) loads apart from the app, and only its WOFF2 fonts ship |
+| Maths | KaTeX | KaTeX (77 kB compressed) loads apart from the app, and only its WOFF2 fonts ship |
 | Content | YAML compiled to JSON, validated with Zod | In JSON, an unescaped `\frac` silently becomes a form feed |
 | Android | Capacitor 9 around the same web build, with its App, Filesystem and Share plugins | See [Platforms](#platforms). Filesystem writes the automatic backups, and Share hands over a saved copy |
 | Languages | Small typed `src/i18n` module and the browser's `Intl` | Two languages need no library; missing messages become type errors |
@@ -221,6 +221,43 @@ Planned parts with the same potential:
 
 In `src/ui`, `StudyScreen` is the frame of an activity and `answers.tsx` holds the ways of answering. `PlaceScreen` is the frame of History, Progress and World. Their numbers come from `src/progress` and `src/world`, never from the screen.
 
+## Complete lessons, planned
+
+For [Phase 6B](ROADMAP.md#phase-6b-complete-lessons). Not implemented. The parts of a lesson are in [CONTENT_FORMAT](CONTENT_FORMAT.md#format-11-planned), and when to use them in [ADAPTIVE_ENGINE](ADAPTIVE_ENGINE.md#teach-practise-review-or-skip).
+
+**One new screen: the lesson of a topic.** It shows everything a concept holds, in order: theory, worked examples, common mistakes, the alternative explanation and search words. It opens from a topic in Progress and from the summary of a session. It uses the frame and text components that exist, and the same content packs, so it works offline.
+
+- It never shows the questions, so it spoils none.
+- The daily session stays as it is: one button, and the engine decides. The lesson screen is for looking something up, not a second path to follow.
+
+**Smaller changes to existing screens**
+
+| Where | Change |
+|---|---|
+| Question | An "I don't know yet" button |
+| After an answer | Why the chosen option is wrong, and how to avoid the mistake, before the solution |
+| After repeated failure, and in the lesson | Search words |
+| After an answer | "Report an error" |
+
+**One new event:** `topic_opened`, with the concept and its active time. "I don't know yet" is an `answer_submitted` without a given answer. Older logs stay valid.
+
+**Outside links.** Search words open YouTube or Google in the device's browser, through a small adapter in `src/platform`.
+
+- Nothing is requested until the student taps. Only the search words are sent: no student data and no address of origin. The time away does not count, because the clock already stops when the app is hidden.
+- The words are also shown as text, so they can be copied while offline.
+- Android should need no internet permission, since another app opens the link. CI has to confirm this on the emulators.
+- "Report an error" uses the same adapter. It opens a GitHub issue filled in with the concept, question and version, which the student can read before sending.
+
+**Considered and left out**
+
+| Idea | Why not |
+|---|---|
+| Embedded videos or a search inside the app | Needs internet and third-party code, and would track students |
+| Links to chosen videos | They disappear, and each would need review in two languages |
+| Separate courses or a fixed order of lessons | Duplicates the engine and teaches what is already known |
+| A new kind of exercise for guided practice | `multistep` already does it. It needs content, not code |
+| Explanations written by AI while studying | Needs internet, and nobody would have checked them |
+
 ## Event log
 
 The source of truth is an append-only list of events: `session_started`, `activity_presented`, `answer_submitted`, `hint_used`, `explanation_viewed`, `session_paused`, `session_completed`, `settings_changed`.
@@ -325,7 +362,7 @@ The preference lives in each profile's settings, changed by a discreet selector.
 ## Privacy
 
 - Study data never leaves the device unless the student exports it.
-- No analytics or third-party requests. Fonts and images are bundled.
+- No analytics or third-party requests. Fonts and images are bundled. The planned [search links](#complete-lessons-planned) open only when the student chooses one.
 - `.gitignore` blocks the export file pattern `mentarium-backup-*.json`.
 - Optional AI, if ever added, is off by default, uses the student's own key, and states exactly what is sent.
 

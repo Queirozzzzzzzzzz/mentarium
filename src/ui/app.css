@@ -58,6 +58,50 @@
 .feedback--right h2 { color: var(--positive); }
 .feedback--retry h2 { color: var(--attention); }
 
+.feedback__others { margin-top: 0.5em; }
+.feedback__others summary, .report a { min-height: 48px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 650; }
+.feedback__others dl { display: grid; gap: 10px; }
+.feedback__others dt { font-weight: 650; }
+a { color: var(--accent-text); text-underline-offset: 3px; }
+.report { font-size: 0.9375rem; }
+
+/* What texts of content may hold. */
+.text__list { padding-left: 1.3em; display: grid; gap: 0.4em; }
+.text__table { overflow-x: auto; }
+.text__table table { border-collapse: collapse; font-size: 0.9688rem; line-height: 1.45; }
+.text__table :is(th, td) { padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--hairline); min-width: 6.5em; }
+.text__table th { background: var(--key); font-weight: 650; }
+.figure { margin: 4px 0; width: min(480px, 100%); }
+.figure svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; font-size: 14px; }
+.figure figcaption { margin-top: 6px; font-size: 0.9375rem; color: var(--text-soft); }
+.figure text { fill: var(--text); }
+.figure .small { font-size: 12px; }
+.figure .strong { font-weight: 650; }
+.figure .axis { stroke: var(--text-soft); stroke-width: 1.25; }
+.figure .line { stroke: var(--accent-text); stroke-width: 2.5; }
+.figure .line-2 { stroke: var(--attention); stroke-width: 2.5; }
+.figure .dash { stroke-dasharray: 4 5; stroke-width: 1.5; }
+.figure .fill { fill: color-mix(in srgb, var(--accent-text) 28%, transparent); }
+.figure .fill-2 { fill: color-mix(in srgb, var(--attention) 34%, transparent); }
+.figure .dot { fill: var(--accent-text); }
+.figure .solid { fill: var(--text-soft); }
+
+.lesson__text { display: grid; gap: 0.8em; max-width: 66ch; }
+.lesson__text > * { min-width: 0; }
+.lesson__needs { margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.lesson__steps { display: flex; flex-wrap: wrap; gap: 10px; }
+.lesson__try { color: var(--text-soft); }
+.mistakes { list-style: none; display: grid; gap: 16px; max-width: 66ch; }
+.mistakes li + li { padding-top: 16px; border-top: 1px solid var(--hairline); }
+.search h3 { margin-top: 8px; font-size: 1rem; font-weight: 650; }
+.search ul { list-style: none; display: grid; }
+.search a { min-height: 48px; padding: 6px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; }
+.search__note { margin-top: 8px; font-size: 0.9375rem; color: var(--text-soft); }
+.topics { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 8px; }
+.topics small { display: block; font-size: 0.8125rem; color: var(--text-soft); }
+.topics__find { display: block; margin-top: 16px; max-width: 420px; }
+.topics__find span { display: block; font-weight: 650; margin-bottom: 6px; }
+
 /* Long formulas scroll by themselves, never the page. */
 .math { display: inline-block; max-width: 100%; overflow: auto hidden; vertical-align: middle; }
 .display { display: block; overflow: auto hidden; }

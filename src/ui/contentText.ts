@@ -3,6 +3,9 @@
  *   \( … \)     formula inside a sentence       \[ … \]    formula on its own line
  *   [[name]]    value of a parameter            [[1.5]]    a number, written as each language expects
  *   **…**       strong                          *…*        emphasis
+ * and of whole lines, which are otherwise paragraphs:
+ *   - …         item of a list                  | … | … |  row of a table, whose first row is its header
+ *   {{name}}    a figure
  */
 import { formatNumber, formatReais, type Locale } from '../i18n/index.ts'
 import type { Shown } from '../knowledge/content.ts'
@@ -24,6 +27,25 @@ export function showNumber(value: number, shown: Shown, locale: Locale): string 
 
 /** Separators in braces keep LaTeX from adding space after them. */
 const forMath = (text: string) => text.replace(/[.,]/g, '{$&}').replaceAll('\u2212', '-').replace(/R\$\s*/, '\\text{R\\$}\\,').replace(/\u00a0(.+)$/, '\\,\\text{$1}').replace('%', '\\%')
+
+export const figureLine = /^\{\{([a-z0-9-]+)\}\}$/
+/** Inside the drawing of a figure: a label, written in the text files. */
+export const figureLabel = /\{([a-z0-9-]+)\}/
+
+export type Block = { type: 'paragraph' | 'figure'; value: string } | { type: 'list'; items: string[] } | { type: 'table'; rows: string[][] }
+export function readBlocks(text: string): Block[] {
+  const blocks: Block[] = []
+  for (const line of text.split('\n').map((line) => line.trim()).filter(Boolean)) {
+    const last = blocks.at(-1), figure = figureLine.exec(line)?.[1]
+    if (figure !== undefined) blocks.push({ type: 'figure', value: figure })
+    else if (line.startsWith('- ')) { if (last?.type === 'list') last.items.push(line.slice(2)); else blocks.push({ type: 'list', items: [line.slice(2)] }) }
+    else if (line.startsWith('| ') && line.endsWith(' |')) {
+      const row = line.slice(2, -2).split(' | ').map((cell) => cell.trim())
+      if (last?.type === 'table') last.rows.push(row); else blocks.push({ type: 'table', rows: [row] })
+    } else blocks.push({ type: 'paragraph', value: line })
+  }
+  return blocks
+}
 
 export function readText(text: string, values: Readonly<Record<string, number>>, shown: Readonly<Record<string, Shown>>, locale: Locale): Piece[] {
   const fill = (part: string, math: boolean) => part.replace(placeholder, (_, name: string) => {

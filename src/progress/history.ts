@@ -9,6 +9,8 @@ export interface Day extends Answers {
   /** See `studyDay`. */
   day: number
   ms: number
+  /** Time in lessons opened by choice. Not part of `ms`. */
+  readMs: number
   lessons: number
   /** In the order in which they appeared. */
   concepts: string[]
@@ -24,15 +26,16 @@ export interface Answered { at: number; day: number; concept: string; correct: b
 export function historyOf(events: readonly StudyEvent[]): { days: Day[]; answers: Answered[] } {
   const days = new Map<number, Day>(), answers: Answered[] = []
   let offset = 0, started: number | undefined, concept: string | undefined, helped = false
-  const dayAt = (at: number) => {
-    const number = studyDay(at, offset, config.time.startsAtHour)
+  const dayAt = (at: number, minutes = offset) => {
+    const number = studyDay(at, minutes, config.time.startsAtHour)
     let day = days.get(number)
-    if (!day) days.set(number, day = { day: number, ms: 0, lessons: 0, concepts: [], completed: false, ...noAnswers() })
+    if (!day) days.set(number, day = { day: number, ms: 0, readMs: 0, lessons: 0, concepts: [], completed: false, ...noAnswers() })
     return day
   }
   for (const event of events) {
     if (event.type === 'session_started') { offset = event.utcOffsetMinutes; started = studyDay(event.at, offset, config.time.startsAtHour); concept = undefined; continue }
     if (event.type === 'settings_changed') continue
+    if (event.type === 'lesson_read') { dayAt(event.at, event.utcOffsetMinutes).readMs += event.readMs; continue }
     if (event.type === 'activity_presented') { ({ concept } = event.activity); helped = false; const { concepts } = dayAt(event.at); if (!concepts.includes(concept)) concepts.push(concept); continue }
     const number = studyDay(event.at, offset, config.time.startsAtHour)
     // A session left open is closed when the next one starts. That says nothing about the new day.
@@ -65,7 +68,7 @@ export function total(answers: Iterable<Answered>): Answers {
 /** `first` is the first day with study. Days before it, and days to come, are outside the history. */
 export function statusOf(day: number, record: Day | undefined, first: number | undefined, today: number): DayStatus {
   if (record?.completed) return 'completed'
-  if (record && (record.ms > 0 || record.questions + record.self + record.lessons > 0)) return 'partial'
+  if (record && (record.ms + record.readMs > 0 || record.questions + record.self + record.lessons > 0)) return 'partial'
   if (day === today) return 'today'
   return first === undefined || day < first || day > today ? 'outside' : 'none'
 }

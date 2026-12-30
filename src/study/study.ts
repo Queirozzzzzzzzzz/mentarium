@@ -2,7 +2,7 @@
  * One student's studying: the log, what it means, and what comes next. Knows nothing about screens or storage.
  * Every event is saved before anything changes, so what the student sees is never ahead of what is kept.
  */
-import { eventId, inOrder, originOf, type Activity, type StudyEvent } from '../core/events.ts'
+import { eventId, inOrder, originOf, schemaOf, type Activity, type StudyEvent } from '../core/events.ts'
 import { minute, studyDay } from '../core/time.ts'
 import { config } from '../engine/config.ts'
 import { planNext, type Plan } from '../engine/plan.ts'
@@ -93,7 +93,7 @@ export class Study {
   private async log(...added: NewEvent[]): Promise<void> {
     // A clock that was set back must not put new events before old ones.
     const at = Math.max(this.around.now(), ...this.events.slice(-1).filter(({ id }) => originOf(id).device === this.around.device).map((event) => event.at))
-    const events = added.map((event, i) => ({ id: eventId(this.around.device, this.number + 1 + i), at, schema: 1, ...event }) as StudyEvent)
+    const events = added.map((event, i) => ({ id: eventId(this.around.device, this.number + 1 + i), at, schema: schemaOf(event), ...event }) as StudyEvent)
     await this.around.save(events)
     this.number += events.length
     this.events = [...this.events, ...events]
@@ -149,6 +149,23 @@ export class Study {
     return this.inTurn(async () => {
       if (this.isAt(id, 'activity')) await this.log({ type: 'answer_submitted', given, correct, ...(misconception ? { misconception } : {}), ...(self ? { self } : {}), activeMs: this.within(ms) })
     })
+  }
+  /**
+   * "I don't know yet". The lesson follows at once, without another screen in between.
+   * When none can, because the topic rests or the time is over, the question stays with its solution.
+   */
+  unknown(id: string, ms: number): Promise<void> {
+    return this.inTurn(async () => {
+      const { view } = this
+      if (view.stage !== 'activity' || view.id !== id || !view.activity.item) return
+      await this.log({ type: 'answer_submitted', given: null, correct: false, activeMs: this.within(ms) })
+      const plan = this.peek()
+      if ('activity' in plan && !plan.activity.item && plan.activity.concept === view.activity.concept) await this.log({ type: 'activity_presented', activity: plan.activity })
+    })
+  }
+  /** Notes a lesson that the student opened by choice. It changes neither the session nor the time of the day. */
+  read(concept: string, ms: number): Promise<void> {
+    return this.inTurn(async () => { await this.log({ type: 'lesson_read', concept, readMs: Math.round(ms), utcOffsetMinutes: this.around.utcOffset(this.around.now()) }) })
   }
   /** Leaves an explanation, or the feedback after an answer, and chooses what comes next. */
   next(id: string, ms: number): Promise<EndReason | undefined> {

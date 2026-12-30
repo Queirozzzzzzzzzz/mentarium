@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 const layerOf = (state: unknown) => (state as { layer?: unknown } | null)?.layer
+/** How many layers are open, one above the other. */
+const depthOf = (state: unknown) => (layerOf(state) === undefined ? 0 : (state as { depth?: number }).depth ?? 1)
 
 /**
  * What is open above the home screen. Each layer is a browser history entry, so the
@@ -21,7 +23,7 @@ export function useLayer<Layer extends string>() {
   }, [])
 
   const open = useCallback((next: Layer) => {
-    window.history.pushState({ layer: next }, '')
+    window.history.pushState({ layer: next, depth: depthOf(window.history.state) + 1 }, '')
     setLayer(next)
   }, [])
 
@@ -35,7 +37,8 @@ export function useLayer<Layer extends string>() {
   return { layer, open, close }
 }
 
-/** A reload starts at home, so the entry of a layer that was open is left behind. */
+/** A reload starts at home, so the entries of the layers that were open are left behind. */
 export function leaveStaleLayer(): void {
-  if (layerOf(window.history.state) !== undefined) window.history.back()
+  const depth = depthOf(window.history.state)
+  if (depth > 0) window.history.go(-depth)
 }

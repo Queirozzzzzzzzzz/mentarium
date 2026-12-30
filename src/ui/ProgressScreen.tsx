@@ -1,20 +1,19 @@
 import { useMemo, useState } from 'react'
 import type { Student } from '../app/student.ts'
 import { studyDay } from '../core/time.ts'
-import { icons } from '../design/index.ts'
-import type { Standing } from '../engine/state.ts'
+import { Button } from '../design/index.ts'
 import { formatDate } from '../i18n/index.ts'
 import { levels } from '../knowledge/content.ts'
 import { historyOf, total, type Answers } from '../progress/history.ts'
 import { countStandings, progressOf, readinessOf, retentionOf, standings, type AreaProgress, type ConceptProgress } from '../progress/metrics.ts'
 import { useLanguage } from './language.tsx'
 import { PlaceScreen, Section } from './PlaceScreen.tsx'
+import { standingMarks as marks } from './standings.ts'
 
-const marks: Record<Standing, typeof icons.check> = { 'not-assessed': icons.dashed, 'needs-study': icons.empty, learning: icons.half, 'needs-review': icons.again, mastered: icons.check, retained: icons.star }
 const examNames = { enem: 'ENEM', fuvest: 'Fuvest', ita: 'ITA' } as const
 const percent = (value: number) => Math.round(100 * value)
 
-export function ProgressScreen({ student, now, onClose }: { student: Student; now: number; onClose: () => void }) {
+export function ProgressScreen({ student, now, onOpen, onClose }: { student: Student; now: number; onOpen: (concept: string) => void; onClose: () => void }) {
   const { t } = useLanguage()
   const { events, state } = student.study, { graph } = student.content
   const { answers, areas, recent } = useMemo(() => {
@@ -26,7 +25,7 @@ export function ProgressScreen({ student, now, onClose }: { student: Student; no
     <PlaceScreen title={t('progress')} onClose={onClose}>
       <Section title={t('mapTitle')} tag={{ kind: 'estimate', label: t('tagEstimate') }} note={t('mapNote')}>
         <ul className="legend legend--counts">{standings.map((standing) => <li key={standing} data-standing={standing}>{marks[standing]}<strong>{counts[standing]}</strong> {t(`standing-${standing}`)}</li>)}</ul>
-        <div className="map">{areas.map((area) => <AreaMap key={area.area} area={area} student={student} />)}</div>
+        <div className="map">{areas.map((area) => <AreaMap key={area.area} area={area} student={student} onOpen={onOpen} />)}</div>
         <p className="section__note">{t('mapCoverage', { count: concepts.length })}</p>
       </Section>
       <Section title={t('answersTitle')} tag={{ kind: 'measured', label: t('tagMeasured') }} note={t('answersNote')}>
@@ -55,7 +54,7 @@ function Figures({ label, answers: { questions, right, helped, self } }: { label
   )
 }
 
-function AreaMap({ area: { area, concepts, answers }, student }: { area: AreaProgress; student: Student }) {
+function AreaMap({ area: { area, concepts, answers }, student, onOpen }: { area: AreaProgress; student: Student; onOpen: (concept: string) => void }) {
   const { t, locale } = useLanguage()
   const [chosen, setChosen] = useState<string>()
   const { titles } = student.content.index
@@ -69,7 +68,7 @@ function AreaMap({ area: { area, concepts, answers }, student }: { area: AreaPro
               {marks[concept.standing]}
               <span>{titles[concept.id]![locale]}<span className="visually-hidden">, {t(`standing-${concept.standing}`)}</span></span>
             </button>
-            {chosen === concept.id && <TopicDetails concept={concept} student={student} />}
+            {chosen === concept.id && <TopicDetails concept={concept} student={student} onOpen={onOpen} />}
           </li>
         ))}
       </ul>
@@ -78,7 +77,7 @@ function AreaMap({ area: { area, concepts, answers }, student }: { area: AreaPro
   )
 }
 
-function TopicDetails({ concept: { id, standing, level, answers, answeredAt, recall, reviewAt }, student }: { concept: ConceptProgress; student: Student }) {
+function TopicDetails({ concept: { id, standing, level, answers, answeredAt, recall, reviewAt }, student, onOpen }: { concept: ConceptProgress; student: Student; onOpen: (concept: string) => void }) {
   const { t, locale } = useLanguage()
   const { graph, index: { titles } } = student.content, needs = graph.get(id)!.prerequisites.map((needed) => titles[needed.id]![locale])
   return (
@@ -90,6 +89,7 @@ function TopicDetails({ concept: { id, standing, level, answers, answeredAt, rec
       {recall !== undefined && <p>{t('topicRecall', { percent: percent(recall) })}</p>}
       {reviewAt !== undefined && standing !== 'needs-review' && <p>{t('topicReview', { date: formatDate(reviewAt, locale) })}</p>}
       {needs.length > 0 && <p>{t('topicNeeds', { topics: needs.join(', ') })}</p>}
+      <Button onClick={() => { onOpen(id) }}>{t('openLesson')}</Button>
     </div>
   )
 }

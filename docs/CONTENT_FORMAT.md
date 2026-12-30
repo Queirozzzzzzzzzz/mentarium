@@ -1,6 +1,6 @@
 # Content format
 
-Format version: **1.0**. The schema in [`tools/content/schema.ts`](../tools/content/schema.ts) is the authority on fields. This page explains how to use them.
+Format version: **1.0**. [Version 1.1](#format-11-planned) is planned for Phase 6B. The schema in [`tools/content/schema.ts`](../tools/content/schema.ts) is the authority on fields. This page explains how to use them.
 
 ## Layout
 
@@ -97,14 +97,13 @@ items:
 
 ## Packaging
 
-The build writes one pack per area, `content/<area>.json`, with both languages and without drafts, and `content/index.json` with the logic and titles of the published concepts. The web app keeps the packs for offline use, and the Android app carries the same files. Packs are not committed. Images must be SVG or WebP. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
+The build writes one pack per area, `content/<area>.json`, with both languages and without drafts, and `content/index.json` with the logic and titles of the published concepts. The web app keeps the packs for offline use, and the Android app carries the same files. Packs are not committed. The format has no images yet. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
 
 ## Languages
 
 - `pt-BR` is the source language for content, because the exams are Brazilian. `en-US` is translated from it.
 - Structure is written once. Text files cannot contain answers, parameters, levels or any other logic.
 - Numbers with separators use [markup](#text-markup), so each language gets the right ones, including inside formulas.
-- Diagram labels are text entries, never drawn into the image.
 - Brazilian context stays Brazilian in English: reais remain reais.
 - Each text file records the version of the source text it matches. Editing the Portuguese marks the English as outdated.
 
@@ -145,7 +144,7 @@ The compiler refuses `cross_checked` without a matching record in `content/check
 
 A second solution by the author is useful but is recorded as `independent: false`, and does not raise the status.
 
-Students see `cross_checked` and above, and the app shows the status. The student should not review their own upcoming items, because it spoils them. A "Reportar erro" button appears after each answer.
+Students see `cross_checked` and above. The student should not review their own upcoming items, because it spoils them. Showing the status and reporting an error are not built yet: see [Phase 6B](ROADMAP.md#phase-6b-complete-lessons).
 
 ## Automated checks
 
@@ -164,6 +163,50 @@ Students see `cross_checked` and above, and the app shows the status. The studen
 [`tests/unit/content/checks.test.ts`](../tests/unit/content/checks.test.ts) breaks a valid concept in one way at a time, and proves that every check can fail.
 
 **What they cannot tell:** whether a prompt is clear, a fact is true, or an answer key rests on sound reasoning. That is what cross-checking is for.
+
+## Format 1.1, planned
+
+Not implemented. It makes every concept a complete lesson, not only a set of questions. Files keep their ids and layout, and nothing a student has done is affected.
+
+What the 25 seed concepts have today, counted on 2026-12-29:
+
+| Part of a lesson | Today | Version 1.1 |
+|---|---|---|
+| Theory | Intuition and precise text in all 25. Short: 57 words each (median) | The same two, plus an optional `level` for text that only matters from Fuvest or ITA on |
+| Another way to explain | **1 of 25** | One `alternative` in every concept. It must change the representation: a picture, a concrete case, a table or an analogy, not other words |
+| Worked examples | One in most concepts. **12 of the 15** with advanced levels have none at those levels | One at the lowest level, and one at each level above `enem` that has questions |
+| Common mistakes | 68, each one line that names the mistake. The repair is a general explanation | `mistake`, plus `fix`: why it fails and what to do instead |
+| Why an option is wrong | Not written. 61 of 96 wrong options point to a mistake, and **35 say nothing** | One sentence, `why`, for every wrong option |
+| Solutions | One paragraph, 35 words (median) | A paragraph, or a list of steps like the examples |
+| Search words | None | `search`, with 1 to 3 phrases each for `youtube` and `google` |
+| Figures | None | Optional SVG files, with labels and a description as text in both languages |
+
+Text file, only what is new:
+
+```yaml
+misconceptions:
+  soma-percentuais:
+    mistake: Adds successive percentages, as if they all applied to the initial value
+    fix: The second change starts from a new value. Multiply the factors instead of adding the rates.
+items:
+  sobe-e-desce:
+    why:
+      igual: The fall applies to a larger amount than the rise did, so it takes away more than was added.
+search:
+  youtube: [successive percentage changes explained]
+  google: [successive percentage change formula examples]
+```
+
+**Rules for search words**
+
+- Written for each language, not translated: `aumentos e descontos sucessivos enem` in Portuguese has no English twin. The check for outdated translations skips them.
+- Specific enough to land on this concept at its level, with the words teachers use. YouTube phrases suit a lesson, and Google phrases suit a text or exercises.
+- Never a link to one video or page: those disappear, and nobody here has checked them.
+- Never needed to understand the concept or to answer its questions.
+
+**New checks:** an `alternative` exists; examples cover the levels above; every wrong option has its `why`; search words exist in both languages; figures have a description and contain no script or outside address. A numeric question without a predicted wrong answer gives a warning (10 of 53 today).
+
+**Upgrading makes every check record expire**, because the concept changed. A concept only replaces its published version after a new independent cross-check. Until then the app keeps the old one.
 
 ## Licensing policy
 

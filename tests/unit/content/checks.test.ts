@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest'
 import { buildPacks, checkContent, conceptFingerprint, type Code } from '../../../tools/content/check.ts'
 import { loadContent, type RawContent } from '../../../tools/content/load.ts'
 import { instantiate } from '../../../src/exercises/instance.ts'
-import { base, choice, draft, rawOf, type Draft } from './fixture.ts'
+import { base, choice, draft, lesson, rawOf, type Draft } from './fixture.ts'
 
 const root = join(import.meta.dirname, '../../..')
 const codes = (raw: RawContent) => [...new Set(checkContent(raw).problems.map(({ code }) => code))]
@@ -25,6 +25,9 @@ const review = (more: object = {}) => {
   const key = [1, 2].map(() => 0)
   return { content: conceptFingerprint(concepts[0]!), solver: 'x', date: '2026-01-01', independent: true, answers: { soma: key, escolha: letters(draft()) }, facts: true, translation: true, ...more }
 }
+
+const incomplete = (edit: (made: Draft) => void) => { const made = lesson(); edit(made); return rawOf(made) }
+const drawing = (svg: string) => incomplete(({ structure }) => { structure.figures.f.svg = svg + structure.figures.f.svg })
 
 /** Each entry breaks one thing. Every check must be able to fail. */
 const broken: [Code, string, () => RawContent][] = [
@@ -69,6 +72,26 @@ const broken: [Code, string, () => RawContent][] = [
   ['evidence', 'no unfamiliar context', () => change(({ structure }) => { structure.items[1].context = 'familiar' })],
   ['official', 'an official item without its answer source', () => change((made) => { made.official = [{ file: 'official/a.yaml', data: { ...official, answer_source: undefined } }] })],
   ['not-cross-checked', 'the status without a record', () => change(({ structure }) => { structure.status = 'cross_checked' })],
+  ['incomplete-lesson', 'no alternative explanation', () => incomplete(({ structure }) => { structure.explanations[2].kind = 'precise' })],
+  ['incomplete-lesson', 'an alternative only for a harder level', () => incomplete(({ structure }) => { structure.explanations[2].level = 'ita' })],
+  ['incomplete-lesson', 'no worked example at the lowest level', () => incomplete(({ structure }) => { structure.examples[0].level = 'foundation' })],
+  ['incomplete-lesson', 'a mistake without a way to avoid it', () => incomplete(({ en }) => { en.misconceptions.m = 'Subtracts' })],
+  ['incomplete-lesson', 'a wrong option without a reason', () => incomplete(({ pt, en }) => { delete pt.items.escolha.why.c; delete en.items.escolha.why.c })],
+  ['incomplete-lesson', 'a numeric question that foresees no mistake', () => incomplete(({ structure }) => { structure.items[0].wrong = [] })],
+  ['incomplete-lesson', 'no search words in one language', () => incomplete(({ en }) => { delete en.search })],
+  ['incomplete-lesson', 'search words for a level without questions', () => incomplete(({ pt }) => { pt.search.ita = pt.search.enem })],
+  ['figure', 'a script', () => drawing('<script>x</script>')],
+  ['figure', 'an event handler', () => drawing('<g onclick="x"></g>')],
+  ['figure', 'an outside address', () => drawing('<path class="line" d="M0 0" href="https://example.org"/>')],
+  ['figure', 'a color of its own', () => drawing('<path fill="red" d="M0 0"/>')],
+  ['figure', 'text that is not a label', () => drawing('<text x="1" y="1">Lado</text>')],
+  ['figure', 'an element that is not closed', () => drawing('<g>')],
+  ['figure', 'a label without text', () => incomplete(({ en }) => { delete en.figures.f.labels.lado })],
+  ['figure', 'a figure that no text shows', () => incomplete(({ pt, en }) => { for (const text of [pt, en]) text.explanations.a = text.explanations.p })],
+  ['figure', 'a figure that one language does not show', () => incomplete(({ en }) => { en.explanations.a = 'A line' })],
+  ['figure', 'an unknown figure', () => incomplete(({ pt, en }) => { for (const text of [pt, en]) text.explanations.p = '{{outra}}' })],
+  ['figure', 'a figure inside a question', () => incomplete(({ pt, en }) => { for (const text of [pt, en]) text.items.soma.hint = 'x\n{{f}}' })],
+  ['text-keys', 'a figure without a description', () => incomplete(({ en }) => { delete en.figures })],
   ['not-cross-checked', 'a second solution that disagrees', () => change((made) => { made.reviews = { 'mat.teste': review() } })],
 ]
 
@@ -77,6 +100,12 @@ describe('content checks', () => {
   test('accept two related concepts and an official item', () => {
     const one = draft(); one.structure.prerequisites = [{ id: 'mat.outro', level: 'enem' }]; one.official = [{ file: 'official/a.yaml', data: official }]
     expect(checkContent(rawOf(one, second())).problems).toEqual([])
+  })
+  test('accept a complete lesson', () => { expect(checkContent(rawOf(lesson())).problems).toEqual([]) })
+  test('let each language choose its own search words', () => {
+    const made = lesson(), raw = rawOf(made)
+    ;(raw.concepts[0]!.texts['pt-BR'] as Draft['pt']).search = { enem: { youtube: ['outra aula'], google: ['outro texto', 'exercícios'] } }
+    expect(codes(raw)).toEqual([])
   })
   test.each(broken)('%s: %s', (code, _name, make) => { expect(codes(make())).toEqual([code]) })
   test('every check has a broken example', () => {

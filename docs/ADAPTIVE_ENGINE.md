@@ -91,6 +91,26 @@ Rules:
 - What is mastered is only reviewed. A lesson always follows a wrong answer.
 - After three failed attempts at teaching, a concept rests until the next day, then for 2, 4, 8 days and so on, up to 30. Its time goes to other concepts.
 
+### Teach, practise, review or skip
+
+| What the student has shown | What the engine does |
+|---|---|
+| Nothing yet | Asks one question |
+| Knows it | Skips the lesson, confirms, and moves up. Afterwards only reviews |
+| A wrong answer on something probably known | Asks again before teaching |
+| A gap | Explains, shows an example, and asks again |
+| A recognised mistake | Gives the explanation that repairs it |
+| A doubtful prerequisite | Checks it, and teaches it first if needed |
+| Repeated failure | Changes the explanation, then rests the concept for some days |
+| Mastered, and probably fading | Reviews with another question |
+
+**Planned for Phase 6B**, as configuration 3:
+
+- **"I don't know yet"** becomes an answer. It counts as a gap, never as a slip or a guess, so the lesson comes at once.
+- A change of strategy prefers an explanation or example the student has not read. When none is left, the concept rests, and the app offers the search words. It never announces another path and then shows the same text.
+- Teaching prefers the example and the explanation written for the level being taught.
+- Opening a lesson by choice never raises mastery. Answers about that concept on the same study day count like answers after a hint.
+
 ### Session shapes
 
 - **Mixed** (default): recall, new learning, practice, consolidation, in whatever proportion scores best.
@@ -188,4 +208,5 @@ Simulated students with a known true ability measure the engine. See [TESTING](T
 - Simulated students test the logic, not whether the teaching works. Their learning and forgetting are invented, and the settings were chosen on them.
 - **About a quarter of simulated time goes to levels the student already knows**, beyond the two questions needed to show it. The original target was 5%, and it is **not met**. Most of the rest comes from the proof itself: a student who has just become sufficient still misses one question in five, so certainty takes several answers. Lessons on known levels take about 6%. Even with a threshold of 0.75 it is 21%, so 5% looks out of reach without giving up reliable proof.
 - For students already at ENEM level, choosing at random does as well as the engine or slightly better. The target is **not met**. Much of the reason is in the model: reading the same explanation again teaches as much every time, and random choice gets about a third of its learning from such lessons, while the engine explains only after a mistake. If each new reading taught a third of the one before, the two would be about equal, with the engine slightly ahead. Whether either is true of people is unknown.
+- **With the real content, a change of strategy repeats old text.** On 2026-12-29, a student who always fails was played through the 25 concepts: 57 of 58 lessons announced as a different path had been read before. The invented concepts of the simulator all have an alternative explanation, and only one real concept does, so simulations never showed this.
 - No numeric exam score is predicted until a method is validated. The app shows readiness indicators.

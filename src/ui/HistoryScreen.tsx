@@ -70,6 +70,7 @@ function DayLine({ record, student }: { record: Day; student: Student }) {
       {record.questions > 0 && <p>{t('dayQuestions', record)}</p>}
       {record.self > 0 && <p>{t('daySelf', { count: record.self })}</p>}
       {record.lessons > 0 && <p>{t('dayLessons', { count: record.lessons })}</p>}
+      {record.readMs > 0 && <p>{t('dayRead', { count: Math.max(1, Math.round(record.readMs / minute)) })}</p>}
       <p className="days__topics">{record.concepts.map((id) => titles[id]?.[locale]).filter(Boolean).join(' · ')}</p>
     </li>
   )

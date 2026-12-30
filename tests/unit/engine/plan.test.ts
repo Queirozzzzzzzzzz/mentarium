@@ -77,6 +77,97 @@ describe('teaching', () => {
   })
 })
 
+describe('"I don\u2019t know yet"', () => {
+  test('brings the lesson at once, even for a topic never seen', () => {
+    const session = new Session([concept('mat.a', 'matematica', all), concept('his.a', 'historia', all)])
+    const asked = session.do(false, { unknown: true, minutes: 0.1 })
+    expect(session.next()).toMatchObject({ kind: 'explanation', concept: asked.concept, level: asked.level, why: 'explain' })
+  })
+  test('is never taken for a slip, a guess, a mistake or a sign of speed', () => {
+    const session = one(), other = one()
+    for (const it of [session, other]) for (const item of ['a', 'b']) it.answer('mat.a', `enem-${item}`)
+    expect(session.state.concepts['mat.a']!.sure[1]).toBeGreaterThan(config.teaching.slip)
+    const { pace } = session.state
+    session.answer('mat.a', 'enem-c', false, { unknown: true, misconception: 'm' })
+    other.answer('mat.a', 'enem-c', false)
+    expect(session.state.concepts['mat.a']).toMatchObject({ pending: 'lesson' })
+    expect(other.state.concepts['mat.a']).toMatchObject({ pending: 'retry' })
+    expect(session.state.concepts['mat.a']!.misconception).toBeUndefined()
+    expect(Math.max(...Object.values(session.state.concepts['mat.a']!.causes))).toBeLessThan(config.causes.likely)
+    expect(session.state.pace).toBe(pace)
+    expect(session.next().kind).toBe('explanation')
+  })
+  test('works for something once mastered, before anything else', () => {
+    const session = new Session([concept('mat.a', 'matematica', ['enem']), concept('mat.b', 'matematica', all), concept('his.a', 'historia', all)])
+    session.master('mat.a', 'enem'); session.later(60)
+    session.answer('mat.a', 'enem-a', false, { unknown: true })
+    expect(session.next()).toMatchObject({ kind: 'explanation', concept: 'mat.a', level: 'enem' })
+  })
+  test('waits until tomorrow when the lesson does not fit today', () => {
+    const session = new Session([concept('mat.a', 'matematica', ['enem']), concept('his.a', 'historia', all)])
+    session.answer('his.a', 'enem-a', true); session.log({ type: 'session_paused', activeMs: 55 * minute })
+    session.answer('mat.a', 'enem-a', false, { unknown: true })
+    expect(session.plan()).not.toMatchObject({ activity: { kind: 'explanation' } })
+    session.later(1)
+    expect(session.next()).toMatchObject({ kind: 'explanation', concept: 'mat.a' })
+  })
+  test('looks for a missing prerequisite only after a lesson has failed', () => {
+    const session = new Session([concept('mat.a', 'matematica', ['foundation', 'enem']), concept('mat.b', 'matematica', ['enem'], { prerequisites: [{ id: 'mat.a', level: 'enem' }] })])
+    session.answer('mat.b', 'enem-a', false, { unknown: true })
+    expect(session.do()).toMatchObject({ concept: 'mat.b', kind: 'explanation' })
+    session.answer('mat.b', 'enem-b', false, { unknown: true })
+    expect(session.next()).toMatchObject({ concept: 'mat.a', why: 'check-prerequisite', onBehalfOf: 'mat.b' })
+  })
+})
+
+describe('a lesson opened by choice', () => {
+  test('makes a right answer of the same day prove less, and one of the next day as much as ever', () => {
+    const fresh = one(), read = one(), later = one()
+    read.read('mat.a'); later.read('mat.a'); later.later(1)
+    for (const session of [fresh, read, later]) session.answer('mat.a', 'enem-a')
+    const proofs = (session: Session) => session.state.concepts['mat.a']!.successes.length
+    expect([fresh, read, later].map(proofs)).toEqual([1, 0, 1])
+    expect(read.state.concepts['mat.a']!.sure[1]).toBeLessThan(fresh.state.concepts['mat.a']!.sure[1]!)
+  })
+  test('makes the engine ask about something else first', () => {
+    const session = new Session([concept('mat.a', 'matematica', ['enem']), concept('mat.b', 'matematica', ['enem'])]), first = session.next().concept
+    session.read(first)
+    expect(session.next().concept).not.toBe(first)
+  })
+  test('takes nothing from the time of the day, however long', () => {
+    const session = one(), before = session.plan()
+    session.read('mat.a', 300)
+    expect(session.state.days).toEqual([])
+    expect(session.plan()).toMatchObject({ activity: { concept: 'mat.a' } }); expect(before).toHaveProperty('activity')
+  })
+})
+
+describe('explanations and examples by level', () => {
+  const session = () => new Session([concept('mat.a', 'matematica', ['enem', 'fuvest'], {
+    explanations: [{ id: 'first', kind: 'intuition' }, { id: 'hard', kind: 'precise', level: 'fuvest' }, { id: 'other', kind: 'alternative', minutes: 7 }],
+    examples: [{ id: 'easy', level: 'enem' }, { id: 'deep', level: 'fuvest' }],
+  })])
+  test('text for a harder level waits for that level', () => {
+    const it = session()
+    for (let i = 0; i < 12; i++) { const plan = it.plan(); if ('end' in plan) { it.later(1); continue } if (plan.activity.level === 'enem') expect(['hard', 'deep']).not.toContain(plan.activity.part); it.do(false) }
+  })
+  test('an example of what is probably known is left out', () => {
+    const it = session()
+    it.master('mat.a', 'enem')
+    for (const item of ['a', 'b']) it.answer('mat.a', `fuvest-${item}`, false)
+    it.do()
+    expect(it.next()).toMatchObject({ kind: 'example', part: 'deep', level: 'fuvest' })
+  })
+  test('a longer explanation needs more of the day', () => {
+    const it = session(), known = () => it.state.concepts['mat.a']!
+    it.answer('mat.a', 'enem-a', false); it.do(); it.answer('mat.a', 'enem-b', false)
+    expect(known().pending).toBe('help')
+    expect(it.next()).toMatchObject({ part: 'other' })
+    it.log({ type: 'session_paused', activeMs: 46 * minute })
+    expect(it.plan()).not.toMatchObject({ activity: { part: 'other' } })
+  })
+})
+
 describe('spacing', () => {
   const pair = () => new Session([concept('mat.a', 'matematica', ['enem']), concept('mat.b', 'matematica', ['enem'])])
   test('after two right answers, another concept comes before more of the same', () => {

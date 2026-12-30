@@ -7,6 +7,7 @@ import { defaultPreferences, type Preferences } from '../persistence/preferences
 import { keepStorage, matchSystemBars } from '../platform/index.ts'
 import { HistoryScreen } from './HistoryScreen.tsx'
 import { HomeScreen, type Place } from './HomeScreen.tsx'
+import { LessonScreen } from './LessonScreen.tsx'
 import { LanguageProvider, useLanguage } from './language.tsx'
 import { ProfilesScreen } from './ProfilesScreen.tsx'
 import { ProgressScreen } from './ProgressScreen.tsx'
@@ -15,6 +16,7 @@ import { sceneFor } from './scenes.ts'
 import { SettingsDialog } from './SettingsDialog.tsx'
 import { StudyScreen } from './StudyScreen.tsx'
 import { SummaryScreen } from './SummaryScreen.tsx'
+import { TopicsScreen } from './TopicsScreen.tsx'
 import { useLayer } from './useLayer.ts'
 import { useMediaQuery } from './useMediaQuery.ts'
 import { useStore } from './useStore.ts'
@@ -28,7 +30,8 @@ export function App({ profiles, temporary }: { profiles: Profiles; temporary: bo
   const { screen } = profiles, student = screen.at === 'home' ? screen.student : undefined
   useStore(student ?? nobody)
   const preferences = student?.preferences ?? defaultPreferences
-  const { layer, open, close } = useLayer<Place | 'study'>()
+  const { layer, open, close } = useLayer<Place | 'study' | `lesson:${string}`>()
+  const lesson = layer?.startsWith('lesson:') ? layer.slice('lesson:'.length) : undefined, openLesson = (concept: string) => { open(`lesson:${concept}`) }
   /** What a place shows stays still while it is open. */
   const [openedAt, setOpenedAt] = useState(Date.now)
   const locale = isLocale(preferences.locale) ? preferences.locale : detectLocale(navigator.languages)
@@ -47,8 +50,10 @@ export function App({ profiles, temporary }: { profiles: Profiles; temporary: bo
       {scene && <Scene images={scene.images} calm={layer === 'study'} />}
       <Rescue>
         {screen.at !== 'home' ? <ProfilesScreen profiles={profiles} screen={screen} />
+          : lesson !== undefined && screen.student.content.graph.has(lesson) ? <LessonScreen key={lesson} student={screen.student} concept={lesson} onOpen={openLesson} onClose={() => { close() }} />
+          : layer === 'topics' ? <TopicsScreen student={screen.student} now={openedAt} onOpen={openLesson} onClose={() => { close() }} />
           : layer === 'history' ? <HistoryScreen student={screen.student} now={openedAt} onClose={() => { close() }} />
-            : layer === 'progress' ? <ProgressScreen student={screen.student} now={openedAt} onClose={() => { close() }} />
+            : layer === 'progress' ? <ProgressScreen student={screen.student} now={openedAt} onOpen={openLesson} onClose={() => { close() }} />
               : layer === 'world' && preferences.world ? <WorldScreen student={screen.student} dark={dark} onClose={() => { close() }} />
                 : layer !== 'study' ? <HomeScreen student={screen.student} named={profiles.list.length > 1} onStart={() => { keepStorage(); open('study') }} onOpen={(place) => { setOpenedAt(Date.now()); open(place) }} />
                   : screen.student.ended ? <SummaryScreen student={screen.student} end={screen.student.ended} onClose={() => { close() }} />

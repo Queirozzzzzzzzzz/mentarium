@@ -39,6 +39,44 @@ test('a sudden stop loses at most the last moments of typing', async () => {
   expect(again.today).toBeGreaterThanOrEqual(30_000)
 })
 
+test('a lesson opened by choice is timed apart, only while it is looked at', async () => {
+  const student = await open(), read = () => student.study.events.flatMap((event) => (event.type === 'lesson_read' ? [[event.concept, event.readMs]] : []))
+  // A glance.
+  student.openLesson('a'); await pass(student, 5000); await student.closeLesson()
+  expect(read()).toEqual([])
+  student.openLesson('a'); await pass(student, 4 * minute)
+  student.hide(); await vi.advanceTimersByTimeAsync(20 * minute); student.show()
+  await pass(student, minute); await student.closeLesson()
+  expect(read()).toEqual([['a', 4 * minute], ['a', minute]])
+  // Left open on the table: patience ends.
+  student.openLesson('b'); await pass(student, 120 * minute, false); await student.closeLesson()
+  expect(read().at(-1)![1]).toBeLessThan(20 * minute)
+  expect(student.today).toBe(0)
+  expect(student.unfinished).toBe(false)
+  await student.begin()
+  expect(student.view.stage).toBe('activity')
+})
+
+test('after the time of the day is over, a lesson still opens', async () => {
+  const student = await open()
+  await student.begin(); await pass(student, 61 * minute)
+  expect(student.ended).toBe('daily-limit')
+  const { today } = student
+  await student.leave()
+  student.openLesson('a'); await pass(student, 30 * minute); await student.closeLesson()
+  expect(student.study.events.at(-1)).toMatchObject({ type: 'lesson_read', readMs: 30 * minute })
+  expect(student.today).toBe(today)
+})
+
+test('a lesson that could not be noted keeps its time for another try', async () => {
+  const student = await open()
+  student.openLesson('a'); await pass(student, minute)
+  failing = true; student.hide(); await vi.advanceTimersByTimeAsync(0)
+  expect(student.unsaved).toBe(true)
+  failing = false; student.show(); await pass(student, minute); await student.closeLesson()
+  expect(student.study.events.at(-1)).toMatchObject({ readMs: 2 * minute })
+})
+
 test('with the world on or off, the plans are the same', async () => {
   const run = async (world: boolean) => {
     vi.setSystemTime(start)

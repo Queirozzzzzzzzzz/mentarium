@@ -81,6 +81,42 @@ describe('a session', () => {
     expect(it.kept.map(({ type }) => type)).toEqual(['session_started', 'activity_presented', 'answer_submitted', 'session_paused', 'activity_presented'])
   })
 
+  test('"I don\u2019t know yet" goes straight to the lesson, which counts in the time of the day', async () => {
+    const it = app()
+    await it.study.start(false)
+    const { view } = it.study
+    if (view.stage !== 'activity') throw new Error('No question')
+    await Promise.all([it.study.unknown(view.id, minute), it.study.unknown(view.id, minute)])
+    expect(it.kept.map(({ type, schema }) => [type, schema])).toEqual([['session_started', 1], ['activity_presented', 1], ['answer_submitted', 2], ['activity_presented', 1]])
+    expect(it.study.view).toMatchObject({ stage: 'activity', activity: { kind: 'explanation', concept: view.activity.concept } })
+    expect(it.reopen().view).toMatchObject({ stage: 'activity', activity: { kind: 'explanation' } })
+    await it.study.next(idOf(it.study), 5 * minute)
+    expect(it.study.today).toBe(6 * minute)
+    expect(it.kept.every(isStudyEvent)).toBe(true)
+  })
+  test('"I don\u2019t know yet" shows the solution when no lesson can follow', async () => {
+    const it = app()
+    await it.study.start(false)
+    await it.study.unknown(idOf(it.study), 59 * minute)
+    expect(it.study.view).toMatchObject({ stage: 'feedback', answer: { given: null, correct: false } })
+    expect(await it.study.next(idOf(it.study), 0)).toBe('daily-limit')
+  })
+  test('a lesson opened by choice changes neither the session nor its time', async () => {
+    const it = app()
+    await it.study.read('a', 200 * minute)
+    expect(it.study.isOpen).toBe(false)
+    await it.study.start(false); await it.step()
+    const { view, today, remaining, summary } = it.study
+    await it.study.read('b', 90 * minute)
+    expect([it.study.view, it.study.today, it.study.remaining, it.study.summary]).toEqual([view, today, remaining, summary])
+    expect(it.reopen().view).toEqual(view)
+    await it.study.stop(0); await it.study.read('c', minute)
+    expect(it.study.view).toEqual({ stage: 'closed' })
+    expect(it.study.today).toBe(today)
+    expect(it.kept.filter(({ type }) => type === 'lesson_read').every((event) => event.schema === 2 && isStudyEvent(event) && !('activeMs' in event))).toBe(true)
+    expect(isStudyEvent({ ...it.kept[0], schema: 1 })).toBe(false)
+  })
+
   test('nothing changes when saving fails, and it can be tried again', async () => {
     const it = app()
     await it.study.start(false)

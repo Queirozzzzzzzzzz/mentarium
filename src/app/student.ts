@@ -26,6 +26,8 @@ interface Draft { id: string; input: Input; ms: number; count: number }
 const isDraft = (value: unknown): value is Draft => typeof value === 'object' && value !== null && 'id' in value && 'input' in value && 'ms' in value
 
 const saveAfter = 400
+/** A lesson that was only glanced at is not worth noting. */
+const glance = 10_000
 /** Achievements are kept among the settings, one by one, so that merging two copies of a profile keeps those of both. */
 const achievementKey = 'achievement:'
 
@@ -56,6 +58,8 @@ export class Student {
   private draft: Draft | undefined
   /** Runs while the study screen is open. */
   private clock: ActiveClock | undefined
+  /** The lesson that the student opened by choice, with a clock of its own. */
+  private reading: { concept: string; clock: ActiveClock } | undefined
   /** How much of its time the saved draft knows. */
   private noted = 0
   private minutesShown = 0
@@ -207,6 +211,11 @@ export class Student {
   async answer(given: Answer['given'], result: { correct: boolean; misconception?: string | undefined; self?: boolean }): Promise<void> {
     await this.spend((id, ms) => this.study.answer(id, given, result, ms))
   }
+  /** "I don't know yet". */
+  async unknown(): Promise<void> {
+    await this.spend((id, ms) => this.study.unknown(id, ms))
+    if (!this.unsaved && this.study.view.stage === 'activity') this.watch()
+  }
   async next(): Promise<void> {
     const end = await this.spend((id, ms) => this.study.next(id, ms))
     if (this.unsaved) return
@@ -214,16 +223,35 @@ export class Student {
     this.changed()
   }
 
-  touch(): void { this.clock?.touch() }
+  // A lesson opened by choice. It is never open together with the session, and its time never enters the time of the day.
+
+  openLesson(concept: string): void {
+    this.reading = { concept, clock: new ActiveClock(this.parts.now, patienceFor(this.parts.content.graph.get(concept)?.concept.minutes ?? 0)) }
+  }
+  async closeLesson(): Promise<void> {
+    const { reading } = this
+    this.reading = undefined
+    await this.noteLesson(reading)
+  }
+  private async noteLesson(reading: Student['reading']): Promise<void> {
+    if (!reading || this.closed || reading.clock.ms < glance) return
+    const ms = reading.clock.take()
+    await this.attempt(() => this.study.read(reading.concept, ms))
+    if (this.unsaved) reading.clock.give(ms); else await this.rest(false)
+  }
+
+  touch(): void { this.clock?.touch(); this.reading?.clock.touch() }
   /** The app went to the background, perhaps for good. */
   hide(): void {
+    this.reading?.clock.hide()
+    void this.noteLesson(this.reading)
     if (!this.clock) return
     this.clock.hide()
     const ms = this.take()
     void this.saveDraft(ms)
     void this.attempt(() => this.study.pause(ms)).then(() => this.rest(false))
   }
-  show(): void { this.clock?.show() }
+  show(): void { this.clock?.show(); this.reading?.clock.show() }
   /** Called about once a second while studying. Ends the session when the time of the day is over, whatever is open. */
   tick(): void {
     if (!this.clock || this.study.view.stage === 'closed' || !this.study.isOpen) return
@@ -264,10 +292,11 @@ export class Student {
   /** From here on nothing more is written. */
   async close(): Promise<void> {
     if (this.clock) await this.leave()
+    await this.closeLesson()
     this.closed = true
     clearTimeout(this.timer)
     this.parts.store.close()
   }
   /** Another window took over: stop at once. */
-  abandon(): void { this.closed = true; this.clock = undefined; clearTimeout(this.timer); this.parts.store.close() }
+  abandon(): void { this.closed = true; this.clock = this.reading = undefined; clearTimeout(this.timer); this.parts.store.close() }
 }

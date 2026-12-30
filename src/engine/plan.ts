@@ -9,15 +9,15 @@ import type { Graph, Node } from '../knowledge/graph.ts'
 import { config as defaults, type Config } from './config.ts'
 import { expectedSuccess, guessOf } from './mastery.ts'
 import { recall } from './memory.ts'
-import { activeToday, evidenceOf, freshConcept, isDeep, priorsFor, type ConceptState, type State } from './state.ts'
+import { activeToday, evidenceOf, freshConcept, isDeep, priorsFor, readRecently, type ConceptState, type State } from './state.ts'
 
-export const reasons = ['first-check', 'confirm', 'explain', 'repair-misconception', 'new-strategy', 'show-example', 'practise', 'try-again', 'advance', 'review', 'follow-up', 'check-prerequisite', 'sample-area'] as const
+export const reasons = ['first-check', 'confirm', 'explain', 'repair-misconception', 'new-strategy', 'read-again', 'show-example', 'practise', 'try-again', 'advance', 'review', 'follow-up', 'check-prerequisite', 'sample-area'] as const
 export type Reason = (typeof reasons)[number]
 export type Plan = { activity: Activity & { why: Reason }; score: number } | { end: 'daily-limit' | 'nothing-worth-it' }
 
 const odds = (p: number) => ln(Math.max(p, 0.02) / (1 - Math.min(p, 0.98)))
 
-interface Candidate { node: Node; activity: Omit<Activity, 'terms' | 'why'> & { why: Reason }; terms: Activity['terms']; score: number; /** Better asked on a later day. */ early: boolean }
+interface Candidate { node: Node; activity: Omit<Activity, 'terms' | 'why'> & { why: Reason }; terms: Activity['terms']; score: number; /** Better asked on a later day. */ early: boolean; /** The student asked for it by saying "I don't know yet". */ asked: boolean }
 
 /** How much each exam matters now. It grows as a date approaches, and ends when it passes. */
 function examWeights(state: State, now: number, config: Config): [Exam, Target, number][] {
@@ -98,11 +98,12 @@ export function planNext(state: State, graph: Graph, now: number, config: Config
     const terms = { exam: 0, retention: 0, information: 0, depth: 0, ...gains, minutes: whole, fit: 1 }
     const following = lastOne?.concept === activity.concept || (activity.onBehalfOf !== undefined && lastOne?.concept === activity.onBehalfOf)
     // Help and the first try after it stay together. Other questions mix concepts, which teaches more than repeating one.
-    if (following && (['explain', 'repair-misconception', 'new-strategy', 'show-example', 'try-again', 'follow-up', 'check-prerequisite'].includes(activity.why) || state.concepts[activity.concept]?.justTaught)) terms.fit *= weights.continueConcept
+    if (following && (['explain', 'repair-misconception', 'new-strategy', 'read-again', 'show-example', 'try-again', 'follow-up', 'check-prerequisite'].includes(activity.why) || state.concepts[activity.concept]?.justTaught)) terms.fit *= weights.continueConcept
     if (node.concept.area === tiredOfArea) terms.fit *= weights.sameArea
     if (tired && activity.kind !== 'review') terms.fit *= weights.tired
     terms.fit *= factor
-    candidates.push({ node, activity, terms, early, score: (terms.exam + terms.retention + terms.information + terms.depth) / whole * terms.fit })
+    const asked = state.concepts[activity.onBehalfOf ?? activity.concept]?.pending === 'lesson'
+    candidates.push({ node, activity, terms, early, asked, score: (terms.exam + terms.retention + terms.information + terms.depth) / whole * terms.fit })
   }
   const withItem = (node: Node, item: Item) => ({ concept: node.concept.id, level: item.level, item: item.id })
   const pickItem = (node: Node, known: ConceptState, allowed: number[], purpose: 'learn' | 'prove' | 'review') => {
@@ -140,9 +141,12 @@ export function planNext(state: State, graph: Graph, now: number, config: Config
     if (value.every((part) => part === 0)) continue
     const known = conceptOf(node)
     const { mastered } = known
+    // The student said "I don't know yet": the lesson comes next, even for something once mastered or built on what is still missing.
+    const asked = known.pending === 'lesson'
+    const justRead = readRecently(state, id, now, config)
 
     // Keeping what is known.
-    if (mastered >= 0 && known.memory) {
+    if (!asked && mastered >= 0 && known.memory) {
       const remembered = recall(known.memory, now)
       const followUp = known.pending !== 'none' && known.pendingLevel <= mastered
       if (followUp || remembered <= reviews.targetRecall || overdue(node)) {
@@ -150,19 +154,19 @@ export function planNext(state: State, graph: Graph, now: number, config: Config
         const kept = value.slice(0, mastered + 1).reduce((sum, part) => sum + part, 0)
         const lost = Math.max(followUp ? 0.3 : 0.02, 1 - remembered)
         const why = followUp ? 'follow-up' : remembered <= reviews.targetRecall ? 'review' : 'sample-area'
-        if (item) propose(node, { kind: 'review', ...withItem(node, item), why }, item.minutes, item.minutes, { retention: weights.retention * kept * lost }, reviewPressure)
+        if (item) propose(node, { kind: 'review', ...withItem(node, item), why }, item.minutes, item.minutes, { retention: weights.retention * kept * lost }, reviewPressure, justRead)
       }
       if (followUp) continue
     }
 
     // Learning more. Work moves up as soon as a level is probably sufficient: harder questions also prove the easier ones.
     const above = node.levels.filter((candidate) => candidate > mastered)
-    if (above.length === 0 || now < known.restUntil) continue
-    if (!node.prerequisites.every(isMet)) continue
+    if (now < known.restUntil) continue
+    if (!asked && (above.length === 0 || !node.prerequisites.every(isMet))) continue
     // After a lesson, its own level comes first, until a right answer shows that it worked.
     const untested = (candidate: number) => candidate === known.taughtLevel && !known.successes.some((success) => success.level >= candidate)
-    const level = above.find((candidate) => known.sure[candidate]! < config.mastery.ready || untested(candidate)) ?? above.at(-1)!
-    if (value[level] === 0 && value.slice(level).every((part) => part === 0)) continue
+    const level = asked ? known.pendingLevel : above.find((candidate) => known.sure[candidate]! < config.mastery.ready || untested(candidate)) ?? above.at(-1)!
+    if (!asked && value[level] === 0 && value.slice(level).every((part) => part === 0)) continue
 
     const sure = known.sure[level]!
     const higher = value.slice(level + 1).reduce((sum, part) => sum + part, 0)
@@ -182,7 +186,7 @@ export function planNext(state: State, graph: Graph, now: number, config: Config
     let lesson = lessonFor(known, node, level, config)
     // Practice is spread over days. What would open other concepts waits only until tomorrow, and only after two right answers.
     const wait = unlocked === 0 ? waitAfter(known, level, config) : known.right[level]! >= config.practice.known ? 0.5 : 0
-    const early = !lesson && known.pending === 'none' && now < known.answeredAt + wait * day
+    const early = !lesson && known.pending === 'none' && (justRead || now < known.answeredAt + wait * day)
 
     if (lesson === 'prerequisite') {
       const confidence = (needed: { level: number; state: ConceptState }) => needed.state.sure[needed.level]! * (needed.state.memory ? recall(needed.state.memory, now) : 1)
@@ -195,7 +199,7 @@ export function planNext(state: State, graph: Graph, now: number, config: Config
       lesson = lessonFor(known, node, level, config, false)
     }
     if (typeof lesson === 'object') {
-      const minutes = lesson.kind === 'example' ? time.example : time.explanation
+      const { part } = lesson, minutes = (lesson.kind === 'example' ? node.concept.examples : node.concept.explanations).find(({ id }) => id === part)?.minutes ?? time[lesson.kind]
       propose(node, { ...lesson, concept: id, level: levels[level]! }, minutes, whole, gains, 1)
       continue
     }
@@ -215,8 +219,8 @@ export function planNext(state: State, graph: Graph, now: number, config: Config
   const highest = (list: Candidate[]) => list.reduce<Candidate | undefined>((top, candidate) => (!top || candidate.score > top.score ? candidate : top), undefined)
   const timely = highest(waiting.length ? waiting : candidates.filter(({ early }) => !early))
   // Early practice is better than ending the day early.
-  const best = timely && (waiting.length || timely.score >= weights.minimum) ? timely : highest(candidates)
-  if (!best || (best.score < weights.minimum && !waiting.length)) return { end: 'nothing-worth-it' }
+  const best = highest(candidates.filter(({ asked }) => asked)) ?? (timely && (waiting.length || timely.score >= weights.minimum) ? timely : highest(candidates))
+  if (!best || (best.score < weights.minimum && !waiting.length && !best.asked)) return { end: 'nothing-worth-it' }
   const { concept, item } = best.activity
   const seed = item === undefined ? {} : { seed: seedFor(`${concept}/${item}`, state.concepts[concept]?.seen[item]?.times ?? 0) % 1_000_000 }
   return { activity: { ...best.activity, ...seed, terms: best.terms }, score: best.score }
@@ -234,17 +238,27 @@ type Lesson = { kind: 'explanation' | 'example'; part: string; why: Reason }
 function lessonFor(known: ConceptState, node: Node, level: number, config: Config, checkFirst = true): Lesson | 'prerequisite' | undefined {
   const { teaching, causes } = config
   const { explanations, examples, misconceptions } = node.concept
-  if (known.pending === 'help') {
+  // Some explanations only matter from a level on.
+  const suits = ({ level: from }: { level?: string | undefined }) => from === undefined || levels.indexOf(from as (typeof levels)[number]) <= level
+  const suited = explanations.some(suits) ? explanations.filter(suits) : explanations
+  if (known.pending === 'help' || known.pending === 'lesson') {
     if (checkFirst && known.causes.prerequisite >= causes.likely && node.prerequisites.length > 0 && known.prerequisitesCheckedAt < known.failedLessons) return 'prerequisite'
     const switching = known.failedLessons >= teaching.failedBeforeSwitch
     const repair = misconceptions.find(({ id }) => id === known.misconception)?.repair
     if (repair && !switching && known.causes.misconception >= causes.likely) return { kind: 'explanation', part: repair, why: 'repair-misconception' }
-    // The explanation not seen for the longest time, in the order they were written.
-    const next = [...explanations].sort((a, b) => (known.lessons[a.id] ?? 0) - (known.lessons[b.id] ?? 0))[0]!
-    return { kind: 'explanation', part: next.id, why: switching ? 'new-strategy' : 'explain' }
+    // The explanation not seen for the longest time, in the order they were written. A change of strategy starts with the one made for it.
+    const seen = ({ id }: { id: string }) => known.lessons[id] ?? 0
+    const last = (kind: string) => Number(switching && kind !== 'alternative')
+    const next = [...suited].sort((a, b) => seen(a) - seen(b) || last(a.kind) - last(b.kind))[0]!
+    // Another path is only announced when there is one.
+    return { kind: 'explanation', part: next.id, why: !switching ? 'explain' : seen(next) ? 'read-again' : 'new-strategy' }
   }
   if (known.taught === 'explanation' && known.sure[level]! < teaching.exampleBelow) {
-    const example = examples.find(({ id, level: at }) => levels.indexOf(at) <= level && known.lessons[id] === undefined)
+    // From the easiest on, leaving out levels that are probably known and those above what is being taught.
+    const example = examples.find(({ id, level: at }) => {
+      const difficulty = levels.indexOf(at)
+      return known.lessons[id] === undefined && (difficulty === level || (difficulty < level && known.sure[difficulty]! < config.mastery.ready))
+    })
     if (example) return { kind: 'example', part: example.id, why: 'show-example' }
   }
   return undefined

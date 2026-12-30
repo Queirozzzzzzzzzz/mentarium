@@ -47,15 +47,17 @@ export class Session {
   plan(): Plan { return planNext(this.state, this.graph, this.now) }
   next(): Activity { const plan = this.plan(); if ('end' in plan) throw new Error(`The session ended: ${plan.end}`); return plan.activity }
   /** Does one activity. Questions are answered as told. */
-  do(correct = true, { activity = this.next(), minutes = 2, hint = false, misconception = '' } = {}): Activity {
+  do(correct = true, { activity = this.next(), minutes = 2, hint = false, misconception = '', unknown = false } = {}): Activity {
     this.log({ type: 'activity_presented', activity })
     if (hint) this.log({ type: 'hint_used', activeMs: 0 })
     this.now += minutes * minute
-    this.log(activity.item ? { type: 'answer_submitted', given: 0, correct, ...(misconception ? { misconception } : {}), activeMs: minutes * minute } : { type: 'explanation_viewed', activeMs: minutes * minute })
+    this.log(activity.item ? { type: 'answer_submitted', given: unknown ? null : 0, correct: correct && !unknown, ...(misconception && !unknown ? { misconception } : {}), activeMs: minutes * minute } : { type: 'explanation_viewed', activeMs: minutes * minute })
     return activity
   }
+  /** Opens the lesson of a concept by choice. */
+  read(concept: string, minutes = 5) { this.now += minutes * minute; this.log({ type: 'lesson_read', concept, readMs: minutes * minute, utcOffsetMinutes: -180 }) }
   /** Answers one given question, whatever the plan is. */
-  answer(id: string, item: string, correct = true, more: { hint?: boolean; misconception?: string } = {}) {
+  answer(id: string, item: string, correct = true, more: { hint?: boolean; misconception?: string; unknown?: boolean } = {}) {
     const level = this.graph.get(id)!.concept.items.find((other) => other.id === item)!.level
     return this.do(correct, { ...more, activity: { kind: 'exercise', concept: id, level, item, seed: 1, why: 'practise', terms: { exam: 0, retention: 0, information: 0, depth: 0, minutes: 2, fit: 1 } } })
   }

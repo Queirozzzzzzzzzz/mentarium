@@ -1,4 +1,7 @@
-/** Content format 1.0. This file is the authority; docs/CONTENT_FORMAT.md explains it. */
+/**
+ * Content formats 1.0 and 1.1. This file is the authority; docs/CONTENT_FORMAT.md explains it.
+ * Fields that only 1.1 has are optional and without a default here, so that nothing changes in the fingerprint of older concepts. check.ts requires them.
+ */
 import { z } from 'zod'
 import { areas, levels, numberFormats, statuses } from '../../src/knowledge/content.ts'
 import { unitIds } from '../../src/knowledge/units.ts'
@@ -52,7 +55,7 @@ const item = z.discriminatedUnion('type', [
 const relevance = z.strictObject({ value: z.number().min(0).max(1), basis: z.string().min(1) }).optional()
 
 export const structureSchema = z.strictObject({
-  format: z.literal('1.0'),
+  format: z.enum(['1.0', '1.1']),
   id: conceptId,
   area: z.enum(areas),
   license: z.literal('CC-BY-SA-4.0'),
@@ -62,24 +65,31 @@ export const structureSchema = z.strictObject({
   objectives: z.array(id).min(1),
   relevance: z.strictObject({ enem: relevance, fuvest: relevance, ita: relevance }),
   matrix: z.array(z.string().regex(/^enem\.(lc|mt|cn|ch|red)\.[HC]\d{1,2}$/)).default([]),
-  explanations: z.array(z.strictObject({ id, kind: z.enum(['intuition', 'precise', 'alternative']) })).min(1),
+  explanations: z.array(z.strictObject({ id, kind: z.enum(['intuition', 'precise', 'alternative']), level: level.optional() })).min(1),
   examples: z.array(z.strictObject({ id, level })).default([]),
   misconceptions: z.array(z.strictObject({ id, repair: id })).default([]),
+  figures: z.record(id, z.strictObject({ size: z.tuple([z.number().positive(), z.number().positive()]), svg: text })).optional(),
   passages: z.record(id, z.strictObject({ lang: z.string().regex(/^[a-z]{2}(-[A-Z]{2})?$/), source: id, text })).default({}),
   items: z.array(item).min(1),
   sources: z.array(id).min(1),
 })
 
+const words = z.array(text.max(80)).min(1).max(3)
 export const textSchema = z.strictObject({
   title: text,
   objectives: z.record(id, text),
   explanations: z.record(id, text),
   examples: z.record(id, z.strictObject({ prompt: text, steps: z.array(text).min(2) })).default({}),
-  misconceptions: z.record(id, text).default({}),
+  misconceptions: z.record(id, z.union([text, z.strictObject({ mistake: text, fix: text })])).default({}),
+  figures: z.record(id, z.strictObject({ caption: text, description: text, labels: z.record(id, text).optional() })).optional(),
+  /** Search words by level. Each language has its own, so they are not translated. */
+  search: z.partialRecord(level, z.strictObject({ youtube: words, google: words })).optional(),
   items: z.record(id, z.strictObject({
     prompt: text,
     hint: text.optional(),
-    solution: text,
+    solution: z.union([text, z.array(text).min(2)]),
+    /** Why each wrong option is wrong. */
+    why: z.record(id, text).optional(),
     options: z.record(id, text).optional(),
     steps: z.record(id, text).optional(),
     rubric: z.record(id, text).optional(),

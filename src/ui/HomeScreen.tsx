@@ -7,8 +7,8 @@ import { prepare } from './lessons.ts'
 import { reasonMessage } from './reasons.ts'
 import { useStore } from './useStore.ts'
 
-export type Place = 'history' | 'progress' | 'world' | 'settings'
-const places = [['history', icons.calendar], ['progress', icons.growth], ['world', icons.globe], ['settings', icons.sliders]] as const
+export type Place = 'topics' | 'history' | 'progress' | 'world' | 'settings'
+const places = [['topics', icons.book], ['history', icons.calendar], ['progress', icons.growth], ['world', icons.globe], ['settings', icons.sliders]] as const
 
 /** `named` shows whose home this is, when several students share the device. */
 export function HomeScreen({ student, named, onStart, onOpen }: { student: Student; named: boolean; onStart: () => void; onOpen: (place: Place) => void }) {

@@ -21,7 +21,7 @@ const small: ConceptLogic[] = [
 ]
 const synthetic = syntheticConcepts().filter((_, i) => i % 5 === 0)
 
-/** Someone unpredictable: skips days, gives up, uses hints, takes from no time to far too long, and leaves the app open. */
+/** Someone unpredictable: skips days, gives up, says "I don't know yet", opens lessons for up to 90 minutes, uses hints, takes from no time to far too long, and leaves the app open. */
 function randomHistory(concepts: ConceptLogic[], seed: number, days = 40): Session {
   const random = createRandom(seedFor('history', seed)), session = new Session(concepts), skill = random()
   for (let n = 0; n < days; n++) {
@@ -31,7 +31,8 @@ function randomHistory(concepts: ConceptLogic[], seed: number, days = 40): Sessi
       const left = config.time.dailyMinutes - activeToday(session.state, session.now, config) / minute
       const minutes = Math.min(left, 0.1 + random() * 9)
       if (random() < 0.04) { session.log({ type: 'activity_presented', activity: plan.activity }); session.now += minutes * minute; session.log({ type: 'session_paused', activeMs: minutes * minute }); if (random() < 0.5) break; continue }
-      session.do(random() < skill, { activity: plan.activity, minutes, hint: random() < 0.1, misconception: random() < 0.2 ? 'm' : '' })
+      if (random() < 0.05) session.read(concepts[Math.floor(random() * concepts.length)]!.id, 1 + random() * 90)
+      session.do(random() < skill, { activity: plan.activity, minutes, hint: random() < 0.1, misconception: random() < 0.2 ? 'm' : '', unknown: random() < 0.12 })
     }
     session.later(random() < 0.25 ? 1 + Math.floor(random() * 12) : 1)
   }
@@ -68,13 +69,24 @@ describe.each([['small', small, 25], ['synthetic', synthetic, 4], ['seed content
           expect(reasons).toContain(why)
           if (item) expect(node.concept.items.some((other) => other.id === item && other.level === name)).toBe(true)
           else expect([...node.concept.explanations, ...node.concept.examples].some((other) => other.id === part)).toBe(true)
-          // What is mastered is only reviewed. A lesson needs new evidence of a gap, and a level above.
-          if (known && level <= known.mastered) expect(kind === 'review' || why === 'check-prerequisite').toBe(true)
-          if (!item) expect(known!.pending === 'help' || known!.taught !== 'nothing').toBe(true)
+          const asked = known?.pending === 'lesson'
+          // What is mastered is only reviewed, unless the student asked for the lesson. A lesson needs new evidence of a gap, and a level above.
+          if (known && level <= known.mastered) expect(kind === 'review' || why === 'check-prerequisite' || (asked && !item)).toBe(true)
+          if (!item) expect(asked || known!.pending === 'help' || known!.taught !== 'nothing').toBe(true)
+          // Another path is only announced when it is one.
+          if (why === 'new-strategy') expect(known!.lessons[part!]).toBeUndefined()
+          if (why === 'read-again') expect(node.concept.explanations.every(({ id: other, level: from }) => known!.lessons[other] !== undefined || levels.indexOf(from ?? 'foundation') > level)).toBe(true)
           expect(event.activity.terms.minutes).toBeGreaterThan(0)
         }
         state = replay([event], graph, config, state)
       }
+    }
+  })
+  test('opening a lesson changes nothing that is known, and no time of the day', () => {
+    for (const { events, graph } of histories) {
+      const state = replay(events, graph), read = replay([{ id: 'x', at: events.at(-1)!.at, schema: 2, type: 'lesson_read', concept: concepts[0]!.id, readMs: 90 * minute, utcOffsetMinutes: -180 }], graph, config, state)
+      expect(read.readAt).not.toEqual(state.readAt)
+      expect({ ...read, readAt: state.readAt }).toEqual(state)
     }
   })
   test('time away never makes a day longer or adds a debt', () => {
