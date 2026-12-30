@@ -1,15 +1,34 @@
-format: '1.0'
+format: '1.1'
 id: his.brasil.abolicao
 area: historia
 license: CC-BY-SA-4.0
 status: cross_checked
-minutes: 14
+minutes: 20
 objectives: [processo, documento]
 relevance: { enem: { value: 0.8, basis: editorial }, fuvest: { value: 0.7, basis: editorial } }
 matrix: [enem.ch.H1, enem.ch.H11, enem.ch.H22]
-explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
-examples: [{ id: ler-lei, level: enem }]
+explanations:
+  - { id: intuicao, kind: intuition }
+  - { id: preciso, kind: precise }
+  - { id: causas, kind: precise, level: enem_advanced }
+  - { id: familia, kind: alternative }
+examples: [{ id: ler-lei, level: enem }, { id: duas-leis, level: enem_advanced }]
 misconceptions: [{ id: ato-unico, repair: intuicao }, { id: liberdade-imediata, repair: preciso }, { id: silencio-como-prova, repair: preciso }]
+figures:
+  linha:
+    size: [320, 322]
+    svg: |-
+      <rect class="fill-2" x="16" y="20" width="22" height="91"/>
+      <path class="axis" d="M38 12V302"/>
+      <path class="axis" d="M38 20H64M38 111H64M38 212H64M38 274L64 260M38 279H64M38 294L64 299"/>
+      <circle class="dot" cx="38" cy="20" r="5"/><circle class="dot" cx="38" cy="111" r="5"/><circle class="dot" cx="38" cy="212" r="5"/><circle class="dot" cx="38" cy="274" r="3"/><circle class="dot" cx="38" cy="279" r="3"/><circle class="solid" cx="38" cy="294" r="6"/>
+      <text class="strong" x="70" y="25">{a1831}</text><text class="small" x="114" y="25">{t1831}</text>
+      <text class="small" x="70" y="69">{ilegal}</text>
+      <text class="strong" x="70" y="116">{a1850}</text><text class="small" x="114" y="116">{t1850}</text>
+      <text class="strong" x="70" y="217">{a1871}</text><text class="small" x="114" y="217">{t1871}</text>
+      <text class="strong" x="70" y="264">{a1884}</text><text class="small" x="114" y="264">{t1884}</text>
+      <text class="strong" x="70" y="284">{a1885}</text><text class="small" x="114" y="284">{t1885}</text>
+      <text class="strong" x="70" y="304">{a1888}</text><text class="small" x="114" y="304">{t1888}</text>
 passages:
   ventre-livre:
     lang: pt-BR
@@ -56,4 +75,4 @@ items:
     type: open
     minutes: 8
     rubric: [gradual, sujeitos, relacao]
-sources: [lei-2040-1871, lei-3270-1885, lei-3353-1888, an-abolicao]
+sources: [lei-2040-1871, lei-3270-1885, lei-3353-1888, an-abolicao, senado-censo-1872, senado-ventre-livre, senado-povo, fapesp-gama, opovo-ceara, senado-trafico, cota-lei-1831]

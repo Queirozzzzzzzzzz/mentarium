@@ -31,16 +31,16 @@ Academic excellence is not the same as difficulty. A harder problem is worth giv
 5. Independent problem.
 6. Unfamiliar situation.
 
-A new concept starts with a short probe. The result decides where in the sequence to begin, and strong students may go straight to step 6. This keeps Mentarium from teaching what is known. It must not hide the theory: [Phase 6B](ROADMAP.md#phase-6b-complete-lessons) lets the student say "I don't know yet", and open the full lesson of any topic at any time.
+A new concept starts with a short probe. The result decides where in the sequence to begin, and strong students may go straight to step 6. This keeps Mentarium from teaching what is known. It must not hide the theory: "I don't know yet" opens the lesson at once, without calling it a mistake, and the full lesson of any topic is always one choice away.
 
 Rigor starts at the foundations: explain where a formula comes from, when it fails, and how to check a result.
 
 ## Session rules
 
 - One activity at a time, with immediate explanatory feedback.
-- Explanations are short, and followed by retrieval.
+- An assigned explanation covers one idea, and is followed by retrieval. It is as long as understanding needs: a reason, a picture or a case, not only a summary.
 - Aim for productive difficulty: usually a 65–85% expected chance of success. This range is a design choice, not a scientific constant.
-- After repeated failure, change the representation or strategy instead of repeating it. **Not true yet** for 24 of the 25 concepts, which have no other explanation to offer: see [the limitations](ADAPTIVE_ENGINE.md#limitations).
+- After repeated failure, change the representation or strategy instead of repeating it. So far only the [complete lessons](CONTENT_FORMAT.md#complete-lessons-format-11) have another explanation to offer. In the others, the app says that the text was read before.
 - A full session may be a single essay or complex problem when that is the best use of the time.
 - Suggest a short break when performance drops within a session. Breaks count toward the 60 minutes.
 

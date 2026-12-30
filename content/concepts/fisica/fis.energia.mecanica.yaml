@@ -1,16 +1,44 @@
-format: '1.0'
+format: '1.1'
 id: fis.energia.mecanica
 area: fisica
 license: CC-BY-SA-4.0
 status: cross_checked
-minutes: 15
+minutes: 18
 prerequisites: [{ id: mat.razao, level: enem }]
 objectives: [conservacao, dissipacao]
 relevance: { enem: { value: 0.7, basis: editorial }, fuvest: { value: 0.75, basis: editorial }, ita: { value: 0.7, basis: editorial } }
 matrix: [enem.cn.H20, enem.cn.H23]
-explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
-examples: [{ id: metade-da-altura, level: enem }]
-misconceptions: [{ id: massa, repair: preciso }, { id: sem-perdas, repair: intuicao }, { id: linear, repair: preciso }]
+explanations:
+  - { id: intuicao, kind: intuition }
+  - { id: preciso, kind: precise }
+  - { id: mola, kind: precise, level: enem_advanced }
+  - { id: extrato, kind: alternative }
+examples: [{ id: metade-da-altura, level: enem }, { id: atrito-e-mola, level: enem_advanced }]
+misconceptions: [{ id: massa, repair: preciso }, { id: sem-perdas, repair: extrato }, { id: linear, repair: mola }, { id: quadrado-esquecido, repair: preciso }]
+figures:
+  descida:
+    size: [320, 270]
+    svg: |-
+      <path class="axis" d="M22 40L302 144"/>
+      <circle class="solid" cx="44" cy="39" r="7"/><circle class="solid" cx="164" cy="83.6" r="7"/><circle class="solid" cx="284" cy="128.2" r="7"/>
+      <path class="axis" d="M22 222H302"/>
+      <rect class="fill-2 line-2" x="30" y="152" width="28" height="70"/>
+      <rect class="fill-2 line-2" x="150" y="152" width="28" height="35"/><rect class="fill line" x="150" y="187" width="28" height="35"/>
+      <rect class="fill line" x="270" y="152" width="28" height="70"/>
+      <text class="small" x="44" y="239" text-anchor="middle">{alto}</text><text class="small" x="164" y="239" text-anchor="middle">{meio}</text><text class="small" x="284" y="239" text-anchor="middle">{base}</text>
+      <rect class="fill-2 line-2" x="70" y="252" width="11" height="11"/><text class="small" x="88" y="262">{potencial}</text>
+      <rect class="fill line" x="184" y="252" width="11" height="11"/><text class="small" x="202" y="262">{cinetica}</text>
+  mola:
+    size: [320, 205]
+    svg: |-
+      <path class="fill" d="M40 160L150 160L150 95Z"/>
+      <path class="axis" d="M40 16V160H300"/>
+      <path class="axis dash" d="M150 160V95H260V160M150 160L260 95"/>
+      <path class="axis" d="M260 160V30"/>
+      <path class="line" d="M40 160L260 30"/>
+      <text class="strong" x="116" y="150" text-anchor="middle">{um}</text><text class="strong" x="226" y="150" text-anchor="middle">{dois}</text><text class="strong" x="184" y="118" text-anchor="middle">{tres}</text><text class="strong" x="226" y="84" text-anchor="middle">{quatro}</text>
+      <text class="small" x="150" y="177" text-anchor="middle">{x}</text><text class="small" x="260" y="177" text-anchor="middle">{dobro}</text>
+      <text class="small" x="48" y="26">{forca}</text><text class="small" x="160" y="197" text-anchor="middle">{deformacao}</text>
 items:
   - id: escorregador
     family: altura-em-velocidade
@@ -23,6 +51,7 @@ items:
     answer: sqrt(2 * g * h)
     unit: m_s
     bounds: [3, 13]
+    wrong: [{ value: 2 * g * h, misconception: quadrado-esquecido }]
   - id: rampa
     family: massas-diferentes
     objective: conservacao

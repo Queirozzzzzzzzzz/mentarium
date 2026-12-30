@@ -109,7 +109,7 @@ export const enUS = {
   notYet: 'Not quite',
   rightAnswer: 'Answer: {answer}',
   isRightOption: 'Right answer',
-  whyWrong: 'Why this option is wrong',
+  whyWrong: 'Why your option is wrong',
   otherOptions: 'Why the other options are wrong',
   likelyCause: 'What may have happened',
   solution: 'Solution',
@@ -155,6 +155,7 @@ export const enUS = {
   summaryQuestions: 'Questions: {count}. Right: {right}.',
   summaryLearned: 'You showed that you know',
   summaryPractised: 'You worked on',
+  back: 'Back',
   backHome: 'Back to home',
 
   'level-foundation': 'Foundation',

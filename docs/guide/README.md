@@ -34,7 +34,7 @@ Do not use a private or incognito window: it deletes everything when you close i
 
    <img src="../screenshots/modern-mobile-home-day-en-US.jpg" width="280" alt="Home screen with the next topic and the Start studying button">
 
-2. Read, or answer the question, and choose **Check**. If you do not know, try anyway: a wrong answer shows Mentarium what to explain.
+2. Read, or answer the question, and choose **Check**. If you have no idea, choose **I don’t know yet**: the lesson opens at once. If you have some idea, try: a wrong answer shows Mentarium what to explain.
 
    <img src="../screenshots/modern-mobile-study-day-en-US.jpg" width="280" alt="A question with an answer typed in">
 
@@ -47,6 +47,8 @@ Do not use a private or incognito window: it deletes everything when you close i
 - **Pause** whenever you like, or simply close the app. It continues at the same place.
 - Study ends after 60 minutes a day, even inside a question. That question waits for you, with what you had typed.
 - If you miss some days, nothing accumulates. Just start again.
+
+To read any lesson when you want, open **Topics** on the first screen and choose one. Lessons opened this way do not use up the 60 minutes, and you can read them even after the day’s session. They end with search words for YouTube and Google, if you want to look further. Those need internet, and are never necessary.
 
 For longer answers, write yours first. Then compare it with the solution and mark honestly what it had.
 
@@ -108,7 +110,7 @@ In **Settings**:
 From the first screen:
 
 - **History** shows the days you studied, and what you did on each. Days without study have no cost.
-- **Progress** shows each topic and what Mentarium believes you know about it. Choose a topic to see why.
+- **Progress** shows each topic and what Mentarium believes you know about it. Choose a topic to see why, and to open its lesson.
 
 <img src="../screenshots/modern-mobile-history-day-en-US.jpg" width="280" alt="History, with a calendar of the month"> <img src="../screenshots/modern-mobile-progress-day-en-US.jpg" width="280" alt="Progress, with topics by subject">
 

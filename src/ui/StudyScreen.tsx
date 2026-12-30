@@ -175,7 +175,7 @@ function Feedback({ student, view, lesson, item, filling }: { student: Student; 
       <h2>{t(given === null ? 'unknownTitle' : written ? 'compared' : correct ? 'correct' : 'notYet')}</h2>
       {written && given !== null && <p>{t(correct ? 'comparedAll' : 'comparedKept')}</p>}
       {right !== undefined && <p className="feedback__answer">{t('rightAnswer', { answer: right })}</p>}
-      {!correct && option && <p className="feedback__answer"><OptionText option={option} text={text} filling={filling} /></p>}
+      {!correct && option && <><h3>{t('isRightOption')}</h3><p><OptionText option={option} text={text} filling={filling} /></p></>}
       {chosen && <><h3>{t('whyWrong')}</h3><RichText text={text.why![chosen.id]!} {...filling} /></>}
       {!correct && misconception && all.misconceptions[misconception] && <><h3>{t('likelyCause')}</h3><Mistake entry={all.misconceptions[misconception]} /></>}
       <h3>{t('solution')}</h3>

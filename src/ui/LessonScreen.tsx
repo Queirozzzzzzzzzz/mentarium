@@ -23,7 +23,7 @@ export function LessonScreen({ student, concept, onOpen, onClose }: { student: S
     return () => { void student.closeLesson() }
   }, [student, concept])
   return (
-    <PlaceScreen title={student.content.index.titles[concept]![locale]} onClose={onClose}>
+    <PlaceScreen title={student.content.index.titles[concept]![locale]} back={t('back')} onClose={onClose}>
       <Rescue>
         <Suspense fallback={<Panel className="section"><p>{t('loading')}</p></Panel>}><Lesson student={student} id={concept} onOpen={onOpen} /></Suspense>
       </Rescue>

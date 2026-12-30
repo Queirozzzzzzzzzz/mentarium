@@ -1,34 +1,121 @@
-matches: "5f454405cb8a"
+matches: "6d8433ceb39c"
 title: Conservation of mechanical energy
 objectives:
   conservacao: Relate height, speed and deformation when there are no losses
   dissipacao: Calculate the energy dissipated when there is friction
 explanations:
   intuicao: |-
-    Think of energy as a balance that moves between accounts. On the way down, the balance moves from height to motion. Without friction, nothing leaves the total. With friction, the part missing at the end was turned into thermal energy; it did not vanish.
-    The advantage is that you can compare only the start and the end, without studying the path.
+    Think of energy as money in two accounts at the same bank. One account is called **height**, the other **motion**. A cart at rest at the top of a ramp has everything in the height account. On the way down, it gradually transfers it to the motion account. The total balance does not change. It only changes accounts.
+    {{descida}}
+    In the figure, the bars are always the same height. Halfway down, half has already become motion. At the bottom, all of it has.
+    This brings a huge advantage: **you only need to compare the start and the end**. It does not matter whether the ramp has curves or bumps, or is a water slide. Without friction, and starting from rest, the speed at the bottom depends only on how far down the object went.
+    What about friction? It is a fee charged along the way. The amount leaves the total balance and goes to a third account: **thermal energy**. On the ramp, it is the motion account that ends up with less, because the height account depends only on where the object is. The ramp and the object get slightly warmer. Rub your hands together hard and feel the same transfer. The energy has not vanished, but it no longer shows up as height or as motion.
+    Three situations to recognize:
+    - **Roller coaster:** the cart leaves the top of the first hill almost at rest. After it, without a motor, no point can be higher, because there is not enough balance for that.
+    - **Pendulum or swing:** the balance goes back and forth between the accounts. If nobody pushes, the fees of air and friction make the swing smaller and smaller until it stops.
+    - **Bouncing ball:** each bounce is lower, because every hit on the floor charges its fee.
   preciso: |-
-    Mechanical energy is the sum of kinetic energy, \(\frac{mv^2}{2}\), and the potential energies: gravitational, \(mgh\), and elastic, \(\frac{kx^2}{2}\). When only conservative forces do work, this sum is constant.
-    From \(mgh = \frac{mv^2}{2}\) we get \(v = \sqrt{2gh}\): the mass cancels out. Notice the squares: doubling the deformation of a spring multiplies the stored energy by 4.
+    **Mechanical energy** is the sum of the energy of motion and the energies stored by position:
+    | Energy | Expression | Depends on |
+    | kinetic | \(\frac{mv^2}{2}\) | mass and speed |
+    | gravitational potential | \(mgh\) | mass and height |
+    | elastic potential | \(\frac{kx^2}{2}\) | spring and deformation |
+    In the expressions, \(m\) is the mass, \(v\) the speed and \(h\) the height. \(g\) is the acceleration of gravity, about [[9.8]] m/s² near the surface of the Earth, which many questions round to 10. \(k\) is the spring constant, in newtons per meter: the larger it is, the stiffer the spring. \(x\) is the deformation: how much the spring was compressed or stretched.
+    **Where the energy of height comes from.** To lift an object slowly, you need a force equal to its weight, \(mg\), over the height \(h\). Work is force times distance: \(mg \cdot h\). This work is stored, and comes back when the object goes down.
+    **Where the energy of motion comes from.** A constant force \(F\), without friction, pushes an object that is initially at rest over a distance \(d\). Since \(F = ma\), the work is \(Fd = mad\). The average speed is \(\frac{v}{2}\) and the time is \(\frac{v}{a}\), so \(d = \frac{v^2}{2a}\), that is, \(ad = \frac{v^2}{2}\). The work is \(\frac{mv^2}{2}\).
+    **The law.** When only weight and spring forces do work, the sum is the same at every instant:
+    \[E_{\text{start}} = E_{\text{end}}\]
+    For a descent from rest, \(mgh = \frac{mv^2}{2}\). The mass appears on both sides and cancels out:
+    \[v = \sqrt{2gh}\]
+    An object with twice the mass has twice the energy to spend, but it also costs twice as much to speed up. The two things balance, and that is why the speed at the bottom does not depend on the mass.
+    **When there is friction.** The law is still useful, with one more term:
+    \[E_{\text{start}} = E_{\text{end}} + E_{\text{dissipated}}\]
+    **How to set up any question:**
+    - Choose two instants: one where you know everything, and another where the only thing missing is what you are asked for.
+    - Choose where the height is zero. The lowest point usually makes it simpler. The choice does not change the result, because only the difference in height matters.
+    - Write the energies of each instant. Cancel those that are zero: at rest, the kinetic energy is zero.
+    - Check the units: mass in kilograms, height in meters, speed in meters per second. That way, energies come out in joules, and a speed or height worked out from them comes out in meters per second or in meters.
+    **Limits.** The expression \(v = \sqrt{2gh}\) holds for something that falls or slides from rest, without friction or air resistance. A ball that rolls spends part of the energy on spinning, and arrives a little slower.
+  mola: |-
+    Why does the energy of a spring have a square and a division by 2? Because the force of the spring is **not constant**. At first, compressing it is easy. The more compressed it is, the more it resists: the force is \(F = kx\), where \(x\) is the deformation and \(k\) is the spring constant, which tells how stiff it is. This holds as long as the spring is not deformed too much.
+    When the force changes, the work is not the final force times the distance. It is the **area** under the graph of the force, which here is a triangle with base \(x\) and height \(kx\):
+    \[E = \frac{x \cdot kx}{2} = \frac{kx^2}{2}\]
+    {{mola}}
+    Count the triangles in the figure. Compressing up to \(x\) fills one triangle. Compressing up to \(2x\) fills **four** triangles equal to it. Twice the deformation stores four times the energy. With three times the deformation, it would be nine.
+    The reason is that the second half costs more: you push over the same distance, but against a larger force all the way.
+    The same care applies to speed, which also appears squared. A car at twice the speed has four times the kinetic energy, and the brakes have to dissipate four times as much. Height, however, has **no** square: going up twice as far takes only twice the energy, because the weight does not change along the way.
+    Put the two ideas together. If a spring compressed twice as much launches a small ball upward, the energy is four times as large, and so is the height it reaches.
+  extrato: |-
+    Instead of formulas, follow the bank statement of a 2 kg cart that goes down, without friction, from a height of 5 m. Take \(g\) as 10 m/s². The total energy is \(2 \cdot 10 \cdot 5 = 100\) J. Each row is a snapshot of the descent:
+    | Height | Height account | Motion account | Speed |
+    | [[5]] m | 100 J | 0 J | 0 |
+    | [[3.2]] m | 64 J | 36 J | 6 m/s |
+    | [[1.8]] m | 36 J | 64 J | 8 m/s |
+    | [[0]] m | 0 J | 100 J | 10 m/s |
+    There are only three steps to fill in a row:
+    - Calculate the height account: 20 J for each meter, because \(mg = 20\).
+    - Fill up to 100 J. What is missing is motion.
+    - Find the speed: with 2 kg, the energy of motion is \(\frac{2v^2}{2} = v^2\). If the account has 64 J, the speed is 8 m/s.
+    Look at the last column. The first [[1.8]] m of height lost already gave 6 m/s. The last [[1.8]] m added only 2 m/s. Energy comes in at the same rate per meter, but speed does not, because of the square.
+    **Now with friction.** The same cart reaches the bottom at 8 m/s. The motion account has only 64 J. The statement started with 100 J and ended with 64 J, so 36 J went to thermal energy. The question "how much was dissipated?" is always this one: **how much is missing to complete the total?**
+    **What if the cart had a mass of 4 kg?** Every value in joules doubles, row by row. The speed column stays the same.
 examples:
   metade-da-altura:
     prompt: A ball is dropped from 10 m, with no air resistance. What fraction of its mechanical energy is kinetic when it is 4 m above the ground?
     steps:
-      - 'Take the ground as zero height. The total energy is \(mg \cdot 10\).'
-      - 'At 4 m above the ground, the potential part is \(mg \cdot 4\).'
-      - 'The rest is kinetic: \(mg \cdot 6\).'
-      - 'The fraction is \(\frac{6}{10}\), or 60%. There was no need to know the mass.'
+      - '**Choose the reference.** Take the ground as zero height. At the start the ball is at rest, so all of the energy is potential: \(mg \cdot 10\).'
+      - '**Look at the instant you are asked about.** At 4 m above the ground, the potential part is \(mg \cdot 4\).'
+      - '**Complete the total.** What is missing is kinetic: \(mg \cdot 10 - mg \cdot 4 = mg \cdot 6\).'
+      - '**Compare.** The fraction is \(\frac{mg \cdot 6}{mg \cdot 10} = \frac{6}{10}\), or 60%. The mass and \(g\) cancel out.'
+      - '**Check that it makes sense.** The ball has already gone down 6 of the 10 meters, more than half. It is reasonable for more than half of the energy to be motion.'
+  atrito-e-mola:
+    prompt: |-
+      A 2 kg block starts from rest, descends from a height of [[3.2]] m and loses 28 J to friction on the way down. Then, on a smooth floor, it compresses a spring with a constant of 800 N/m until it stops. What is the maximum compression? Take \(g\) as 10 m/s².
+    steps:
+      - '**Split it into stages.** There are three instants: at the top, at the bottom and with the spring fully compressed.'
+      - '**At the top.** All of the energy is potential: \(2 \cdot 10 \cdot [[3.2]] = 64\) J.'
+      - '**At the bottom.** Take away what was dissipated: \(64 - 28 = 36\) J, now as motion. If the question were about the speed, \(\frac{2v^2}{2} = 36\) would give 6 m/s.'
+      - '**In the spring.** On the smooth floor nothing is lost. When the block stops, the 36 J are in the spring: \(\frac{800 \cdot x^2}{2} = 36\).'
+      - '**Solve it without forgetting the square.** \(400x^2 = 36\), so \(x^2 = [[0.09]]\) and \(x = [[0.3]]\) m, or 30 cm.'
+      - '**Notice the shortcut.** There was no need to calculate the speed at the bottom. Following the joules was enough.'
 misconceptions:
-  massa: Believes that, without friction, the speed at the base depends on the mass
-  sem-perdas: Forgets the kinetic energy the object still has at the end
-  linear: Treats elastic energy as proportional to the deformation, not to its square
+  massa:
+    mistake: Believing that, without friction, the speed at the bottom depends on the mass
+    fix: The heavier object has more energy at the top, but it also needs more energy to gain the same speed. Write \(mgh = \frac{mv^2}{2}\) and cancel \(m\) on both sides. What we see every day, such as a leaf falling slowly, comes from air resistance.
+  sem-perdas:
+    mistake: Forgetting the kinetic energy that the object still has at the end
+    fix: Dissipated energy is what is missing, not what there was at the start. If the object reaches the bottom moving, part of the energy is still in it. Calculate both energies, at the start and at the end, and subtract.
+  linear:
+    mistake: Treating elastic energy as proportional to the deformation, not to its square
+    fix: Before using a proportion, look at the exponent. In \(\frac{kx^2}{2}\), multiplying \(x\) by 2 multiplies the energy by 4, and by 3 multiplies it by 9. Height, which has no square, grows in the same proportion as the energy.
+  quadrado-esquecido:
+    mistake: Stopping at \(v^2\) and answering without taking the square root
+    fix: From \(mgh = \frac{mv^2}{2}\) you get \(v^2 = 2gh\), and one step is still missing. Check whether the number makes sense. Going down 5 m gives 10 m/s, or 36 km/h. Whoever forgets the root finds 100 m/s, or 360 km/h.
+figures:
+  descida:
+    caption: The bars show the accounts at three moments of a descent without friction. The sum never changes.
+    description: A ball appears at three positions on a ramp. Below each position there is a bar of the same height. At the top, the bar is all potential energy. Halfway, half is potential and half is kinetic. At the bottom, the bar is all kinetic energy.
+    labels: { alto: top, meio: halfway, base: bottom, potencial: height, cinetica: motion }
+  mola:
+    caption: The stored energy is the area under the line of the force. With twice the deformation, four equal triangles fit.
+    description: Graph of the force of the spring against its deformation, a straight line from the origin. Up to the deformation x, the area under the line is a triangle. Up to twice x, the area is made of four triangles equal to the first, numbered from 1 to 4.
+    labels: { um: '1', dois: '2', tres: '3', quatro: '4', x: x, dobro: 2x, forca: force, deformacao: deformation }
+search:
+  enem:
+    youtube: [conservation of mechanical energy frictionless ramp, kinetic and potential energy roller coaster explained]
+    google: [conservation of energy practice problems with solutions high school, why speed at the bottom does not depend on mass]
+  enem_advanced:
+    youtube: [energy lost to friction worked example physics, elastic potential energy area under force displacement graph]
+    google: [conservation of energy problems with friction and springs solutions, work done by a spring area under graph]
 items:
   escorregador:
     prompt: |-
       A child goes down a slide [[h]] high, starting from rest. Ignoring friction and taking \(g\) as [[g]], at what speed do they reach the bottom?
     hint: What kind of energy does all the initial potential energy become?
-    solution: |-
-      Without friction, \(mgh = \frac{mv^2}{2}\). The mass cancels out and \(v = \sqrt{2gh}\). Substitute the height of [[h]] and the gravity of [[g]].
+    solution:
+      - 'At the top, the child is at rest: the energy is all potential, \(mgh\). At the bottom, the height is zero: the energy is all kinetic, \(\frac{mv^2}{2}\).'
+      - 'Without friction, the two are equal. The mass appears on both sides and cancels out, which leaves \(v^2 = 2gh\).'
+      - 'Take the square root: \(v = \sqrt{2gh}\). Substitute the height of [[h]] and the gravity of [[g]].'
   rampa:
     prompt: |-
       Two smooth boxes, one with twice the mass of the other, are released from the top of the same frictionless ramp. Compare their speeds when they reach the bottom.
@@ -37,17 +124,25 @@ items:
       pesado: The box with more mass arrives slightly faster
       leve: The box with less mass arrives faster
       dobro: The box with more mass arrives at twice the speed
+    why:
+      pesado: The heavy box receives more energy, but it is also harder to speed up, by the same measure. Without friction or air, not even a small difference is left.
+      leve: The light box is easier to speed up, but gravity also pulls it with less force. The two effects cancel out.
+      dobro: Twice the mass gives twice the energy, not twice the speed. That extra energy is exactly what it costs to move twice the mass at the same speed.
     solution: |-
       The box with more mass has twice the potential energy, but it also needs twice the kinetic energy to reach the same speed. In \(mgh = \frac{mv^2}{2}\) the mass cancels out, and the speed depends only on the height.
   trenzinho:
     prompt: |-
       A cart with a mass of [[m]] starts from rest, descends a height of [[h]] and reaches the bottom at [[v]]. Taking \(g\) as [[g]], how much mechanical energy was dissipated on the way down?
     hint: Compare the energy at the top with the energy at the bottom.
-    solution: |-
-      At the top there was [[ep]] of potential energy. At the bottom, [[ec]] of kinetic energy remains. The difference was dissipated, mostly as thermal energy.
+    solution:
+      - 'At the top, at rest, the cart has only potential energy: \(mgh\), which gives [[ep]].'
+      - 'At the bottom, it has only kinetic energy: \(\frac{mv^2}{2}\), which gives [[ec]].'
+      - 'What is missing to complete the total was dissipated, mostly as thermal energy. Subtract the second value from the first.'
   lancador:
     prompt: |-
       A toy uses a compressed spring to launch a small ball upward. With a certain compression, the ball rises [[h]] above the point where it started. What height does it reach, from the same point, if the compression is [[n]] times the previous one? Ignore friction, air resistance and the change in height while the spring is being compressed.
     hint: How does the energy stored in the spring depend on the compression?
-    solution: |-
-      The elastic energy \(\frac{kx^2}{2}\) turns into \(mgh\). With [[n]] times the compression, the energy becomes [[n2]] times as large, and the height grows in the same proportion.
+    solution:
+      - 'The energy of the spring, \(\frac{kx^2}{2}\), becomes energy of height, \(mgh\). The ball and the spring are the same, so only the compression changes.'
+      - 'The compression appears squared. With [[n]] times the compression, the energy becomes [[n2]] times as large.'
+      - 'In \(mgh\) the height has no square, so it grows in the same proportion as the energy: [[n2]] times [[h]].'

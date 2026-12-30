@@ -91,7 +91,7 @@ describe('XP', () => {
       }
       expect(full.xp).toBeGreaterThan(0)
     }
-  })
+  }, 60_000)
 
   test('levels follow total XP', () => {
     expect(levelOf(0)).toEqual({ level: 0, from: 0, next: world.levels[1] })

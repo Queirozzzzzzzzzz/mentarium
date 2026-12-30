@@ -212,6 +212,7 @@ test('formulas are drawn, and read aloud as maths', async ({ page }) => {
   expect((await shown(page)).kind).toBe('explanation')
   await expect(page.locator('.katex math').first()).toBeAttached()
   await expect(page.locator('.katex-error')).toHaveCount(0)
-  expect(await page.evaluate(() => document.fonts.check('16px KaTeX_Main'))).toBe(true)
+  // The font arrives a moment after the formula.
+  await expect.poll(() => page.evaluate(() => document.fonts.check('16px KaTeX_Main'))).toBe(true)
   await scan(page)
 })

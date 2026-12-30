@@ -95,21 +95,25 @@ Rules:
 
 | What the student has shown | What the engine does |
 |---|---|
-| Nothing yet | Asks one question |
+| Nothing yet | Asks one question, with "I don't know yet" always within reach |
+| Answers "I don't know yet" | Opens the lesson at once. It counts as a gap, never as a slip, a guess or a misconception |
 | Knows it | Skips the lesson, confirms, and moves up. Afterwards only reviews |
 | A wrong answer on something probably known | Asks again before teaching |
 | A gap | Explains, shows an example, and asks again |
 | A recognised mistake | Gives the explanation that repairs it |
 | A doubtful prerequisite | Checks it, and teaches it first if needed |
-| Repeated failure | Changes the explanation, then rests the concept for some days |
+| Repeated failure | Changes to an explanation not read yet, then rests the concept for some days |
 | Mastered, and probably fading | Reviews with another question |
 
-**Planned for Phase 6B**, as configuration 3:
+**Which text is chosen**, since configuration 3:
 
-- **"I don't know yet"** becomes an answer. It counts as a gap, never as a slip or a guess, so the lesson comes at once.
-- A change of strategy prefers an explanation or example the student has not read. When none is left, the concept rests, and the app offers the search words. It never announces another path and then shows the same text.
-- Teaching prefers the example and the explanation written for the level being taught.
-- Opening a lesson by choice never raises mastery. Answers about that concept on the same study day count like answers after a hint.
+- A change of strategy prefers a text the student has not read, and the alternative explanation first. When everything was read, the app says so ("you have read this before") and shows the search words. It never announces another path and then shows the same text.
+- Teaching prefers what was written for the level being taught. Between examples, the easiest unread one comes first, skipping levels probably known.
+
+**Lessons opened by choice** ([time rules](ARCHITECTURE.md#what-counts-as-study-time)):
+
+- The student may open any lesson, even one that is mastered or that the plan has not reached. This never raises mastery, and never changes what is available.
+- For 12 hours after it, a right answer about that concept counts like one after a hint: remembering a text just read is weaker proof. A wrong answer counts in full.
 
 ### Session shapes
 
@@ -199,6 +203,15 @@ Simulated students with a known true ability measure the engine. See [TESTING](T
 - Also without benefit on two seeds: moving up a level with less certainty, ending the day instead of practising early, and checking prerequisites less often.
 - Rejected without a test: opening a harder level with a lesson. It would probably beat random choice in simulation, but it breaks [the teaching rules](LEARNING_SCIENCE.md#techniques): an attempt comes before any explanation.
 
+**Configuration 3**, also on 2026-12-29, changes which text is chosen, and adds "I don't know yet" and lessons opened by choice. It was not made to score better, only to do no harm. Averages of the eight students on seeds 301 to 308, unused before:
+
+| | False mastery when claimed | False at the end | Time on what was known | Knowledge per hour | Longest day |
+|---|---|---|---|---|---|
+| Configuration 2 | 2.7% | 1.35% | 24.9% | 0.413 | 60.0 min |
+| Configuration 3 | 2.65% | 1.35% | 24.6% | 0.413 | 60.0 min |
+
+The two are equal: reliability and learning did not change. The simulator does not model a student who opens lessons by choice. Unit and property tests cover that.
+
 - In real use, delayed review results show whether "mastered" held up.
 - Config changes are versioned, noted in PROGRESS, and applied by replaying the log.
 
@@ -208,5 +221,5 @@ Simulated students with a known true ability measure the engine. See [TESTING](T
 - Simulated students test the logic, not whether the teaching works. Their learning and forgetting are invented, and the settings were chosen on them.
 - **About a quarter of simulated time goes to levels the student already knows**, beyond the two questions needed to show it. The original target was 5%, and it is **not met**. Most of the rest comes from the proof itself: a student who has just become sufficient still misses one question in five, so certainty takes several answers. Lessons on known levels take about 6%. Even with a threshold of 0.75 it is 21%, so 5% looks out of reach without giving up reliable proof.
 - For students already at ENEM level, choosing at random does as well as the engine or slightly better. The target is **not met**. Much of the reason is in the model: reading the same explanation again teaches as much every time, and random choice gets about a third of its learning from such lessons, while the engine explains only after a mistake. If each new reading taught a third of the one before, the two would be about equal, with the engine slightly ahead. Whether either is true of people is unknown.
-- **With the real content, a change of strategy repeats old text.** On 2026-12-29, a student who always fails was played through the 25 concepts: 57 of 58 lessons announced as a different path had been read before. The invented concepts of the simulator all have an alternative explanation, and only one real concept does, so simulations never showed this.
+- **Most real concepts have only one way to explain.** Before configuration 3, a student who always fails was told of a different path and shown the same text 57 times out of 58. Now the app says honestly that the text was read before, but only the complete lessons have another one to offer. The invented concepts of the simulator all have one, so simulations never showed this.
 - No numeric exam score is predicted until a method is validated. The app shows readiness indicators.

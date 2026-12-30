@@ -111,7 +111,7 @@ export const ptBR = defineTranslation<typeof enUS>()({
   notYet: 'Ainda não',
   rightAnswer: 'Resposta: {answer}',
   isRightOption: 'Resposta certa',
-  whyWrong: 'Por que esta opção está errada',
+  whyWrong: 'Por que a sua opção está errada',
   otherOptions: 'Por que as outras opções estão erradas',
   likelyCause: 'O que pode ter acontecido',
   solution: 'Resolução',
@@ -157,6 +157,7 @@ export const ptBR = defineTranslation<typeof enUS>()({
   summaryQuestions: 'Questões: {count}. Certas: {right}.',
   summaryLearned: 'Você mostrou que sabe',
   summaryPractised: 'Você trabalhou em',
+  back: 'Voltar',
   backHome: 'Voltar ao início',
 
   'level-foundation': 'Fundamentos',

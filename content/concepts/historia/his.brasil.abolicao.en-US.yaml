@@ -1,14 +1,60 @@
-matches: "dbc46551d2b4"
+matches: "ccdd555120fc"
 title: The abolition of slavery in Brazil
 objectives:
   processo: Explain abolition as a process involving several groups and pressures
   documento: Read laws of the time, separating what they say from what they do not allow us to conclude
 explanations:
   intuicao: |-
-    The Golden Law (Lei Áurea) was the last step of a long road, not an isolated gesture. Before it there were laws that were not enforced, laws that freed people little by little, and a great deal of pressure: from abolitionist associations, from other countries and from enslaved people themselves, who resisted and escaped.
+    Someone who reads only the last page of a book knows how it ends, but not why. Abolition is similar. The Golden Law (Lei Áurea), of May 13, 1888, is the last page. The story that explains it is more than fifty years long.
+    {{linha}}
+    Follow the line from top to bottom. The law of 1831 already banned bringing enslaved Africans to Brazil, but the trade went on, illegally, until the law of 1850. Then came laws that freed people **little by little**, first those being born, then the oldest. Most people were left out.
+    The size of the problem appears in the country's first census, of 1872. It counted about [[1.5]] million enslaved people, 15 out of every 100 inhabitants.
+    The laws did not move on their own. Several forces were pushing:
+    - **Enslaved people** resisted, escaped, saved money to buy their own freedom and went to court.
+    - **Abolitionists** campaigned, defended cases in court and, near the end, helped people escape.
+    - **Free workers** also acted. In 1881, raftsmen in Fortaleza refused to carry enslaved people to the ships. In 1884, Ceará was the first province to abolish slavery.
+    - **England** put pressure on the slave trade at sea.
+    And there was a force in the opposite direction: many owners fought to delay each step or to be compensated for it. The gradual laws carry the mark of this dispute.
   preciso: |-
-    In 1831, a law declared free any enslaved Africans who entered the country, but the slave trade continued for lack of effective enforcement. In 1850, the Eusébio de Queirós Law again moved to suppress it, under British pressure. In 1871, the Free Womb Law gave free status to children born to enslaved women from that date on, with restrictions. In 1885, the Sexagenarian Law freed older people, also with obligations. In 1888, slavery was abolished.
-    When reading a law, separate three questions: what the text determines, whom it benefits and whether it was enforced. The third requires other sources.
+    Each law gave something and left something out. Read the table row by row:
+    | What the law determined | What was left out |
+    | **1831.** Declared free the Africans who entered the country from then on | There was no effective enforcement, and many were enslaved illegally |
+    | **1850, Eusébio de Queirós.** Moved again to suppress the slave trade, under British pressure | Those already enslaved in the country remained so |
+    | **1871, Free Womb.** Gave free status to children of enslaved women born from then on | The mother was still enslaved, and the master could use the child's services until the age of 21 |
+    | **1885, Sexagenarians.** Freed those aged 60 or over | Required three more years of service, up to the limit of 65 years of age |
+    | **1888, Golden Law.** Abolished slavery immediately | Brought no measure at all for the lives of the people freed |
+    The law of 1871 had another important part: it recognized the right of an enslaved person to build up savings, the **pecúlio**, and to buy their own freedom with them. Even here there was a condition: saving what they earned from their own work depended on the master's consent.
+    **How to read a law.** A law is a historical source, and it answers only some questions well:
+    - **What does it determine?** That is in the text. Look for the main verb: declares, forbids, requires.
+    - **Who gains and who is protected?** That is in the conditions. Words such as "until", "except", "shall have the option" and "compensation" show the price of the change.
+    - **Was it enforced?** The text does not say. You need another source, such as a court case, a newspaper or a census.
+    - **What is missing?** You can notice an absence, but it proves nothing on its own. If the law mentions no opponents, that does not mean there were none.
+    In exams, the wrong option is often a plausible sentence that the document **does not allow us to conclude**. Go back to the text and point to the word that supports the answer. If you cannot find it, be suspicious.
+  causas: |-
+    Why did slavery end in 1888, and not in 1871 or in 1900? A good historical explanation does not pick a single cause. It shows **how the causes act on one another**.
+    - **The end of the slave trade changed the outlook.** Within a few years of the law of 1850, almost no enslaved people were arriving from Africa. From 1871, those born in the country also had free status. Slavery now had a time limit, and the debate became *when* and *how* it would end.
+    - **The action of enslaved people made slavery more costly.** In the final years, mass escapes left farms without workers. Some owners began to free people to try to keep them working.
+    - **Abolitionism widened the reach of that action.** Luiz Gama is an example. Sold illegally by his own father as a child, he gained his freedom and went to court to use the law of 1831, so poorly enforced, to free people brought in after it.
+    - **The example of one province put pressure on the others.** Abolition in Ceará, in 1884, showed that it was possible.
+    Notice the case of Luiz Gama: a poorly enforced law became a tool in the hands of someone who knew it. That is why it is not enough to say that the law of 1831 was useless, nor that it solved the problem.
+    **What about Princess Isabel?** She signed the law, and the act matters. But the law first went through Parliament, which was responding to a crisis already under way. Saying that freedom was a gift erases those who fought for it.
+    **To write about causes**, avoid a loose list ("there were laws, there were escapes, there was pressure"). Use verbs that connect: the escapes *made* slavery more costly, *which led* owners to give way, *and opened the path* to the vote.
+  familia: |-
+    Follow the laws through the life of one family. **The three people are invented**; the laws and the dates are real.
+    **Rosa** was born in Africa in 1826 and was brought to Brazil in 1838. **Benedita**, her daughter, was born in 1852. **João**, Benedita's son, was born in 1872.
+    | Year | What the law changed for them |
+    | **1838** | Under the law of 1831, Rosa is free when she lands. In practice, she is sold and enslaved |
+    | **1850** | The slave trade is suppressed again. For Rosa, nothing changes |
+    | **1852** | Benedita is born. By law, the daughter of a free woman is born free. In practice, she is enslaved like her mother |
+    | **1871** | The law applies to those born from now on. Benedita, aged 19, remains enslaved |
+    | **1872** | João is born. As his mother is treated as enslaved, the law of 1871 is applied to him: free status, but under the master's authority |
+    | **1880** | João turns 8. The master can receive money from the State or use his services until 1893 |
+    | **1886** | Rosa turns 60. She is freed, but owes three more years of service |
+    | **1888** | Slavery is abolished. Only now is Benedita, aged 36, recognized as free. The services that Rosa and João still owed also end |
+    Look at Benedita's rows. **None** of the gradual laws reached her: she was born too early for the one of 1871 and was too young for the one of 1885. Only the one of 1888 changed her life in practice.
+    Now look at Rosa's. Under the law of 1831, she had been entitled to freedom for fifty years, and Benedita since birth. What was missing was not a law, but someone to enforce it.
+    Compare the two cases and you will have the two questions that work for any law of the time: **whom it left out** and **whether it was enforced**.
+    The family did not have to wait either. They could build up savings, look for a lawyer such as Luiz Gama, or escape. Many people did so, and that pressure helps explain the last row of the table.
 examples:
   ler-lei:
     prompt: 'A law of 1885 gave freedom to enslaved people aged 60 or over, but required them to work for three more years, without going past 65. What does this show about abolition?'
@@ -17,10 +63,36 @@ examples:
       - 'Look for the condition: the compulsory work, treated as compensation to the master.'
       - 'Ask who is protected: for some time, the law preserves the interest of the owner.'
       - 'Conclude within the limits of the text: change was gradual and safeguarded the masters'' interests. How many people it reached is something the law alone does not tell us.'
+  duas-leis:
+    prompt: The laws of 1831 and 1850 dealt with the same problem, the trade in enslaved Africans. Why did the second carry more weight than the first?
+    steps:
+      - '**Compare the texts.** Both attack the slave trade. So the main difference is not in the subject of the law.'
+      - '**Look for what changed around them.** In 1845, an English law, the Aberdeen Act, authorized the British navy to seize slave ships. The outside pressure became stronger.'
+      - '**Ask about enforcement.** After 1831 there was no effective enforcement. From 1850, the government actually began to suppress the trade.'
+      - '**Connect the causes.** With the risk at sea and enforcement on land, keeping the trade going became much harder.'
+      - '**Limit the conclusion.** The comparison shows that a law depends on who enforces it. It does not prove that English pressure was the only reason, and the law of 1831 still served, years later, to free people in court.'
 misconceptions:
-  ato-unico: Sees abolition as a single act, without a process or conflicts
-  liberdade-imediata: Assumes the gradual laws gave full and immediate freedom
-  silencio-como-prova: Treats what the document does not say as if it were a statement
+  ato-unico:
+    mistake: Seeing abolition as a single act, without a process or conflicts
+    fix: Before explaining 1888, name at least one earlier step and one group that applied pressure. If your sentence has only one character and one date, the story is missing.
+  liberdade-imediata:
+    mistake: Assuming that the gradual laws gave full and immediate freedom
+    fix: Look for the condition right after the word "free". In 1871 it was service until the age of 21. In 1885, three more years of work. Always ask from when and in exchange for what.
+  silencio-como-prova:
+    mistake: Treating what the document does not say as if it were a statement
+    fix: Separate "the text mentions no conflicts" from "there were no conflicts". The first sentence describes the source. The second is about the world, and needs other sources.
+figures:
+  linha:
+    caption: The road to abolition, to scale. The band marks the years when the slave trade was already banned but went on.
+    description: Vertical timeline from 1831 to 1888. In 1831, ban on the slave trade. Between 1831 and 1850, a band shows the illegal trade. In 1850, suppression of the slave trade. In 1871, Free Womb Law. In 1884, abolition in Ceará. In 1885, Sexagenarian Law. In 1888, Golden Law. The last three milestones are very close together.
+    labels: { a1831: '1831', t1831: slave trade banned, ilegal: illegal slave trade, a1850: '1850', t1850: slave trade suppressed, a1871: '1871', t1871: Free Womb Law, a1884: '1884', t1884: abolition in Ceará, a1885: '1885', t1885: Sexagenarian Law, a1888: '1888', t1888: Golden Law }
+search:
+  enem:
+    youtube: [abolition of slavery in Brazil explained, Brazil Free Womb Law and Golden Law history]
+    google: [abolition of slavery in Brazil timeline 1831 1850 1871 1885 1888, Free Womb Law 1871 Brazil what it did]
+  enem_advanced:
+    youtube: [Luiz Gama abolitionist lawyer Brazil, Dragão do Mar raftsmen abolition Ceará]
+    google: [Luiz Gama law of 1831 freedom lawsuits, enslaved resistance mass escapes 1880s Brazil abolition]
 items:
   ventre-livre:
     prompt: The passage comes from the Free Womb Law of 1871. What does it reveal about the road to abolition?
@@ -29,6 +101,10 @@ items:
       plena: Children born from then on lived with no obligation to the masters
       maes: The mothers of these children were also freed, so that they could raise them
       ruptura: The State broke with the masters and denied them any compensation
+    why:
+      plena: The passage says "condição livre" (free status), but it goes on. The master could use the child's services until the age of 21, and that is an obligation.
+      maes: The article speaks only of the children. The mothers appear as enslaved, and not one word changes their status.
+      ruptura: The passage does the opposite. It offers the master a choice between money from the State and the labor of the child, two forms of compensation.
     solution: |-
       The text declares the children free but gives the master a choice: receive money from the State or use the child's services until the age of 21. Freedom came with protection for the interests of the owners. Nothing in the passage frees the mothers.
   ingles-ver:
@@ -39,6 +115,10 @@ items:
       sem-lei: The law applied only to English ships, and others could go on trading in enslaved people
       fim: The law ended slavery, but the news did not reach the interior
       demanda: Coffee plantations no longer needed enslaved workers
+    why:
+      sem-lei: The law dealt with Africans who entered Brazil, not with the flag of the ship. "For the English to see" is about who was supposed to be satisfied with the law.
+      fim: The law of 1831 dealt with the entry of Africans, not with all slavery, which was abolished only in 1888. The problem was not a lack of news.
+      demanda: It was the opposite. Coffee was growing and increased the demand for enslaved workers, which gave strength to the illegal trade.
     solution: |-
       The expression mocks a rule that seemed to exist only for show. There were agreements and pressure from England against the slave trade but, after the first years, there was no effective enforcement, and coffee plantations increased the demand for enslaved workers. Historians debate whether the law was ever meant to be enforced: at first, it did have some effect.
   aurea-silencio:
@@ -48,6 +128,10 @@ items:
       consenso: Society agreed, since the law records no opponents
       concessao: Abolition was due to the personal will of Princess Isabel
       integracao: The people freed were absorbed into paid work, since the law mentions no obstacles
+    why:
+      consenso: The text not recording opponents is different from there being no opponents. Laws rarely tell of the disputes that surrounded them.
+      concessao: The two articles do not explain why the law was made. To speak of motives you need other sources, and they show several pressures.
+      integracao: The text does not speak of what happened afterwards. The lack of measures is a fact about the law, not proof that everything went well.
     solution: |-
       The two articles let us see what was determined and notice the absence of measures on land, work or education. The text does not say whether there was opposition, why the law was passed or what happened afterwards. That requires other sources.
   explicar-1888:

@@ -2,7 +2,7 @@
 
 Each phase needs the owner's approval to begin, and ends with passing checks, a commit, a push and an updated [PROGRESS](PROGRESS.md).
 
-Content figures include both languages, with translation adding about 30%. Token figures are rough estimates of model output. Writing the Phase 2 seed took 121k tokens for 25 concepts, about 5k each. Phases 7 and 8 assume twice that per concept, to cover more items, more levels and cross-checking, plus about 3k for the [complete lesson](CONTENT_FORMAT.md#format-11-planned). Phase 6B will measure that last figure.
+Content figures include both languages, with translation adding about 30%. Token figures are rough estimates of model output, worked out from the length of what was written. Writing the Phase 2 seed took 121k tokens for 25 concepts, about 5k each. The three [complete lessons](CONTENT_FORMAT.md#complete-lessons-format-11) of Phase 6B are three times as long (36,000 characters each, in both languages). They took about 11k each to write, and about 15k with corrections and cross-checking, where 8k had been expected. Phases 7 and 8 add more questions and levels per concept, so they assume about 20k.
 
 | Phase | Result | Output tokens |
 |---|---|---|
@@ -13,9 +13,9 @@ Content figures include both languages, with translation adding about 30%. Token
 | 4 | Guided daily session: **first usable release** | 180k |
 | 5 | History and progress | 80k |
 | 6 | Gamification and world | 80k |
-| 6B | Complete lessons | ~200k |
-| 7 | ENEM content, essays, simulations | ~5M, plus essays and simulations |
-| 8 | Fuvest and ITA completion | ~2.6M |
+| 6B | Complete lessons | ~150k for the app and samples, ~330k for the other 22 |
+| 7 | ENEM content, essays, simulations | ~8M, plus essays and simulations |
+| 8 | Fuvest and ITA completion | ~4M |
 | 9 | Hardening | 70k |
 | 10 | Google Play distribution | 40k |
 
@@ -113,36 +113,43 @@ Studying starts after Phase 4. Content batches then continue alongside Phases 5 
 
 ## Phase 6B: Complete lessons
 
-**Proposed on 2026-12-29. Not approved yet.** It comes before Phase 7 because about 600 concepts will follow this format, and adding a part to all of them later would mean writing and checking them twice. What is missing today is listed in [CONTENT_FORMAT](CONTENT_FORMAT.md#format-11-planned), and the design is in [ARCHITECTURE](ARCHITECTURE.md#complete-lessons-planned).
+**Approved on 2026-12-29**, with a stop after the samples. It comes before Phase 7 because about 600 concepts will follow this format, and adding a part to all of them later would mean writing and checking them twice. The format is in [CONTENT_FORMAT](CONTENT_FORMAT.md#complete-lessons-format-11), and the design in [ARCHITECTURE](ARCHITECTURE.md#complete-lessons).
 
-**Step 1: format and sample**
+**Step 1: format, app, engine and three samples**
 
-- [ ] Format 1.1 has its schema and checks, and a broken fixture fails each new check.
-- [ ] Three concepts from different kinds of subject are upgraded, one of them with a figure. The cost per concept is measured.
-- [ ] **The owner reads these three and approves the format** before the others are written.
+- [x] Format 1.1 has its schema and checks, and a broken fixture fails each new check.
+- [x] Three concepts from different kinds of subject are complete: quadratic functions, mechanical energy and the abolition of slavery. Each has at least one figure. The cost per concept is measured.
+- [x] Any topic opens at any time, offline, in both languages and styles, and its lesson shows no question.
+- [x] Assigned lessons count toward the 60 minutes, and chosen ones do not: see the [exact rules](ARCHITECTURE.md#what-counts-as-study-time).
+- [x] "I don't know yet" leads straight to the lesson.
+- [x] A student who always fails never reads a text again under the message of a different path, in any published concept. Tested with the real content.
+- [x] The lesson says how its content was checked, and an error can be reported after any answer.
+- [x] Opening lessons never raises mastery or earns XP.
+- [x] The app contacts no other server unless the student taps a link. The Android app still has no internet permission.
+- [x] Engine configuration 3 is compared with configuration 2 [at equal reliability](ADAPTIVE_ENGINE.md#calibration), on unused seeds. False mastery does not rise.
+- [x] Logs, copies and progress from before the update keep working.
 
-**Step 2: app and engine**
+**Stop here. The owner reviews the three samples.**
 
-- [ ] The lesson of every published topic opens offline, in both languages and styles, and shows no question.
-- [ ] After a wrong choice, the student reads why that option is wrong. This works for every wrong option.
-- [ ] "I don't know yet" leads straight to the lesson.
-- [ ] A student who always fails never reads a text again under the message of a different path, in any published concept. Tested with the real content.
-- [ ] The lesson says how its content was checked, and an error can be reported after any answer.
-- [ ] Opening lessons never raises mastery or earns XP.
-- [ ] The app contacts no other server unless the student taps a link. The Android app still has no internet permission.
-- [ ] Engine configuration 3 is compared with configuration 2 [at equal reliability](ADAPTIVE_ENGINE.md#calibration), on unused seeds. False mastery does not rise.
-- [ ] Logs, copies and progress from before the update keep working.
+- [ ] **The owner approves the samples, or asks for changes.** Only an explicit answer counts.
 
-**Step 3: the other 22 seed concepts**
+Until then:
 
-- [ ] All 25 pass the new checks, and are `cross_checked` again by independent AI agents.
+- The work stays on the branch `phase-6b`. It is not merged, so the public app does not change.
+- The other 22 concepts are not touched, and Phase 7 does not start.
+- If changes are asked for, only the three samples and the format change, and the review repeats.
+
+**Step 2: the other 22 seed concepts**, after that approval
+
+- [ ] After a wrong choice, the student reads why that option is wrong, for every wrong option of all 25 concepts.
+- [ ] All 25 are complete, pass the new checks, and are `cross_checked` again by independent AI agents.
 - [ ] Search words were tried in both languages, and the results are about the concept.
 
 ## Phase 7: ENEM content, essays and simulations
 
 - [ ] Every ENEM knowledge object is mapped, and coverage is shown per area.
 - [ ] Every published item is `cross_checked` or better, in both languages.
-- [ ] Every concept is a [complete lesson](CONTENT_FORMAT.md#format-11-planned).
+- [ ] Every concept is a [complete lesson](CONTENT_FORMAT.md#complete-lessons-format-11).
 - [ ] Essay training covers all five competencies, with full 60-minute essay sessions.
 - [ ] Essay feedback is labelled as unofficial.
 - [ ] Full-length simulations are optional and only started by the student.

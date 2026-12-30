@@ -1,57 +1,158 @@
-matches: "3ed3e890cfd5"
+matches: "b97df2a08415"
 title: Quadratic functions
 objectives:
   vertice: Model situations with a maximum or minimum and use the vertex
   parametro: Analyze roots and sign when there is a parameter
 explanations:
   intuicao: |-
-    A parabola is symmetric. Its highest or lowest point lies **halfway** between two inputs that give the same result, in particular between the roots. So when there are real roots, their average tells you **where** the maximum or minimum is. The value of the function there is a second step.
-    At the roots the function is zero. At the vertex it reaches its maximum or minimum. These are different questions. The climb is not constant either: in a parabola that opens downward, the curve rises quickly at first and slowly near the top.
+    Throw a ball straight up. It rises fast, gradually loses speed, stops for an instant and comes down, repeating in reverse what it did on the way up. The graph of its height at each instant is a **parabola**. Two of its properties solve most questions.
+    **It is symmetric.** Fold the paper along the vertical line through the highest point, and the two halves match. So two inputs that give the same result are always at the same distance from that line.
+    {{simetria}}
+    This gives the best shortcut in the whole topic: the highest or lowest point lies **halfway** between two inputs with the same result. The easiest ones to find are usually the roots, where the function is zero. If the roots are 2 and 10, the maximum or minimum is at \(\frac{2 + 10}{2} = 6\).
+    **It does not change at a constant pace.** Far from the top the curve is steep. Near the top it is almost flat. Whoever has covered half of the horizontal way to the top has already climbed well over half of the height.
+    Many mistakes come from mixing up three different questions:
+    - **Where is the function zero?** At the roots.
+    - **Where is it largest or smallest?** Halfway between the roots. If there are no roots, halfway between any two inputs with the same result.
+    - **How much is it there?** Put the halfway value into the function and calculate.
+    And why do profit, revenue and area turn into parabolas? Because they multiply two quantities that change in opposite directions, each at a constant pace. Lowering the price sells more items, but each item brings in less. At first it pays off. Beyond a certain point, it no longer does. There are two extremes where the revenue is zero: a price so high that nobody buys, and a price of zero. The best price is halfway between them.
   preciso: |-
-    In \(f(x) = ax^2 + bx + c\), with \(a \neq 0\), completing the square gives \(f(x) = a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a}\), with \(\Delta = b^2 - 4ac\). The vertex is at \(x_v = -\frac{b}{2a}\).
-    There are two real roots if \(\Delta > 0\), one double root if \(\Delta = 0\) and none if \(\Delta < 0\). Between the roots, the sign of \(f\) is opposite to that of \(a\). In strict inequalities, the roots are left out.
+    A quadratic function has the form \(f(x) = ax^2 + bx + c\), with \(a \neq 0\). If \(a > 0\), the parabola opens upward and has a minimum. If \(a < 0\), it opens downward and has a maximum. The number \(c\) is the value at \(x = 0\).
+    **Where the vertex comes from.** The idea is to gather everything that has \(x\) into a single square. See it with numbers:
+    \[\begin{aligned} x^2 - 6x + 5 &= (x - 3)^2 - 9 + 5 \\ &= (x - 3)^2 - 4 \end{aligned}\]
+    A square is never negative. So the smallest possible value is \(-4\), and it appears when the square is zero, at \(x = 3\). The same calculation with letters gives
+    \[\begin{aligned} f(x) &= a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a} \\ \Delta &= b^2 - 4ac \end{aligned}\]
+    So the vertex is at \(x_v = -\frac{b}{2a}\), and the value of the function there is \(y_v = -\frac{\Delta}{4a}\). There is no need to memorize the second one: calculate \(f(x_v)\).
+    **Where the roots come from.** Setting that expression equal to zero and isolating \(x\) gives \(x = \frac{-b \pm \sqrt{\Delta}}{2a}\). The two roots are at the same distance from \(-\frac{b}{2a}\), one on each side. It is the symmetry again. The square root also explains the role of \(\Delta\), the discriminant:
+    {{discriminante}}
+    **Which form to use.** Choose according to what the problem tells you:
+    | You know | Write |
+    | the roots \(r\) and \(s\) | \(a(x - r)(x - s)\) |
+    | the vertex \((p, q)\) | \(a(x - p)^2 + q\) |
+    | the coefficients | \(ax^2 + bx + c\) |
+    In the first two, one more point of the graph is enough to find \(a\).
+    **Sign.** Between the roots, \(f\) has the opposite sign to \(a\). Outside them, the same sign. In strict inequalities, with \(<\) or \(>\), the roots are left out, because there the function is exactly zero.
+    **Mind the limits of the situation.** The vertex only answers the question if it can happen. If \(x\) is a number of people, or can only go up to a certain value, check that \(x_v\) is allowed. If it is not, compare the nearest allowed values.
+  parametro: |-
+    In exams such as Fuvest, the coefficients often contain a letter, and the question is for which values of it something happens. The way in is almost always to **translate the sentence into a condition** on \(a\) and \(\Delta\):
+    | The problem says | The condition is |
+    | it has no real roots | \(\Delta < 0\) |
+    | it touches the axis at a single point | \(\Delta = 0\) |
+    | it has two different roots | \(\Delta > 0\) |
+    | it is positive for every real \(x\) | \(a > 0\) and \(\Delta < 0\) |
+    | it is negative for every real \(x\) | \(a < 0\) and \(\Delta < 0\) |
+    Often \(\Delta\) is itself a quadratic expression, now in the letter of the parameter. Then the problem starts again on another level: find the roots of this new expression and study its sign. Write down which letter is the variable at each stage, so as not to mix up the two parabolas.
+    **The forgotten case.** If the letter is in \(a\), check separately the value that makes \(a = 0\). There the function is no longer quadratic, and \(\Delta\) says nothing about it.
+    **Minimum with a constraint.** Another common question asks for the smallest value of an expression with two letters tied together by an equation. Use the equation to eliminate one of them. What is left is a quadratic function of one variable, and the vertex answers. Example: if \(x + y = 6\), then \(x^2 + y^2 = x^2 + (6 - x)^2\). This gives \(2x^2 - 12x + 36\), with its vertex at \(x = 3\) and minimum value 18.
+    **A geometric way out.** The expression \(x^2 + y^2\) is the square of the distance from the point \((x, y)\) to the origin. The smallest value happens at the point of the line closest to the origin. In \(x + y = 6\), that point is \((3, 3)\), and \(3^2 + 3^2 = 18\) confirms the calculation.
+  tabela: |-
+    Forget the formulas for a moment and look at numbers. Two numbers add up to 10. What is their product?
+    | First | Second | Product | Change |
+    | 0 | 10 | 0 | – |
+    | 1 | 9 | 9 | +9 |
+    | 2 | 8 | 16 | +7 |
+    | 3 | 7 | 21 | +5 |
+    | 4 | 6 | 24 | +3 |
+    | 5 | 5 | 25 | +1 |
+    | 6 | 4 | 24 | −1 |
+    | 7 | 3 | 21 | −3 |
+    | 8 | 2 | 16 | −5 |
+    Read the table slowly. Everything is in it:
+    - **The mirror.** The products rise to 25 and come back through the same values: 24, 21, 16. The first number can be 4 or 6, and the product is the same. Halfway between 4 and 6 is 5, where the maximum is.
+    - **The brake.** The last column goes down by 2 at each step: 9, 7, 5, 3, 1. The product keeps rising, but less and less, until the change switches sign. The top is where the growth ends.
+    - **The proportion trap.** At step 1 you have covered one fifth of the way to the top, but the product is already 9, well over one fifth of 25. A proportion would give 5, and would be wrong.
+    Now the same thing with letters. If the first number is \(x\), the second is \(10 - x\), and the product is \(x(10 - x)\). Compare it with the maximum: at \(x = 2\), 3 steps from the middle, it is 9 short of 25. At \(x = 1\), 4 steps away, it is 16 short. What is missing is always the **square of the distance to the middle**:
+    \[x(10 - x) = 25 - (x - 5)^2\]
+    Every quadratic function is like this: an extreme value, minus or plus a multiple of the square of the distance from \(x\) to the middle, where that value occurs. When you get stuck on a question, make a small table and look for the mirror.
 examples:
   cercado:
     prompt: With 40 m of fence, what is the largest rectangular area that can be enclosed?
     steps:
-      - 'Choose the variable: one side measures \(x\). Two adjacent sides add up to 20, half the fence, so the other measures \(20 - x\).'
-      - 'Write the area: \(A(x) = x(20 - x)\), which is zero at \(x = 0\) and at \(x = 20\).'
-      - 'The maximum is halfway between the roots: \(x = 10\).'
-      - 'The maximum area is \(10 \cdot 10 = 100\) square meters. The best rectangle is a square.'
+      - '**Choose the variable.** One side measures \(x\). Two adjacent sides add up to 20, half the fence. So the other measures \(20 - x\).'
+      - '**Write what should be as large as possible.** The area is \(A(x) = x(20 - x)\). Do not expand the product: this way the roots are already visible.'
+      - '**Find the roots.** The area is zero at \(x = 0\) and at \(x = 20\). That makes sense: in both cases the rectangle becomes a line.'
+      - '**Go halfway.** The maximum is at \(x = \frac{0 + 20}{2} = 10\). This tells you where, not how much.'
+      - '**Calculate how much.** \(A(10) = 10 \cdot 10 = 100\) square meters. The best rectangle is a square.'
+      - '**Check with a neighbor.** With \(x = 9\), the area is \(9 \cdot 11 = 99\), slightly smaller. It agrees.'
+  jato:
+    prompt: |-
+      The water from a fountain leaves from ground level, follows a parabola and lands 6 m from where it came out. At 1 m from the start, the water is [[2.5]] m high. What is the maximum height of the jet?
+    steps:
+      - '**Choose the origin.** Put zero where the water comes out. The height is zero at \(x = 0\) and at \(x = 6\): these are the roots.'
+      - '**Use the form with roots.** \(h(x) = a\,x\,(6 - x)\). Here the coefficient of \(x^2\) is \(-a\), because of the factor \(6 - x\). That is why \(a\) is positive even though the parabola opens downward.'
+      - '**Use the known point.** At \(x = 1\), \([[2.5]] = a \cdot 1 \cdot 5\), so \(a = [[0.5]]\).'
+      - '**Go halfway between the roots.** The top is at \(x = 3\), and \(h(3) = [[0.5]] \cdot 3 \cdot 3 = [[4.5]]\).'
+      - '**Be wary of proportions.** Whoever assumes a constant pace says that at 3 m the height is three times [[2.5]], or [[7.5]] m. The climb slows down near the top, so the real value, [[4.5]] m, is much smaller.'
   sinal:
     prompt: For which real values of \(m\) does \(x^2 + mx + 4 > 0\) hold for every real \(x\)?
     steps:
-      - The parabola opens upward. It stays above the axis when it does not touch it, that is, when \(\Delta < 0\).
-      - 'Calculate: \(\Delta = m^2 - 16\).'
-      - 'Now \(m\) is the variable of another quadratic inequality: \(m^2 - 16 < 0\).'
-      - 'Between the roots, \(-4 < m < 4\). At \(m = 4\) and at \(m = -4\) the parabola touches the axis, and the strict inequality fails.'
+      - '**Translate the sentence.** The parabola opens upward, since \(a = 1\). It stays above the axis when it does not touch it, that is, when \(\Delta < 0\).'
+      - '**Calculate the discriminant.** \(\Delta = m^2 - 4 \cdot 1 \cdot 4 = m^2 - 16\).'
+      - '**Switch variables.** Now the letter is \(m\), and the question is where \(m^2 - 16 < 0\). The roots are \(-4\) and \(4\).'
+      - '**Study the sign.** This second parabola also opens upward, so it is negative between the roots: \(-4 < m < 4\).'
+      - '**Test the boundaries.** With \(m = 4\), the expression is \((x + 2)^2\), which is zero at \(x = -2\). The strict inequality fails, and the same happens with \(m = -4\). The ends are left out.'
 misconceptions:
-  raiz-por-vertice: Answers with a root when the question is about the vertex
-  linear: Assumes the height grows at a constant pace up to the top
-  fronteira: Includes the roots in a strict inequality
+  raiz-por-vertice:
+    mistake: Answering with a root when the question is about the vertex
+    fix: At a root, the revenue, the area or the height is zero. It is the worst case, not the best. Before answering, ask what value the function has at your answer. If it is zero, you still have to go halfway between the roots.
+  linear:
+    mistake: Assuming that the height grows at a constant pace up to the top
+    fix: Proportions only work when the graph is a straight line through the origin. In a parabola, the first meters climb more than the last ones. Write the function, using the roots or the vertex, and calculate its value at the point you were asked about.
+  fronteira:
+    mistake: Including the roots in a strict inequality
+    fix: At the roots the expression is exactly zero, and zero is neither less nor greater than zero. With \(<\) or \(>\), take out the ends. Then, if the question is how many integers work, write the list and count.
+  onde-por-quanto:
+    mistake: Answering where the maximum or minimum is when the question is how much it is
+    fix: The vertex has two parts. \(x_v\) tells you where, and \(f(x_v)\) tells you how much. Underline what the problem asks for, and only stop after calculating that.
+figures:
+  simetria:
+    caption: The vertex is halfway between the roots, and also halfway between any two points of the same height.
+    description: A parabola that opens downward crosses the horizontal axis at two roots. A dashed vertical line goes through the vertex, at the highest point, and meets the axis exactly halfway between the roots. A dashed horizontal line joins two points of the curve with the same height, one on each side.
+    labels: { vertice: vertex, altura: same height, raiz: root, meio: halfway between the roots }
+  discriminante:
+    caption: Three parabolas that open upward. The sign of \(\Delta\) tells how many times the curve meets the axis.
+    description: Three parabolas that open upward, side by side. The first, with a positive delta, crosses the axis at two points. The second, with delta equal to zero, touches the axis at one point. The third, with a negative delta, stays entirely above the axis.
+    labels: { positivo: Δ > 0, zero: Δ = 0, negativo: Δ < 0, duas: two roots, uma: one double root, nenhuma: no real roots }
+search:
+  enem:
+    youtube: [vertex of a quadratic word problems maximum revenue, quadratic functions maximum and minimum explained, parabolic arch bridge problem algebra]
+    google: [quadratic word problems maximum area worked solutions, factored form of a parabola from its roots]
+  fuvest:
+    youtube: [discriminant with parameter find values of k, quadratic inequality with a parameter for all real x]
+    google: [quadratic equation with parameter no real roots problems with solutions, minimize x^2 + y^2 subject to linear constraint without calculus]
 items:
   receita-maxima:
     prompt: |-
       A shop sells [[q]] T-shirts a week at [[p]] each. For every real taken off the price, it sells [[k]] more T-shirts a week. What discount, in reais, makes the weekly revenue as large as possible?
     hint: Write the revenue as price times quantity. At which discounts would it be zero?
-    solution: |-
-      With a discount \(x\), the revenue is \(([[p]] - x)([[q]] + [[k]]x)\), with the price in reais. It is zero at \(x = [[p]]\) and at \(x = -[[r]]\) (a negative discount would be a price increase). The maximum is halfway between these roots. They add up to [[soma]], and the discount we want is half of that.
+    solution:
+      - 'Call the discount \(x\). The price becomes \([[preco]] - x\) reais, and the quantity becomes \([[q]] + [[k]]x\).'
+      - 'The revenue is the product: \(R(x) = ([[preco]] - x)([[q]] + [[k]]x)\).'
+      - 'It is zero at \(x = [[preco]]\), when the T-shirt is free, and at \(x = -[[r]]\), when nobody buys. A negative discount is a price increase.'
+      - 'The maximum is halfway between these roots. They add up to [[soma]], and the discount we want is half of that.'
   arco:
     prompt: |-
       The arch of a bridge is a parabola with a span of [[L]] at the base and a maximum height of [[H]] at the center. How high is the arch above a point of the base that is [[d]] from one of the ends?
     hint: Put the origin at one end. What are the roots?
-    solution: |-
-      With the origin at one end, \(h(x) = a\,x\,(L - x)\), where \(L\) is the span. At the center, [[meio]] from the end, the height is [[H]]. Calling this maximum height \(H\), \(H = a \cdot \frac{L}{2} \cdot \frac{L}{2}\), so \(a = \frac{4H}{L^2}\). Substitute the distances [[d]] and [[resto]] to the two ends.
+    solution:
+      - 'Put the origin at one end. The roots are the two ends of the arch, and \(h(x) = a\,x\,(L - x)\), where \(L\) is the span.'
+      - 'At the center, [[meio]] from the end, the height is the maximum, \(H\), which is [[H]]. So \(H = a \cdot \frac{L}{2} \cdot \frac{L}{2}\), which gives \(a = \frac{4H}{L^2}\).'
+      - 'The point in question is [[d]] from one end and [[resto]] from the other. The height is \(a\) multiplied by these two distances.'
+      - 'Check: the result must be less than [[H]], but more than a proportion up to the center would give.'
   sem-raizes:
     prompt: |-
       For how many integer values of \(m\) does the equation \(x^2 - 2mx + m + [[k]] = 0\) have no real roots?
     hint: The discriminant is a quadratic expression in m.
-    solution: |-
-      The discriminant is \(\Delta = 4m^2 - 4(m + [[k]])\). Dividing by 4, the condition \(\Delta < 0\) becomes \(m^2 - m - [[k]] < 0\). The roots of this expression in \(m\) are [[baixo]] and [[alto]], so \([[baixo]] < m < [[alto]]\). The ends are left out: the integers run from [[primeiro]] to [[a]].
+    solution:
+      - 'Having no real roots means \(\Delta < 0\). Here, \(\Delta = 4m^2 - 4(m + [[k]])\).'
+      - 'Dividing by 4, the condition becomes \(m^2 - m - [[k]] < 0\). The variable is now \(m\).'
+      - 'The roots of this expression are [[baixo]] and [[alto]]. It opens upward, so it is negative between the roots: \([[baixo]] < m < [[alto]]\).'
+      - 'The ends are left out, because there \(\Delta = 0\) and there is a double root. The integers run from [[primeiro]] to [[a]]. Count them, and do not forget zero.'
   minimo-com-vinculo:
     prompt: |-
       The real numbers \(x\) and \(y\) satisfy \(3x + 4y = [[c]]\). What is the smallest possible value of \(x^2 + y^2\)?
     hint: Eliminate one variable, or read the expression as the square of a distance.
-    solution: |-
-      Substituting \(y = \frac{[[c]] - 3x}{4}\) gives \(\frac{25x^2 - [[dobro]]x + [[c2]]}{16}\), with its vertex at \(x = [[xv]]\). The minimum value is \(\frac{[[c2]]}{25}\).
-      Another way: \(x^2 + y^2\) is the square of the distance to the origin, and the distance from the origin to the line is \(\frac{[[c]]}{\sqrt{3^2 + 4^2}}\).
+    solution:
+      - 'Isolate \(y\) in the constraint: \(y = \frac{[[c]] - 3x}{4}\).'
+      - 'Substitute it into \(x^2 + y^2\). The result is \(\frac{25x^2 - [[dobro]]x + [[c2]]}{16}\), a quadratic function of \(x\) alone, which opens upward.'
+      - 'The vertex is at \(x = [[xv]]\). This tells you where the minimum is. The value there is \(\frac{[[c2]]}{25}\), and that is what the question asks for.'
+      - 'Another way: \(x^2 + y^2\) is the square of the distance to the origin. By the formula for the distance from a point to a line, from analytic geometry, the distance from the origin to the line is \(\frac{[[c]]}{\sqrt{3^2 + 4^2}}\). Square it, and the result is the same.'

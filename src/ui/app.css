@@ -59,8 +59,9 @@
 .feedback--retry h2 { color: var(--attention); }
 
 .feedback__others { margin-top: 0.5em; }
-.feedback__others summary, .report a { min-height: 48px; display: inline-flex; align-items: center; cursor: pointer; font-weight: 650; }
-.feedback__others dl { display: grid; gap: 10px; }
+.report a { min-height: 48px; display: inline-flex; align-items: center; font-weight: 650; }
+.feedback__others summary { padding: 12px 0; cursor: pointer; font-weight: 650; }
+.feedback__others dl { display: grid; gap: 14px; }
 .feedback__others dt { font-weight: 650; }
 a { color: var(--accent-text); text-underline-offset: 3px; }
 .report { font-size: 0.9375rem; }
@@ -69,7 +70,7 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
 .text__list { padding-left: 1.3em; display: grid; gap: 0.4em; }
 .text__table { overflow-x: auto; }
 .text__table table { border-collapse: collapse; font-size: 0.9688rem; line-height: 1.45; }
-.text__table :is(th, td) { padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--hairline); min-width: 6.5em; }
+.text__table :is(th, td) { padding: 8px 12px; text-align: left; vertical-align: top; border: 1px solid var(--hairline); min-width: 3.5em; }
 .text__table th { background: var(--key); font-weight: 650; }
 .figure { margin: 4px 0; width: min(480px, 100%); }
 .figure svg { display: block; width: 100%; height: auto; fill: none; stroke-linecap: round; stroke-linejoin: round; font-size: 14px; }
@@ -103,7 +104,8 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
 .topics__find span { display: block; font-weight: 650; margin-bottom: 6px; }
 
 /* Long formulas scroll by themselves, never the page. */
-.math { display: inline-block; max-width: 100%; overflow: auto hidden; vertical-align: middle; }
+.math { display: inline-block; max-width: 100%; overflow: auto hidden; vertical-align: middle; white-space: normal; }
+.closed { white-space: nowrap; }
 .display { display: block; overflow: auto hidden; }
 .katex { font-size: 1.12em; }
 .katex-display { margin: 0.4em 0; text-align: left; }
@@ -218,6 +220,7 @@ a { color: var(--accent-text); text-underline-offset: 3px; }
   .home__nav { grid-area: 3 / 1; flex-wrap: wrap; gap: 0; justify-content: space-between; max-width: 520px; width: 100%; margin: 16px auto 0; }
 }
 @media (max-width: 480px) {
+  .text__table :is(th, td) { padding: 7px; }
   .home .button--large { width: 100%; padding-inline: 18px; }
   .nav-button__label { font-size: 0.75rem; }
   .home { --x: 14px; }

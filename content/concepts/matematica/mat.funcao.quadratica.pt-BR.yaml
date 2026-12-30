@@ -4,53 +4,154 @@ objectives:
   parametro: Discutir raízes e sinal quando há um parâmetro
 explanations:
   intuicao: |-
-    A parábola é simétrica. O ponto mais alto, ou mais baixo, fica **no meio** entre duas entradas que dão o mesmo resultado, em particular entre as raízes. Por isso, quando há raízes reais, a média delas diz **onde** está o máximo ou o mínimo. O valor da função nesse ponto se calcula depois.
-    Nas raízes a função vale zero. No vértice ela vale o máximo ou o mínimo. São perguntas diferentes. A subida também não é constante: em uma parábola voltada para baixo, a curva sobe depressa no começo e devagar perto do topo.
+    Jogue uma bola para cima. Ela sobe depressa, vai perdendo velocidade, para por um instante e desce, repetindo ao contrário o que fez na subida. O gráfico da altura em cada instante é uma **parábola**. Duas propriedades dela resolvem a maior parte das questões.
+    **Ela é simétrica.** Dobre o papel na linha vertical que passa pelo ponto mais alto, e as duas metades coincidem. Por isso, duas entradas que dão o mesmo resultado estão sempre à mesma distância dessa linha.
+    {{simetria}}
+    Daí vem o melhor atalho deste assunto: o ponto mais alto, ou mais baixo, fica **no meio** entre duas entradas com o mesmo resultado. Em geral, as mais fáceis de achar são as raízes, onde a função vale zero. Se as raízes são 2 e 10, o máximo ou o mínimo está em \(\frac{2 + 10}{2} = 6\).
+    **Ela não muda em ritmo constante.** Longe do topo a curva é íngreme. Perto dele, quase plana. Quem percorreu metade do caminho horizontal até o topo já subiu bem mais que metade da altura.
+    Muitos erros vêm de misturar três perguntas diferentes:
+    - **Onde a função vale zero?** Nas raízes.
+    - **Onde ela é máxima ou mínima?** No meio das raízes. Se não houver raízes, no meio de quaisquer duas entradas com o mesmo resultado.
+    - **Quanto ela vale ali?** Coloque o valor do meio na função e calcule.
+    E por que lucro, receita e área viram parábolas? Porque multiplicam duas quantidades que mudam em sentidos opostos, cada uma em ritmo constante. Baixar o preço vende mais peças, mas cada peça rende menos. No começo compensa. Depois de certo ponto, deixa de compensar. Há dois exageros em que a receita é zero: o preço tão alto que ninguém compra, e o preço zero. O melhor preço está no meio deles.
   preciso: |-
-    Em \(f(x) = ax^2 + bx + c\), com \(a \neq 0\), completar quadrados dá \(f(x) = a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a}\), com \(\Delta = b^2 - 4ac\). O vértice está em \(x_v = -\frac{b}{2a}\).
-    Há duas raízes reais se \(\Delta > 0\), uma raiz dupla se \(\Delta = 0\) e nenhuma se \(\Delta < 0\). Entre as raízes, o sinal de \(f\) é contrário ao de \(a\). Nas desigualdades estritas, as raízes ficam de fora.
+    Uma função quadrática tem a forma \(f(x) = ax^2 + bx + c\), com \(a \neq 0\). Se \(a > 0\), a parábola abre para cima e tem um mínimo. Se \(a < 0\), abre para baixo e tem um máximo. O número \(c\) é o valor em \(x = 0\).
+    **De onde vem o vértice.** A ideia é juntar tudo o que tem \(x\) em um só quadrado. Veja com números:
+    \[\begin{aligned} x^2 - 6x + 5 &= (x - 3)^2 - 9 + 5 \\ &= (x - 3)^2 - 4 \end{aligned}\]
+    Um quadrado nunca é negativo. Então o menor valor possível é \(-4\), e ele aparece quando o quadrado é zero, em \(x = 3\). A mesma conta com letras dá
+    \[\begin{aligned} f(x) &= a\left(x + \frac{b}{2a}\right)^2 - \frac{\Delta}{4a} \\ \Delta &= b^2 - 4ac \end{aligned}\]
+    Portanto o vértice está em \(x_v = -\frac{b}{2a}\), e o valor da função ali é \(y_v = -\frac{\Delta}{4a}\). Não é preciso decorar o segundo: calcule \(f(x_v)\).
+    **De onde vêm as raízes.** Igualar essa expressão a zero e isolar \(x\) dá \(x = \frac{-b \pm \sqrt{\Delta}}{2a}\). As duas raízes ficam à mesma distância de \(-\frac{b}{2a}\), uma de cada lado. É a simetria de novo. A raiz quadrada também explica o papel de \(\Delta\), o discriminante:
+    {{discriminante}}
+    **Qual forma usar.** Escolha pelo que o enunciado informa:
+    | Você sabe | Escreva |
+    | as raízes \(r\) e \(s\) | \(a(x - r)(x - s)\) |
+    | o vértice \((p, q)\) | \(a(x - p)^2 + q\) |
+    | os coeficientes | \(ax^2 + bx + c\) |
+    Nas duas primeiras, um ponto a mais do gráfico basta para achar \(a\).
+    **Sinal.** Entre as raízes, \(f\) tem o sinal contrário ao de \(a\). Fora delas, o mesmo sinal. Em desigualdades estritas, com \(<\) ou \(>\), as raízes ficam de fora, porque nelas a função vale exatamente zero.
+    **Cuidado com os limites da situação.** O vértice só responde à pergunta se puder acontecer. Se \(x\) é um número de pessoas, ou só pode ir até certo valor, confira se \(x_v\) é permitido. Se não for, compare os valores permitidos mais próximos.
+  parametro: |-
+    Em provas como a Fuvest, os coeficientes costumam trazer uma letra, e a pergunta é para quais valores dela algo acontece. O caminho é quase sempre **traduzir a frase em uma condição** sobre \(a\) e \(\Delta\):
+    | O enunciado diz | A condição é |
+    | não tem raízes reais | \(\Delta < 0\) |
+    | toca o eixo em um só ponto | \(\Delta = 0\) |
+    | tem duas raízes diferentes | \(\Delta > 0\) |
+    | é positiva para todo \(x\) real | \(a > 0\) e \(\Delta < 0\) |
+    | é negativa para todo \(x\) real | \(a < 0\) e \(\Delta < 0\) |
+    Muitas vezes \(\Delta\) também é uma expressão do segundo grau, agora na letra do parâmetro. Aí o problema recomeça em outro nível: ache as raízes dessa nova expressão e estude o sinal dela. Escreva qual é a variável em cada etapa, para não misturar as duas parábolas.
+    **O caso esquecido.** Se a letra está em \(a\), verifique separadamente o valor que faz \(a = 0\). Nele a função deixa de ser quadrática, e \(\Delta\) não diz nada sobre ela.
+    **Mínimo com vínculo.** Outra questão comum pede o menor valor de uma expressão com duas letras ligadas por uma equação. Use a equação para eliminar uma delas. O que sobra é uma função quadrática de uma variável, e o vértice responde. Exemplo: se \(x + y = 6\), então \(x^2 + y^2 = x^2 + (6 - x)^2\). Isso dá \(2x^2 - 12x + 36\), com vértice em \(x = 3\) e valor mínimo 18.
+    **Uma saída geométrica.** A expressão \(x^2 + y^2\) é o quadrado da distância do ponto \((x, y)\) até a origem. O menor valor acontece no ponto da reta mais próximo da origem. Em \(x + y = 6\), esse ponto é \((3, 3)\), e \(3^2 + 3^2 = 18\) confirma a conta.
+  tabela: |-
+    Esqueça as fórmulas por um momento e olhe para números. Dois números somam 10. Quanto vale o produto deles?
+    | Primeiro | Segundo | Produto | Mudança |
+    | 0 | 10 | 0 | – |
+    | 1 | 9 | 9 | +9 |
+    | 2 | 8 | 16 | +7 |
+    | 3 | 7 | 21 | +5 |
+    | 4 | 6 | 24 | +3 |
+    | 5 | 5 | 25 | +1 |
+    | 6 | 4 | 24 | −1 |
+    | 7 | 3 | 21 | −3 |
+    | 8 | 2 | 16 | −5 |
+    Leia a tabela devagar. Está tudo nela:
+    - **O espelho.** Os produtos sobem até 25 e voltam pelos mesmos valores: 24, 21, 16. O primeiro número vale 4 ou 6, e o produto é o mesmo. O meio entre 4 e 6 é 5, onde está o máximo.
+    - **O freio.** A última coluna diminui 2 a cada passo: 9, 7, 5, 3, 1. O produto continua subindo, mas cada vez menos, até a mudança trocar de sinal. O topo é onde o crescimento acaba.
+    - **A armadilha da proporção.** No passo 1, você andou um quinto do caminho até o topo, mas o produto já é 9, bem mais que um quinto de 25. Uma regra de três daria 5, e erraria.
+    Agora a mesma coisa com letras. Se o primeiro número é \(x\), o segundo é \(10 - x\), e o produto é \(x(10 - x)\). Compare com o máximo: em \(x = 2\), a 3 passos do meio, faltam 9 para chegar a 25. Em \(x = 1\), a 4 passos, faltam 16. O que falta é sempre o **quadrado da distância até o meio**:
+    \[x(10 - x) = 25 - (x - 5)^2\]
+    Toda função quadrática é assim: um valor extremo, menos ou mais um múltiplo do quadrado da distância entre \(x\) e o ponto do meio, onde esse valor aparece. Quando travar em uma questão, faça uma tabela pequena e procure o espelho.
 examples:
   cercado:
     prompt: Com 40 m de cerca, qual é a maior área retangular que se pode cercar?
     steps:
-      - 'Escolha a variável: um lado mede \(x\). Dois lados vizinhos somam 20, metade da cerca, então o outro mede \(20 - x\).'
-      - 'Escreva a área: \(A(x) = x(20 - x)\), que vale zero em \(x = 0\) e em \(x = 20\).'
-      - 'O máximo está no meio das raízes: \(x = 10\).'
-      - 'A área máxima é \(10 \cdot 10 = 100\) metros quadrados. O melhor retângulo é um quadrado.'
+      - '**Escolha a variável.** Um lado mede \(x\). Dois lados vizinhos somam 20, metade da cerca. Então o outro mede \(20 - x\).'
+      - '**Escreva o que se quer tornar máximo.** A área é \(A(x) = x(20 - x)\). Não desenvolva o produto: assim as raízes já aparecem.'
+      - '**Ache as raízes.** A área é zero em \(x = 0\) e em \(x = 20\). Faz sentido: nos dois casos o retângulo vira uma linha.'
+      - '**Vá ao meio.** O máximo está em \(x = \frac{0 + 20}{2} = 10\). Isso diz onde, não quanto.'
+      - '**Calcule quanto.** \(A(10) = 10 \cdot 10 = 100\) metros quadrados. O melhor retângulo é um quadrado.'
+      - '**Confira com um vizinho.** Com \(x = 9\), a área é \(9 \cdot 11 = 99\), um pouco menor. Está de acordo.'
+  jato:
+    prompt: |-
+      A água de uma fonte sai do nível do chão, descreve uma parábola e cai a 6 m do ponto de saída. A 1 m da saída, a água está a [[2.5]] m de altura. Qual é a altura máxima do jato?
+    steps:
+      - '**Escolha a origem.** Coloque o zero no ponto de saída. A altura é zero em \(x = 0\) e em \(x = 6\): são as raízes.'
+      - '**Use a forma com raízes.** \(h(x) = a\,x\,(6 - x)\). Aqui o coeficiente de \(x^2\) é \(-a\), por causa do fator \(6 - x\). Por isso \(a\) é positivo, embora a parábola abra para baixo.'
+      - '**Use o ponto conhecido.** Em \(x = 1\), \([[2.5]] = a \cdot 1 \cdot 5\), portanto \(a = [[0.5]]\).'
+      - '**Vá ao meio das raízes.** O topo está em \(x = 3\), e \(h(3) = [[0.5]] \cdot 3 \cdot 3 = [[4.5]]\).'
+      - '**Desconfie da proporção.** Quem supõe um ritmo constante diz que, em 3 m, a altura é três vezes [[2.5]], ou [[7.5]] m. A subida perde força perto do topo, por isso o valor real, [[4.5]] m, é bem menor.'
   sinal:
     prompt: Para quais valores reais de \(m\) vale \(x^2 + mx + 4 > 0\) para todo \(x\) real?
     steps:
-      - A parábola abre para cima. Ela fica sempre acima do eixo quando não o toca, isto é, quando \(\Delta < 0\).
-      - 'Calcule: \(\Delta = m^2 - 16\).'
-      - 'Agora \(m\) é a variável de outra inequação quadrática: \(m^2 - 16 < 0\).'
-      - 'Entre as raízes, \(-4 < m < 4\). Em \(m = 4\) e em \(m = -4\) a parábola toca o eixo, e a desigualdade estrita falha.'
+      - '**Traduza a frase.** A parábola abre para cima, pois \(a = 1\). Ela fica sempre acima do eixo quando não o toca, isto é, quando \(\Delta < 0\).'
+      - '**Calcule o discriminante.** \(\Delta = m^2 - 4 \cdot 1 \cdot 4 = m^2 - 16\).'
+      - '**Troque de variável.** Agora a letra é \(m\), e a pergunta é onde \(m^2 - 16 < 0\). As raízes são \(-4\) e \(4\).'
+      - '**Estude o sinal.** Essa segunda parábola também abre para cima, então é negativa entre as raízes: \(-4 < m < 4\).'
+      - '**Teste as fronteiras.** Com \(m = 4\), a expressão é \((x + 2)^2\), que vale zero em \(x = -2\). A desigualdade estrita falha, e o mesmo ocorre com \(m = -4\). Os extremos ficam de fora.'
 misconceptions:
-  raiz-por-vertice: Responde com uma raiz quando a pergunta é sobre o vértice
-  linear: Supõe que a altura cresce em ritmo constante até o topo
-  fronteira: Inclui as raízes em uma desigualdade estrita
+  raiz-por-vertice:
+    mistake: Responder com uma raiz quando a pergunta é sobre o vértice
+    fix: Na raiz, a receita, a área ou a altura vale zero. É o pior caso, não o melhor. Antes de responder, pergunte quanto a função vale na sua resposta. Se der zero, falta ir até o meio das raízes.
+  linear:
+    mistake: Supor que a altura cresce em ritmo constante até o topo
+    fix: Regra de três só vale quando o gráfico é uma reta que passa pela origem. Em uma parábola, os primeiros metros sobem mais que os últimos. Escreva a função, com as raízes ou com o vértice, e calcule o valor no ponto pedido.
+  fronteira:
+    mistake: Incluir as raízes em uma desigualdade estrita
+    fix: Nas raízes a expressão vale exatamente zero, e zero não é menor nem maior que zero. Com \(<\) ou \(>\), tire os extremos. Depois, se a pergunta é quantos inteiros servem, escreva a lista e conte.
+  onde-por-quanto:
+    mistake: Responder onde está o máximo ou o mínimo quando a pergunta é quanto ele vale
+    fix: O vértice tem duas partes. \(x_v\) diz onde, e \(f(x_v)\) diz quanto. Sublinhe no enunciado o que foi pedido, e só pare depois de calcular isso.
+figures:
+  simetria:
+    caption: O vértice fica no meio das raízes, e também no meio de quaisquer dois pontos da mesma altura.
+    description: Uma parábola voltada para baixo corta o eixo horizontal em duas raízes. Uma linha vertical tracejada passa pelo vértice, no ponto mais alto, e chega ao eixo exatamente no meio das raízes. Uma linha horizontal tracejada liga dois pontos da curva com a mesma altura, um de cada lado.
+    labels: { vertice: vértice, altura: mesma altura, raiz: raiz, meio: meio das raízes }
+  discriminante:
+    caption: Três parábolas que abrem para cima. O sinal de \(\Delta\) diz quantas vezes a curva encontra o eixo.
+    description: Três parábolas voltadas para cima, lado a lado. A primeira, com delta positivo, corta o eixo em dois pontos. A segunda, com delta zero, encosta no eixo em um ponto. A terceira, com delta negativo, fica toda acima do eixo.
+    labels: { positivo: Δ > 0, zero: Δ = 0, negativo: Δ < 0, duas: duas raízes, uma: uma raiz dupla, nenhuma: nenhuma raiz real }
+search:
+  enem:
+    youtube: [função quadrática vértice máximo e mínimo enem, problemas de receita máxima função do segundo grau, arco de parábola ponte questão enem resolvida]
+    google: [exercícios resolvidos máximo e mínimo função quadrática enem, forma fatorada da parábola a partir das raízes]
+  fuvest:
+    youtube: [inequação do segundo grau com parâmetro fuvest, discriminante com parâmetro equação do segundo grau]
+    google: [questões fuvest função quadrática com parâmetro resolvidas, mínimo de x² + y² com restrição linear distância ponto reta]
 items:
   receita-maxima:
     prompt: |-
       Uma loja vende [[q]] camisetas por semana a [[p]] cada. Para cada real de desconto no preço, vende [[k]] camisetas a mais por semana. Que desconto, em reais, torna máxima a receita semanal?
     hint: Escreva a receita como produto de preço e quantidade. Em quais descontos ela seria zero?
-    solution: |-
-      Com desconto \(x\), a receita é \(([[p]] - x)([[q]] + [[k]]x)\), com preço em reais. Ela é zero em \(x = [[p]]\) e em \(x = -[[r]]\) (um desconto negativo seria um aumento de preço). O máximo fica no meio dessas raízes. A soma delas é [[soma]], e o desconto procurado é a metade disso.
+    solution:
+      - 'Chame o desconto de \(x\). O preço passa a \([[preco]] - x\) reais, e a quantidade, a \([[q]] + [[k]]x\).'
+      - 'A receita é o produto: \(R(x) = ([[preco]] - x)([[q]] + [[k]]x)\).'
+      - 'Ela é zero em \(x = [[preco]]\), quando a camiseta sai de graça, e em \(x = -[[r]]\), quando ninguém compra. Um desconto negativo é um aumento de preço.'
+      - 'O máximo fica no meio dessas raízes. A soma delas é [[soma]], e o desconto procurado é a metade disso.'
   arco:
     prompt: |-
       O arco de uma ponte é uma parábola com vão de [[L]] na base e altura máxima de [[H]] no centro. Qual é a altura do arco acima de um ponto da base situado a [[d]] de uma das extremidades?
     hint: Coloque a origem em uma extremidade. Quais são as raízes?
-    solution: |-
-      Com a origem em uma extremidade, \(h(x) = a\,x\,(L - x)\), em que \(L\) é o vão. No centro, a [[meio]] da extremidade, a altura é [[H]]. Chamando de \(H\) essa altura máxima, \(H = a \cdot \frac{L}{2} \cdot \frac{L}{2}\), e daí \(a = \frac{4H}{L^2}\). Substitua as distâncias [[d]] e [[resto]] até as duas extremidades.
+    solution:
+      - 'Coloque a origem em uma extremidade. As raízes são as duas pontas do arco, e \(h(x) = a\,x\,(L - x)\), em que \(L\) é o vão.'
+      - 'No centro, a [[meio]] da extremidade, a altura é a máxima, \(H\), que vale [[H]]. Então \(H = a \cdot \frac{L}{2} \cdot \frac{L}{2}\), e daí \(a = \frac{4H}{L^2}\).'
+      - 'O ponto pedido está a [[d]] de uma ponta e a [[resto]] da outra. A altura é \(a\) multiplicado por essas duas distâncias.'
+      - 'Confira: o resultado precisa ser menor que [[H]], mas maior do que uma regra de três até o centro daria.'
   sem-raizes:
     prompt: |-
       Para quantos valores inteiros de \(m\) a equação \(x^2 - 2mx + m + [[k]] = 0\) não tem raízes reais?
     hint: O discriminante é uma expressão quadrática em m.
-    solution: |-
-      O discriminante é \(\Delta = 4m^2 - 4(m + [[k]])\). Dividindo por 4, a condição \(\Delta < 0\) vira \(m^2 - m - [[k]] < 0\). As raízes dessa expressão em \(m\) são [[baixo]] e [[alto]], portanto \([[baixo]] < m < [[alto]]\). Os extremos ficam de fora: os inteiros vão de [[primeiro]] a [[a]].
+    solution:
+      - 'Não ter raízes reais significa \(\Delta < 0\). Aqui, \(\Delta = 4m^2 - 4(m + [[k]])\).'
+      - 'Dividindo por 4, a condição vira \(m^2 - m - [[k]] < 0\). A variável agora é \(m\).'
+      - 'As raízes dessa expressão são [[baixo]] e [[alto]]. Ela abre para cima, portanto é negativa entre as raízes: \([[baixo]] < m < [[alto]]\).'
+      - 'Os extremos ficam de fora, porque neles \(\Delta = 0\) e há uma raiz dupla. Os inteiros vão de [[primeiro]] a [[a]]. Conte-os, sem esquecer o zero.'
   minimo-com-vinculo:
     prompt: |-
       Os números reais \(x\) e \(y\) satisfazem \(3x + 4y = [[c]]\). Qual é o menor valor possível de \(x^2 + y^2\)?
     hint: Elimine uma variável, ou interprete a expressão como o quadrado de uma distância.
-    solution: |-
-      Substituindo \(y = \frac{[[c]] - 3x}{4}\), obtém-se \(\frac{25x^2 - [[dobro]]x + [[c2]]}{16}\), com vértice em \(x = [[xv]]\). O valor mínimo é \(\frac{[[c2]]}{25}\).
-      Outro caminho: \(x^2 + y^2\) é o quadrado da distância até a origem, e a distância da origem à reta é \(\frac{[[c]]}{\sqrt{3^2 + 4^2}}\).
+    solution:
+      - 'Isole \(y\) no vínculo: \(y = \frac{[[c]] - 3x}{4}\).'
+      - 'Substitua em \(x^2 + y^2\). Resulta \(\frac{25x^2 - [[dobro]]x + [[c2]]}{16}\), uma função quadrática só de \(x\), que abre para cima.'
+      - 'O vértice está em \(x = [[xv]]\). Isso diz onde está o mínimo. O valor ali é \(\frac{[[c2]]}{25}\), e é ele que a questão pede.'
+      - 'Outro caminho: \(x^2 + y^2\) é o quadrado da distância até a origem. Pela fórmula da distância de um ponto a uma reta, da geometria analítica, a distância da origem à reta é \(\frac{[[c]]}{\sqrt{3^2 + 4^2}}\). Eleve ao quadrado, e o resultado é o mesmo.'

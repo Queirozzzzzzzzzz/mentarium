@@ -34,7 +34,7 @@ Não use uma janela anônima: ela apaga tudo quando você a fecha.
 
    <img src="../screenshots/modern-mobile-home-day-pt-BR.jpg" width="280" alt="Tela inicial com o próximo assunto e o botão Começar estudo">
 
-2. Leia, ou responda à questão, e escolha **Conferir**. Se não souber, tente mesmo assim: uma resposta errada mostra ao Mentarium o que explicar.
+2. Leia, ou responda à questão, e escolha **Conferir**. Se não fizer ideia, escolha **Ainda não sei**: a lição abre na hora. Se tiver alguma ideia, tente: uma resposta errada mostra ao Mentarium o que explicar.
 
    <img src="../screenshots/modern-mobile-study-day-pt-BR.jpg" width="280" alt="Uma questão com a resposta digitada">
 
@@ -47,6 +47,8 @@ Não use uma janela anônima: ela apaga tudo quando você a fecha.
 - Use **Pausar** quando quiser, ou simplesmente feche o aplicativo. Ele continua do mesmo lugar.
 - O estudo termina depois de 60 minutos por dia, mesmo no meio de uma questão. Essa questão espera por você, com o que já estava digitado.
 - Se você faltar alguns dias, nada se acumula. É só recomeçar.
+
+Para ler qualquer lição quando quiser, abra **Assuntos** na primeira tela e escolha uma. As lições abertas assim não gastam os 60 minutos, e você pode ler mesmo depois da sessão do dia. No fim, elas trazem palavras para buscar no YouTube e no Google, se você quiser ir além. Essas buscas precisam de internet e nunca são necessárias.
 
 Nas respostas mais longas, escreva a sua primeiro. Depois compare com a resolução e marque com sinceridade o que ela tinha.
 
@@ -108,7 +110,7 @@ Em **Configurações**:
 Na primeira tela:
 
 - **Histórico** mostra os dias em que você estudou e o que fez em cada um. Dias sem estudo não custam nada.
-- **Progresso** mostra cada assunto e o que o Mentarium acredita que você sabe sobre ele. Escolha um assunto para ver por quê.
+- **Progresso** mostra cada assunto e o que o Mentarium acredita que você sabe sobre ele. Escolha um assunto para ver por quê e para abrir a lição dele.
 
 <img src="../screenshots/modern-mobile-history-day-pt-BR.jpg" width="280" alt="Histórico, com o calendário do mês"> <img src="../screenshots/modern-mobile-progress-day-pt-BR.jpg" width="280" alt="Progresso, com os assuntos por matéria">
 

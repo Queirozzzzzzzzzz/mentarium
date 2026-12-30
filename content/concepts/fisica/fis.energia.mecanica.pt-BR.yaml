@@ -4,30 +4,117 @@ objectives:
   dissipacao: Calcular a energia dissipada quando há atrito
 explanations:
   intuicao: |-
-    Pense na energia como um saldo que muda de conta. Na descida, o saldo passa da altura para o movimento. Se não há atrito, nada sai do total. Se há, a parte que falta no fim foi transformada em energia térmica, e não sumiu.
-    A vantagem é poder comparar só o começo e o fim, sem estudar o caminho.
+    Pense na energia como dinheiro em duas contas de um mesmo banco. Uma conta se chama **altura**, a outra, **movimento**. Um carrinho parado no alto de uma rampa tem tudo na conta da altura. Ao descer, ele transfere, aos poucos, para a conta do movimento. O saldo total não muda. Só muda de conta.
+    {{descida}}
+    Na figura, a altura das barras é sempre a mesma. No meio da descida, metade já virou movimento. Na base, tudo virou.
+    Isso traz uma vantagem enorme: **você pode comparar só o começo e o fim**. Se a rampa tem curvas, lombadas ou é um tobogã, não importa. Sem atrito, e partindo do repouso, a velocidade na base depende apenas de quanto o corpo desceu.
+    E o atrito? É uma tarifa cobrada no caminho. O valor sai do saldo total e vai para uma terceira conta: a **energia térmica**. Na rampa, quem fica com menos é a conta do movimento, porque a da altura só depende de onde o corpo está. A rampa e o corpo ficam um pouco mais quentes. Esfregue as mãos com força e sinta a mesma transferência. A energia não sumiu, mas já não aparece como altura nem como movimento.
+    Três situações para reconhecer:
+    - **Montanha-russa:** o carrinho sai quase parado do alto da primeira subida. Depois dela, sem motor, nenhum ponto pode ser mais alto, porque não há saldo para isso.
+    - **Pêndulo ou balanço:** o saldo vai e volta entre as contas. Se ninguém empurra, as tarifas do ar e do atrito vão diminuindo o balanço até parar.
+    - **Bola que quica:** cada quique chega mais baixo, porque cada batida no chão cobra a sua tarifa.
   preciso: |-
-    A energia mecânica é a soma da cinética, \(\frac{mv^2}{2}\), com as potenciais: a gravitacional, \(mgh\), e a elástica, \(\frac{kx^2}{2}\). Quando só forças conservativas realizam trabalho, essa soma é constante.
-    De \(mgh = \frac{mv^2}{2}\) resulta \(v = \sqrt{2gh}\): a massa se cancela. Note os quadrados: dobrar a deformação de uma mola multiplica por 4 a energia armazenada.
+    A **energia mecânica** é a soma da energia de movimento com as energias guardadas pela posição:
+    | Energia | Expressão | Depende de |
+    | cinética | \(\frac{mv^2}{2}\) | massa e velocidade |
+    | potencial gravitacional | \(mgh\) | massa e altura |
+    | potencial elástica | \(\frac{kx^2}{2}\) | mola e deformação |
+    Nas expressões, \(m\) é a massa, \(v\) a velocidade e \(h\) a altura. \(g\) é a aceleração da gravidade, cerca de [[9.8]] m/s² perto da superfície da Terra, que muitas questões arredondam para 10. \(k\) é a constante da mola, em newtons por metro: quanto maior, mais dura a mola. \(x\) é a deformação: quanto a mola foi comprimida ou esticada.
+    **De onde vem a energia da altura.** Para erguer um corpo devagar, é preciso uma força igual ao peso, \(mg\), ao longo da altura \(h\). O trabalho é força vezes distância: \(mg \cdot h\). Esse trabalho fica guardado, e volta quando o corpo desce.
+    **De onde vem a energia do movimento.** Uma força constante \(F\), sem atrito, empurra um corpo, no início parado, por uma distância \(d\). Como \(F = ma\), o trabalho é \(Fd = mad\). A velocidade média é \(\frac{v}{2}\) e o tempo é \(\frac{v}{a}\), portanto \(d = \frac{v^2}{2a}\), ou seja, \(ad = \frac{v^2}{2}\). O trabalho é \(\frac{mv^2}{2}\).
+    **A lei.** Quando só o peso e as forças de molas realizam trabalho, a soma é a mesma em qualquer instante:
+    \[E_{\text{começo}} = E_{\text{fim}}\]
+    Para uma descida a partir do repouso, \(mgh = \frac{mv^2}{2}\). A massa aparece dos dois lados e se cancela:
+    \[v = \sqrt{2gh}\]
+    Um corpo com o dobro da massa tem o dobro de energia para gastar, mas também custa o dobro para acelerar. As duas coisas se compensam, e por isso a velocidade na base não depende da massa.
+    **Quando há atrito.** A lei continua útil, com uma parcela a mais:
+    \[E_{\text{começo}} = E_{\text{fim}} + E_{\text{dissipada}}\]
+    **Como montar qualquer questão:**
+    - Escolha dois instantes: um em que você sabe tudo e outro em que falta só o que se pede.
+    - Escolha onde a altura vale zero. O ponto mais baixo costuma simplificar. A escolha não muda o resultado, porque só a diferença de altura importa.
+    - Escreva as energias de cada instante. Cancele as que valem zero: parado, a cinética é zero.
+    - Cheque as unidades: massa em quilogramas, altura em metros, velocidade em metros por segundo. Assim, as energias saem em joules, e uma velocidade ou altura calculada a partir delas sai em metros por segundo ou em metros.
+    **Limites.** A expressão \(v = \sqrt{2gh}\) vale para quem cai ou desliza a partir do repouso, sem atrito nem resistência do ar. Uma bola que rola gasta parte da energia para girar, e chega um pouco mais devagar.
+  mola: |-
+    Por que a energia de uma mola tem um quadrado e uma divisão por 2? Porque a força da mola **não é constante**. No começo, comprimir é fácil. Quanto mais comprimida, mais ela resiste: a força é \(F = kx\), em que \(x\) é a deformação e \(k\) é a constante da mola, que diz o quanto ela é dura. Isso vale enquanto a mola não é deformada demais.
+    Quando a força muda, o trabalho não é a força final vezes a distância. Ele é a **área** sob o gráfico da força, que aqui é um triângulo de base \(x\) e altura \(kx\):
+    \[E = \frac{x \cdot kx}{2} = \frac{kx^2}{2}\]
+    {{mola}}
+    Conte os triângulos da figura. Comprimir até \(x\) preenche um triângulo. Comprimir até \(2x\) preenche **quatro** triângulos iguais a ele. O dobro da deformação guarda quatro vezes a energia. Com o triplo da deformação, seriam nove.
+    O motivo é que a segunda metade custa mais: você empurra por uma distância igual, mas contra uma força maior o tempo todo.
+    O mesmo cuidado vale para a velocidade, que também aparece ao quadrado. Um carro com o dobro da velocidade tem quatro vezes a energia cinética, e os freios precisam dissipar quatro vezes mais. Já a altura **não** tem quadrado: subir o dobro exige só o dobro da energia, porque o peso não muda no caminho.
+    Junte as duas ideias. Se uma mola com o dobro da compressão lança uma bolinha para cima, a energia é quatro vezes maior, e a altura alcançada também.
+  extrato: |-
+    Em vez de fórmulas, acompanhe o extrato de um carrinho de 2 kg que desce, sem atrito, de 5 m de altura. Use \(g\) igual a 10 m/s². A energia total é \(2 \cdot 10 \cdot 5 = 100\) J. Cada linha é uma foto da descida:
+    | Altura | Conta altura | Conta movimento | Velocidade |
+    | [[5]] m | 100 J | 0 J | 0 |
+    | [[3.2]] m | 64 J | 36 J | 6 m/s |
+    | [[1.8]] m | 36 J | 64 J | 8 m/s |
+    | [[0]] m | 0 J | 100 J | 10 m/s |
+    Para preencher uma linha, só há três passos:
+    - Calcule a conta da altura: 20 J para cada metro, porque \(mg = 20\).
+    - Complete até 100 J. O que falta é movimento.
+    - Descubra a velocidade: com 2 kg, a energia de movimento é \(\frac{2v^2}{2} = v^2\). Se a conta tem 64 J, a velocidade é 8 m/s.
+    Repare na última coluna. Os primeiros [[1.8]] m de altura perdidos já deram 6 m/s. Os últimos [[1.8]] m só acrescentaram 2 m/s. A energia entra no mesmo ritmo por metro, mas a velocidade não, por causa do quadrado.
+    **Agora com atrito.** O mesmo carrinho chega à base a 8 m/s. A conta do movimento tem só 64 J. O extrato começou com 100 J e terminou com 64 J, portanto 36 J foram para a energia térmica. A pergunta "quanto foi dissipado?" é sempre esta: **quanto falta para fechar o total?**
+    **E se o carrinho tivesse 4 kg?** Todos os valores em joules dobram, linha por linha. A coluna da velocidade fica igual.
 examples:
   metade-da-altura:
     prompt: Uma bola é solta de 10 m, sem resistência do ar. Que fração da energia mecânica é cinética quando ela está a 4 m do chão?
     steps:
-      - 'Tome o chão como altura zero. A energia total é \(mg \cdot 10\).'
-      - 'A 4 m do chão, a parte potencial é \(mg \cdot 4\).'
-      - 'O restante é cinético: \(mg \cdot 6\).'
-      - 'A fração é \(\frac{6}{10}\), ou 60%. Não foi preciso conhecer a massa.'
+      - '**Escolha a referência.** Tome o chão como altura zero. No começo a bola está parada, então toda a energia é potencial: \(mg \cdot 10\).'
+      - '**Olhe o instante pedido.** A 4 m do chão, a parte potencial é \(mg \cdot 4\).'
+      - '**Complete o total.** O que falta é cinético: \(mg \cdot 10 - mg \cdot 4 = mg \cdot 6\).'
+      - '**Compare.** A fração é \(\frac{mg \cdot 6}{mg \cdot 10} = \frac{6}{10}\), ou 60%. A massa e a gravidade se cancelam.'
+      - '**Confira o sentido.** A bola já desceu 6 dos 10 metros, mais da metade. É razoável que mais da metade da energia seja de movimento.'
+  atrito-e-mola:
+    prompt: |-
+      Um bloco de 2 kg parte do repouso, desce de [[3.2]] m de altura e perde 28 J por atrito na descida. Depois, em um piso liso, comprime uma mola de constante 800 N/m até parar. Qual é a compressão máxima? Use \(g\) igual a 10 m/s².
+    steps:
+      - '**Divida em etapas.** São três instantes: no alto, na base e com a mola comprimida ao máximo.'
+      - '**No alto.** A energia é toda potencial: \(2 \cdot 10 \cdot [[3.2]] = 64\) J.'
+      - '**Na base.** Desconte o que foi dissipado: \(64 - 28 = 36\) J, agora de movimento. Se a pergunta fosse a velocidade, \(\frac{2v^2}{2} = 36\) daria 6 m/s.'
+      - '**Na mola.** No piso liso nada se perde. Quando o bloco para, os 36 J estão na mola: \(\frac{800 \cdot x^2}{2} = 36\).'
+      - '**Resolva sem esquecer o quadrado.** \(400x^2 = 36\), portanto \(x^2 = [[0.09]]\) e \(x = [[0.3]]\) m, ou 30 cm.'
+      - '**Note o atalho.** Não foi preciso calcular a velocidade na base. Bastou acompanhar os joules.'
 misconceptions:
-  massa: Acredita que, sem atrito, a velocidade na base depende da massa
-  sem-perdas: Esquece a energia cinética que o corpo ainda tem no fim
-  linear: Trata a energia elástica como proporcional à deformação, e não ao seu quadrado
+  massa:
+    mistake: Acreditar que, sem atrito, a velocidade na base depende da massa
+    fix: O corpo mais pesado tem mais energia no alto, mas também precisa de mais energia para ganhar a mesma velocidade. Escreva \(mgh = \frac{mv^2}{2}\) e corte \(m\) dos dois lados. O que vemos no dia a dia, como uma folha que cai devagar, vem da resistência do ar.
+  sem-perdas:
+    mistake: Esquecer a energia cinética que o corpo ainda tem no fim
+    fix: Energia dissipada é o que falta, não o que havia no começo. Se o corpo chega à base em movimento, parte da energia ainda está nele. Calcule as duas energias, no começo e no fim, e subtraia.
+  linear:
+    mistake: Tratar a energia elástica como proporcional à deformação, e não ao seu quadrado
+    fix: Antes de usar proporção, veja o expoente. Em \(\frac{kx^2}{2}\), multiplicar \(x\) por 2 multiplica a energia por 4, e por 3 multiplica por 9. A altura, que não tem quadrado, cresce na mesma proporção da energia.
+  quadrado-esquecido:
+    mistake: Parar em \(v^2\) e responder sem tirar a raiz
+    fix: De \(mgh = \frac{mv^2}{2}\) sai \(v^2 = 2gh\), e ainda falta um passo. Confira se o número faz sentido. Descer 5 m dá 10 m/s, ou 36 km/h. Quem esquece a raiz encontra 100 m/s, ou 360 km/h.
+figures:
+  descida:
+    caption: As barras mostram as contas em três momentos de uma descida sem atrito. A soma nunca muda.
+    description: Uma bola aparece em três posições de uma rampa. Embaixo de cada posição há uma barra da mesma altura. No alto, a barra é toda de energia potencial. No meio, metade é potencial e metade cinética. Na base, a barra é toda de energia cinética.
+    labels: { alto: no alto, meio: no meio, base: na base, potencial: altura, cinetica: movimento }
+  mola:
+    caption: A energia guardada é a área sob a linha da força. Com o dobro da deformação, cabem quatro triângulos iguais.
+    description: Gráfico da força da mola em função da deformação, uma reta que sai da origem. Até a deformação x, a área sob a reta é um triângulo. Até o dobro de x, a área é formada por quatro triângulos iguais ao primeiro, numerados de 1 a 4.
+    labels: { um: '1', dois: '2', tres: '3', quatro: '4', x: x, dobro: 2x, forca: força, deformacao: deformação }
+search:
+  enem:
+    youtube: [conservação da energia mecânica enem rampa sem atrito, energia cinética e potencial montanha-russa explicação]
+    google: [exercícios resolvidos conservação da energia mecânica enem, por que a velocidade na base não depende da massa]
+  enem_advanced:
+    youtube: [energia dissipada pelo atrito exercício resolvido, energia potencial elástica mola gráfico força deformação área]
+    google: [exercícios energia mecânica com atrito e mola resolvidos, trabalho da força elástica área do gráfico]
 items:
   escorregador:
     prompt: |-
       Uma criança desce, a partir do repouso, um escorregador de [[h]] de altura. Desprezando o atrito e adotando \(g\) igual a [[g]], com que velocidade ela chega à base?
     hint: Toda a energia potencial inicial vira que tipo de energia?
-    solution: |-
-      Sem atrito, \(mgh = \frac{mv^2}{2}\). A massa se cancela e \(v = \sqrt{2gh}\). Substitua a altura de [[h]] e a gravidade de [[g]].
+    solution:
+      - 'No alto, a criança está parada: a energia é toda potencial, \(mgh\). Na base, a altura é zero: a energia é toda cinética, \(\frac{mv^2}{2}\).'
+      - 'Sem atrito, as duas são iguais. A massa aparece dos dois lados e se cancela, e sobra \(v^2 = 2gh\).'
+      - 'Tire a raiz: \(v = \sqrt{2gh}\). Substitua a altura de [[h]] e a gravidade de [[g]].'
   rampa:
     prompt: |-
       Duas caixas lisas, uma com o dobro da massa da outra, são soltas do alto de uma mesma rampa sem atrito. Compare as velocidades delas ao chegar à base.
@@ -36,17 +123,25 @@ items:
       pesado: A caixa de maior massa chega um pouco mais rápida
       leve: A caixa de menor massa chega mais rápida
       dobro: A caixa de maior massa chega com o dobro da velocidade
+    why:
+      pesado: A caixa pesada recebe mais energia, mas também é mais difícil de acelerar, na mesma medida. Sem atrito nem ar, nem uma pequena diferença sobra.
+      leve: A caixa leve é mais fácil de acelerar, mas a gravidade também a puxa com menos força. Os dois efeitos se cancelam.
+      dobro: O dobro da massa dá o dobro da energia, não o dobro da velocidade. Essa energia a mais é exatamente o que custa mover o dobro da massa à mesma velocidade.
     solution: |-
       A caixa de maior massa tem o dobro de energia potencial, mas também precisa do dobro de energia cinética para atingir a mesma velocidade. Em \(mgh = \frac{mv^2}{2}\) a massa se cancela, e a velocidade depende só da altura.
   trenzinho:
     prompt: |-
       Um carrinho de [[m]] parte do repouso, desce uma altura de [[h]] e chega à base a [[v]]. Adotando \(g\) igual a [[g]], quanta energia mecânica foi dissipada na descida?
     hint: Compare a energia no alto com a energia na base.
-    solution: |-
-      No alto havia [[ep]] de energia potencial. Na base restam [[ec]] de energia cinética. A diferença foi dissipada, principalmente em forma de energia térmica.
+    solution:
+      - 'No alto, parado, o carrinho só tem energia potencial: \(mgh\), que dá [[ep]].'
+      - 'Na base, só tem energia cinética: \(\frac{mv^2}{2}\), que dá [[ec]].'
+      - 'O que falta para fechar o total foi dissipado, principalmente como energia térmica. Subtraia o segundo valor do primeiro.'
   lancador:
     prompt: |-
       Um brinquedo usa uma mola comprimida para lançar uma bolinha para cima. Com certa compressão, a bolinha sobe [[h]] acima do ponto de onde partiu. Que altura ela alcança, a partir do mesmo ponto, se a compressão for [[n]] vezes a anterior? Despreze o atrito, a resistência do ar e a variação de altura durante a compressão da mola.
     hint: Como a energia armazenada na mola depende da compressão?
-    solution: |-
-      A energia elástica \(\frac{kx^2}{2}\) se transforma em \(mgh\). Com [[n]] vezes a compressão, a energia fica [[n2]] vezes maior, e a altura cresce na mesma proporção.
+    solution:
+      - 'A energia da mola, \(\frac{kx^2}{2}\), vira energia de altura, \(mgh\). A bolinha e a mola são as mesmas, então só a compressão muda.'
+      - 'A compressão aparece ao quadrado. Com [[n]] vezes a compressão, a energia fica [[n2]] vezes maior.'
+      - 'Em \(mgh\) a altura não tem quadrado, portanto cresce na mesma proporção da energia: [[n2]] vezes [[h]].'

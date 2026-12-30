@@ -219,34 +219,41 @@ Planned parts with the same potential:
 | Content compiler and translation checks | Yes | Yes |
 | XP rules and world | Yes | Yes |
 
-In `src/ui`, `StudyScreen` is the frame of an activity and `answers.tsx` holds the ways of answering. `PlaceScreen` is the frame of History, Progress and World. Their numbers come from `src/progress` and `src/world`, never from the screen.
+In `src/ui`, `StudyScreen` is the frame of an activity and `answers.tsx` holds the ways of answering. `PlaceScreen` is the frame of Topics, a lesson, History, Progress and World. Their numbers come from `src/progress` and `src/world`, never from the screen.
 
-## Complete lessons, planned
+## Complete lessons
 
-For [Phase 6B](ROADMAP.md#phase-6b-complete-lessons). Not implemented. The parts of a lesson are in [CONTENT_FORMAT](CONTENT_FORMAT.md#format-11-planned), and when to use them in [ADAPTIVE_ENGINE](ADAPTIVE_ENGINE.md#teach-practise-review-or-skip).
+The parts of a lesson are in [CONTENT_FORMAT](CONTENT_FORMAT.md#complete-lessons-format-11), and when the engine uses them in [ADAPTIVE_ENGINE](ADAPTIVE_ENGINE.md#teach-practise-review-or-skip).
 
-**One new screen: the lesson of a topic.** It shows everything a concept holds, in order: theory, worked examples, common mistakes, the alternative explanation and search words. It opens from a topic in Progress and from the summary of a session. It uses the frame and text components that exist, and the same content packs, so it works offline.
+**Topics** lists every topic by subject, with a search field, and opens any lesson at any time: before, between or after sessions, and whatever the plan says. **The lesson of a topic** (`LessonScreen`) shows everything a concept holds: goals, theory, worked examples, common mistakes, the alternative explanation, search words, sources and how the content was checked. It also opens from a topic in Progress. Both use the same content packs as the session, so they work offline.
 
-- It never shows the questions, so it spoils none.
-- The daily session stays as it is: one button, and the engine decides. The lesson screen is for looking something up, not a second path to follow.
+- A lesson never shows questions, so it spoils none. The steps of an example appear one at a time, so the student can try first.
+- The daily session stays one button, and the engine decides. Topics is a second door to the same lessons, not a second plan.
 
-**Smaller changes to existing screens**
+### What counts as study time
 
-| Where | Change |
-|---|---|
-| Question | An "I don't know yet" button |
-| After an answer | Why the chosen option is wrong, and how to avoid the mistake, before the solution |
-| After repeated failure, and in the lesson | Search words |
-| After an answer | "Report an error" |
+| Time spent on | Counts toward the 60 minutes | Stored as |
+|---|---|---|
+| A question, and its solution. Also the time before "I don't know yet" | **Yes** | `activeMs` of the answer and of what follows |
+| A lesson that the engine assigns, including the one that "I don't know yet" opens | **Yes** | `activeMs` of `explanation_viewed` |
+| A lesson that the student opens, from Topics or Progress | **No** | `readMs` of `lesson_read` |
+| A search, a video or another app | No | Nothing. The clock stops while the app is hidden |
 
-**One new event:** `topic_opened`, with the concept and its active time. "I don't know yet" is an `answer_submitted` without a given answer. Older logs stay valid.
+- Leaving a session to open a lesson pauses the session. The two clocks never run together.
+- The clock for chosen lessons follows the same rules: it stops when the app is hidden, and after 3 minutes without interaction. A visit under 10 seconds is not stored. A visit across a pause may be stored in parts.
+- `readMs` has its own name on purpose: everything that adds up `activeMs`, including the daily limit, cannot count it by accident.
+- Chosen lessons remain open after the 60 minutes. History shows their time on a line of its own. They earn no XP, and prove nothing to the engine.
 
-**Outside links.** Search words open YouTube or Google in the device's browser, through a small adapter in `src/platform`.
+### Outside links
 
-- Nothing is requested until the student taps. Only the search words are sent: no student data and no address of origin. The time away does not count, because the clock already stops when the app is hidden.
-- The words are also shown as text, so they can be copied while offline.
-- Android should need no internet permission, since another app opens the link. CI has to confirm this on the emulators.
-- "Report an error" uses the same adapter. It opens a GitHub issue filled in with the concept, question and version, which the student can read before sending.
+Search words open YouTube or Google, and "Report an error" opens a GitHub issue filled in with the concept, question and version, which the student reads before sending. All are ordinary links (`src/ui/links.tsx`, `src/ui/outside.ts`).
+
+- Nothing is requested until the student taps. Only the words shown are sent: no student data and no address of origin.
+- Capacitor hands the link to another app, so the Android app needs no internet permission. CI taps one on the emulators.
+
+### Figures
+
+Drawings are SVG inside the concept file. The build accepts only a short list of shapes and named looks, and refuses everything else (`tools/content/figure.ts`), so a drawing cannot load or run anything. Colours come from the visual style, and labels from the text of each language.
 
 **Considered and left out**
 
@@ -260,7 +267,7 @@ For [Phase 6B](ROADMAP.md#phase-6b-complete-lessons). Not implemented. The parts
 
 ## Event log
 
-The source of truth is an append-only list of events: `session_started`, `activity_presented`, `answer_submitted`, `hint_used`, `explanation_viewed`, `session_paused`, `session_completed`, `settings_changed`.
+The source of truth is an append-only list of events: `session_started`, `activity_presented`, `answer_submitted`, `hint_used`, `explanation_viewed`, `lesson_read`, `session_paused`, `session_completed`, `settings_changed`.
 
 Each event has an id, a timestamp and a schema version, and each session records the content and engine versions. Mastery, reviews, history, XP and world are computed from the log, with a cached snapshot for fast startup.
 
@@ -275,6 +282,7 @@ Consequences to respect:
 - Events record facts ("answered 12 after one hint"), never conclusions ("mastered").
 - Content ids are permanent. Retired items stay resolvable.
 - Old events are upgraded when read. The stored log is never rewritten.
+- `lesson_read`, and an answer without a value ("I don't know yet"), have schema version 2. An older app that opens such a copy asks to be updated, instead of calling it damaged. All other events stay at version 1.
 - Reading order is fixed: by the start of each session, then by device. Sessions of two devices never mix, so an answer always follows its question.
 
 ## Persistence and backup
@@ -362,7 +370,7 @@ The preference lives in each profile's settings, changed by a discreet selector.
 ## Privacy
 
 - Study data never leaves the device unless the student exports it.
-- No analytics or third-party requests. Fonts and images are bundled. The planned [search links](#complete-lessons-planned) open only when the student chooses one.
+- No analytics or third-party requests. Fonts and images are bundled. [Search links](#outside-links) open only when the student chooses one.
 - `.gitignore` blocks the export file pattern `mentarium-backup-*.json`.
 - Optional AI, if ever added, is off by default, uses the student's own key, and states exactly what is sent.
 

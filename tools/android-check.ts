@@ -188,6 +188,21 @@ if (Number(webView?.[2]?.split('.')[0]) < 111) {
   check('several activities can be studied', done === 4, done)
   await click('Pause')
 
+  // A lesson opened by choice, still offline. Its links belong to other apps, and never replace the page of this one.
+  await click('Topics')
+  await see(`!!document.querySelector('[data-concept="mat.funcao.quadratica"]')`)
+  await evaluate(`document.querySelector('[data-concept="mat.funcao.quadratica"]').click()`)
+  check('a lesson opens offline, with its drawings and formulas', await see(`document.querySelectorAll('.figure svg').length === 2 && !!document.querySelector('.katex')`), await pageText())
+  screenshot('lesson')
+  await evaluate(`document.querySelector('.search a').click()`); await sleep(3000)
+  note(`     a search opens ${isInFront() ? 'nothing on this device, which has no app for it' : 'another app'}`)
+  if (!isInFront()) start()
+  check('a search leaves the lesson where it was', await see(`location.href === 'https://localhost/' && !!document.querySelector('.search a')`), await pageText())
+  press('KEYCODE_BACK')
+  check('back closes the lesson', await see(`!!document.querySelector('.topics')`))
+  press('KEYCODE_BACK')
+  await see(`!!${buttonNamed('Continue studying')}`)
+
   // Typing with the real on-screen keyboard.
   await situation({ concept: 'mat.porcentagem.variacao', item: 'preco-original' }, 0, 'check-1')
   const edge = await edges()

@@ -1,6 +1,6 @@
 # Content format
 
-Format version: **1.0**. [Version 1.1](#format-11-planned) is planned for Phase 6B. The schema in [`tools/content/schema.ts`](../tools/content/schema.ts) is the authority on fields. This page explains how to use them.
+Format versions: **1.0**, and [**1.1**](#complete-lessons-format-11) for complete lessons. New concepts use 1.1. The schema in [`tools/content/schema.ts`](../tools/content/schema.ts) is the authority on fields. This page explains how to use them.
 
 ## Layout
 
@@ -93,11 +93,14 @@ items:
 | `[[name]]` | Value of a parameter or `let`, with its format and unit |
 | `[[1.5]]` | That number, with the separators of each language |
 | `\( … \)` and `\[ … \]` | Formula inside a sentence, and on its own line |
-| `**text**` and `*text*` | Strong, and emphasis |
+| `**text**` and `*text*` | Strong, and emphasis. No formulas inside |
+| Lines starting with `- ` | List |
+| Lines like `| a | b |` | Table. The first line is its header |
+| `{{name}}` on its own line | [Figure](#complete-lessons-format-11) |
 
 ## Packaging
 
-The build writes one pack per area, `content/<area>.json`, with both languages and without drafts, and `content/index.json` with the logic and titles of the published concepts. The web app keeps the packs for offline use, and the Android app carries the same files. Packs are not committed. The format has no images yet. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
+The build writes one pack per area, `content/<area>.json`, with both languages and without drafts, and `content/index.json` with the logic and titles of the published concepts. The web app keeps the packs for offline use, and the Android app carries the same files. Packs are not committed. Figures are part of the text files, so there are no images to load. CI warns when the projected total nears the [download target](ARCHITECTURE.md#performance-targets).
 
 ## Languages
 
@@ -140,11 +143,11 @@ Target per concept: 2–4 item families covering the levels it needs, with at le
 
 The compiler refuses `cross_checked` without a matching record in `content/checks/`: made by a solver who never saw the answers (`independent: true`), agreeing on two versions of every item, with facts and translation compared. Any later change to the concept makes the record expire. Open answers are compared by reading.
 
-**`cross_checked` is not human validation.** The 25 seed concepts were checked on 2026-12-27 by separate AI agents. Some solved every closed question from sheets without answers, twice, and matched the key each time. Others then reviewed facts, levels, teaching quality and translation, with the full content in view. They come from the same family of models as the author, so they can share its blind spots. No concept is `human_reviewed` yet: [PROGRESS](PROGRESS.md#for-human-review) lists what most needs a person.
+**`cross_checked` is not human validation.** The seed concepts were checked on 2026-12-27, and the three complete lessons again on 2026-12-29, by separate AI agents. Some solved every closed question from sheets without answers, twice, and matched the key each time. Others then reviewed facts, levels, teaching quality and translation, with the full content in view. They come from the same family of models as the author, so they can share its blind spots. No concept is `human_reviewed` yet: [PROGRESS](PROGRESS.md#for-human-review) lists what most needs a person.
 
 A second solution by the author is useful but is recorded as `independent: false`, and does not raise the status.
 
-Students see `cross_checked` and above. The student should not review their own upcoming items, because it spoils them. Showing the status and reporting an error are not built yet: see [Phase 6B](ROADMAP.md#phase-6b-complete-lessons).
+Students see `cross_checked` and above. The student should not review their own upcoming items, because it spoils them. The lesson of each topic says how it was checked, and an error can be reported from there and after any answer.
 
 ## Automated checks
 
@@ -159,54 +162,78 @@ Students see `cross_checked` and above. The student should not review their own 
 - Both languages have identical keys and values, with none missing, empty or outdated.
 - Text files contain no logic, and no separators typed by hand.
 - Untranslated passages declare `lang`.
+- In format 1.1, no [part of the lesson](#complete-lessons-format-11) is missing. Figures use only allowed shapes, every label exists in both languages, and every figure is shown at the same places in both.
 
 [`tests/unit/content/checks.test.ts`](../tests/unit/content/checks.test.ts) breaks a valid concept in one way at a time, and proves that every check can fail.
 
 **What they cannot tell:** whether a prompt is clear, a fact is true, or an answer key rests on sound reasoning. That is what cross-checking is for.
 
-## Format 1.1, planned
+## Complete lessons: format 1.1
 
-Not implemented. It makes every concept a complete lesson, not only a set of questions. Files keep their ids and layout, and nothing a student has done is affected.
+Version 1.1 makes a concept a complete lesson, not only a set of questions. Three concepts use it, as samples for [the owner to review](ROADMAP.md#phase-6b-complete-lessons): [`mat.funcao.quadratica`](../content/concepts/matematica/mat.funcao.quadratica.yaml), [`fis.energia.mecanica`](../content/concepts/fisica/fis.energia.mecanica.yaml) and [`his.brasil.abolicao`](../content/concepts/historia/his.brasil.abolicao.yaml). The other 22 still use 1.0, which stays valid until they are upgraded. Use the samples as models.
 
-What the 25 seed concepts have today, counted on 2026-12-29:
-
-| Part of a lesson | Today | Version 1.1 |
+| Part of a lesson | What 1.1 requires | The 25 concepts before |
 |---|---|---|
-| Theory | Intuition and precise text in all 25. Short: 57 words each (median) | The same two, plus an optional `level` for text that only matters from Fuvest or ITA on |
-| Another way to explain | **1 of 25** | One `alternative` in every concept. It must change the representation: a picture, a concrete case, a table or an analogy, not other words |
-| Worked examples | One in most concepts. **12 of the 15** with advanced levels have none at those levels | One at the lowest level, and one at each level above `enem` that has questions |
-| Common mistakes | 68, each one line that names the mistake. The repair is a general explanation | `mistake`, plus `fix`: why it fails and what to do instead |
-| Why an option is wrong | Not written. 61 of 96 wrong options point to a mistake, and **35 say nothing** | One sentence, `why`, for every wrong option |
-| Solutions | One paragraph, 35 words (median) | A paragraph, or a list of steps like the examples |
-| Search words | None | `search`, with 1 to 3 phrases each for `youtube` and `google` |
-| Figures | None | Optional SVG files, with labels and a description as text in both languages |
+| Theory | An `intuition` and a `precise` explanation for every level. More may follow, with a `level`, for text that only matters from there on | Two short texts, 57 words each (median) |
+| Another way to explain | An `alternative`. It must change the representation: a table, a picture, a concrete case or an analogy, not other words | 1 of 25 |
+| Worked examples | One at the lowest level, and one at each level above `enem` that has questions | Missing in 12 of 15 with advanced levels |
+| Common mistakes | `mistake`, plus `fix`: why it fails and what to do instead | One line that names the mistake |
+| Wrong options | `why`: what is wrong with each one | 35 of 96 said nothing |
+| Search words | `search`, for the lowest level and for each level above `enem` that has questions | None |
+| Solutions | A paragraph, or a list of steps | One paragraph |
+| Figures | Optional. Used where a drawing explains better than words | None |
 
 Text file, only what is new:
 
 ```yaml
+explanations:
+  intuicao: |-
+    Text before the drawing.
+    {{curva}}
 misconceptions:
   soma-percentuais:
-    mistake: Adds successive percentages, as if they all applied to the initial value
+    mistake: Adding successive percentages, as if they all applied to the initial value
     fix: The second change starts from a new value. Multiply the factors instead of adding the rates.
+figures:
+  curva:
+    caption: Shown below the drawing.
+    description: Read aloud to who cannot see it. It says what the drawing shows, not only its subject.
+    labels: { topo: highest point }
+search:
+  enem:
+    youtube: [successive percentage changes explained]
+    google: [successive percentage change practice problems]
 items:
   sobe-e-desce:
     why:
       igual: The fall applies to a larger amount than the rise did, so it takes away more than was added.
-search:
-  youtube: [successive percentage changes explained]
-  google: [successive percentage change formula examples]
 ```
+
+**Figures** are drawn once, in the structure file:
+
+```yaml
+figures:
+  curva:
+    size: [320, 200]
+    svg: |-
+      <path class="line" d="M20 180Q160 -100 300 180"/>
+      <text class="strong" x="160" y="30" text-anchor="middle">{topo}</text>
+```
+
+- Allowed shapes and looks are in [`tools/content/figure.ts`](../tools/content/figure.ts). There are no colours: the visual style decides them. Text is always a label, so it can be translated.
+- Keep the width at 320, the narrowest phone, and leave room for longer labels in the other language.
+- `{{name}}` goes on its own line of an explanation or example, at the same place in both languages. Questions have no figures yet.
 
 **Rules for search words**
 
-- Written for each language, not translated: `aumentos e descontos sucessivos enem` in Portuguese has no English twin. The check for outdated translations skips them.
-- Specific enough to land on this concept at its level, with the words teachers use. YouTube phrases suit a lesson, and Google phrases suit a text or exercises.
+- Written for each language, not translated: `aumentos e descontos sucessivos enem` has no English twin. The check for outdated translations skips them.
+- Specific enough to land on this concept at its level, with the words teachers use. One to three phrases each, up to 80 characters. YouTube phrases suit a lesson, and Google phrases suit a text or exercises.
 - Never a link to one video or page: those disappear, and nobody here has checked them.
 - Never needed to understand the concept or to answer its questions.
 
-**New checks:** an `alternative` exists; examples cover the levels above; every wrong option has its `why`; search words exist in both languages; figures have a description and contain no script or outside address. A numeric question without a predicted wrong answer gives a warning (10 of 53 today).
+**Reading time** comes from the text, at a slow reading pace, and tells the engine whether a lesson fits in the time left. Split a text that is too long to read at once.
 
-**Upgrading makes every check record expire**, because the concept changed. A concept only replaces its published version after a new independent cross-check. Until then the app keeps the old one.
+**Upgrading makes the check record expire**, because the concept changed. The upgraded concept needs a new independent cross-check.
 
 ## Licensing policy
 

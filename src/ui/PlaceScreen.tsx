@@ -2,15 +2,15 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { Button, Panel } from '../design/index.ts'
 import { useLanguage } from './language.tsx'
 
-/** The frame of history, progress and world: a title and a way back. */
-export function PlaceScreen({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+/** The frame of every place besides home and study: a title and a way back. */
+export function PlaceScreen({ title, back, onClose, children }: { title: string; back?: string; onClose: () => void; children: ReactNode }) {
   const { t } = useLanguage()
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [])
   return (
     <main className="place">
       <header className="place__bar">
-        <Button onClick={onClose}>{t('backHome')}</Button>
+        <Button onClick={onClose}>{back ?? t('backHome')}</Button>
         <h1 ref={heading} tabIndex={-1} className="place__title pill">{title}</h1>
       </header>
       {children}

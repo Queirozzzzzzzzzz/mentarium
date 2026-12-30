@@ -5,9 +5,10 @@ Short handoff between sessions. Keep it under one page: move finished detail to 
 ## Now
 
 - **Phases 4, 5 and 6 are built**: daily sessions, student profiles and copies; History and Progress; XP, achievements and a world that grows with what is mastered. The web app is public at <https://queirozzzzzzzzzz.github.io/mentarium/>.
-- **Next:** [Phase 6B, complete lessons](ROADMAP.md#phase-6b-complete-lessons), proposed after a review of the teaching method. Then Phase 7. Each needs the owner's go-ahead. Do not start either without one.
-- **What the review found:** the engine and theory exist, but the lessons are thin. 24 of 25 concepts have no alternative explanation, so a student who keeps failing reads the same text again.
-- **Waiting for a person:** the [phone checklist](TESTING.md#checklist-for-a-real-phone), the [installation checklist](TESTING.md#checklist-for-installing-the-web-app) on Windows, Android and iOS, and the [content review](#for-human-review). The 25 seed concepts are `cross_checked` by AI only.
+- **Now waiting: the owner's review of three sample lessons** ([Phase 6B, step 1](ROADMAP.md#phase-6b-complete-lessons)): `mat.funcao.quadratica`, `fis.energia.mecanica` and `his.brasil.abolicao`. The format, the app and the engine for complete lessons are built, on the branch `phase-6b`, not merged. **Do not touch the other 22 concepts, merge, or start Phase 7 before an explicit approval.**
+- **To review:** on the branch, run `npm run build && npm run preview`, open `localhost:4173/mentarium/`, then **Topics**. Lessons show no questions.
+- **After approval:** merge, then step 2 (22 concepts, about 15k tokens each). Only then Phase 7.
+- **Waiting for a person:** the [phone checklist](TESTING.md#checklist-for-a-real-phone), the [installation checklist](TESTING.md#checklist-for-installing-the-web-app) on Windows, Android and iOS, and the [content review](#for-human-review). All 25 concepts are `cross_checked` by AI only.
 - **Two of the engine's initial targets are still not met in simulation:** time spent on known material (25%, target 5%), and beating random choice for students already at ENEM level. A second attempt changed nothing in the engine, because its gain disappeared at equal reliability. Read [what was tried](ADAPTIVE_ENGINE.md#calibration) before trying again.
 - **Memory:** within the 200 MB target on the Android 14 emulator, above it on Android 17 (up to 226 MB). See [the measurements](ARCHITECTURE.md#performance-targets). Measure on the real phone before changing anything.
 
@@ -70,12 +71,15 @@ AI review found no wrong answer key, and its corrections are applied. These poin
 | 2026-12-27 | Automatic backups are restored without asking, because restoring only adds. |
 | 2026-12-27 | One window at a time uses a profile, except on Android, where the newest page always takes over. Each copy of a profile numbers its events apart. |
 | 2026-12-27 | The world is one landscape rendered at six stages, with a region per area. Stages follow how many levels were mastered, not a share of the content. |
+| 2026-12-29 | Phase 6B approved, with a stop after three samples. |
+| 2026-12-29 | A new topic starts with a question, and "I don't know yet" opens the lesson at once. |
+| 2026-12-29 | Lessons assigned by the engine count toward the 60 minutes. Lessons opened by choice do not. |
+| 2026-12-29 | Any topic can be opened at any time, whatever the plan says. |
+| 2026-12-29 | Engine configuration 3: chooses unread texts first. Equal to configuration 2 in simulation. |
 
 ## Open questions
 
-- Phase 6B: approve it as proposed? Two choices are the owner's:
-  - A new topic starts with a question, plus an "I don't know yet" button (proposed). Or with the lesson, when the student's other answers make success unlikely.
-  - Time in a lesson opened by choice counts toward the 60 minutes, and after them the lesson still opens (proposed). Or it does not count.
+- Are the three sample lessons good enough to be the model for the others? Length, tone, figures and search words.
 - Should the 5% target for time on known material be replaced? Reliable proof seems to need more. The owner decides.
 - Which real Android phone will be used for testing, and its Android version and memory?
 - Is the name "Mentarium" free to use on Google Play and as a trademark?

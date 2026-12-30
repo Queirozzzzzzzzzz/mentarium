@@ -12,10 +12,16 @@ interface Props { text: string; values?: Readonly<Record<string, number>>; shown
 /** One line of content, with its formulas and numbers. */
 export function RichLine({ text, values = {}, shown = {} }: Props) {
   const { locale } = useLanguage(), { formula } = use(LessonContext)
-  return readText(text, values, shown, locale).map(({ type, value }, i) => {
-    if (type === 'math' || type === 'display') return <span key={i} className={type} dangerouslySetInnerHTML={{ __html: formula(value, type === 'display') }} />
+  const pieces = readText(text, values, shown, locale)
+  /** Punctuation right after a formula stays on its line. */
+  const closing = (i: number) => (pieces[i]?.type === 'math' && pieces[i + 1]?.type === 'text' ? /^[.,;:!?)]+/.exec(pieces[i + 1]!.value)?.[0] ?? '' : '')
+  return pieces.map(({ type, value }, i) => {
+    if (type === 'math' || type === 'display') {
+      const drawn = <span key={i} className={type} dangerouslySetInnerHTML={{ __html: formula(value, type === 'display') }} />
+      return closing(i) ? <span key={i} className="closed">{drawn}{closing(i)}</span> : drawn
+    }
     if (type === 'strong') return <strong key={i}>{value}</strong>
-    return type === 'emphasis' ? <em key={i}>{value}</em> : value
+    return type === 'emphasis' ? <em key={i}>{value}</em> : value.slice(closing(i - 1).length)
   })
 }
 

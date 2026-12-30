@@ -1,16 +1,42 @@
-format: '1.0'
+format: '1.1'
 id: mat.funcao.quadratica
 area: matematica
 license: CC-BY-SA-4.0
 status: cross_checked
-minutes: 16
+minutes: 20
 prerequisites: [{ id: mat.funcao.afim, level: enem }]
 objectives: [vertice, parametro]
 relevance: { enem: { value: 0.75, basis: editorial }, fuvest: { value: 0.75, basis: editorial }, ita: { value: 0.7, basis: editorial } }
 matrix: [enem.mt.H20, enem.mt.H21]
-explanations: [{ id: intuicao, kind: intuition }, { id: preciso, kind: precise }]
-examples: [{ id: cercado, level: enem }, { id: sinal, level: fuvest }]
-misconceptions: [{ id: raiz-por-vertice, repair: intuicao }, { id: linear, repair: intuicao }, { id: fronteira, repair: preciso }]
+explanations:
+  - { id: intuicao, kind: intuition }
+  - { id: preciso, kind: precise }
+  - { id: parametro, kind: precise, level: fuvest }
+  - { id: tabela, kind: alternative }
+examples: [{ id: cercado, level: enem }, { id: jato, level: enem }, { id: sinal, level: fuvest }]
+misconceptions: [{ id: raiz-por-vertice, repair: intuicao }, { id: linear, repair: tabela }, { id: fronteira, repair: preciso }, { id: onde-por-quanto, repair: intuicao }]
+figures:
+  simetria:
+    size: [320, 220]
+    svg: |-
+      <path class="axis" d="M20 170H300"/>
+      <path class="axis dash" d="M160 36V170"/>
+      <path class="line" d="M45 212Q160 -132 275 212"/>
+      <path class="line-2 dash" d="M110 72.5H210"/>
+      <circle class="dot" cx="60" cy="170" r="4.5"/><circle class="dot" cx="260" cy="170" r="4.5"/><circle class="dot" cx="160" cy="40" r="4.5"/>
+      <circle class="dot" cx="110" cy="72.5" r="3.5"/><circle class="dot" cx="210" cy="72.5" r="3.5"/>
+      <text class="strong" x="160" y="24" text-anchor="middle">{vertice}</text>
+      <text class="small" x="222" y="76">{altura}</text>
+      <text class="small" x="70" y="188">{raiz}</text><text class="small" x="250" y="188" text-anchor="end">{raiz}</text>
+      <text class="small" x="160" y="204" text-anchor="middle">{meio}</text>
+  discriminante:
+    size: [320, 175]
+    svg: |-
+      <path class="axis" d="M8 100H100M112 100H208M220 100H312"/>
+      <path class="line" d="M20 30Q54 220 88 30"/><path class="line" d="M126 30Q160 170 194 30"/><path class="line" d="M232 30Q266 120 300 30"/>
+      <circle class="dot" cx="36.6" cy="100" r="4"/><circle class="dot" cx="71.4" cy="100" r="4"/><circle class="dot" cx="160" cy="100" r="4"/>
+      <text class="strong" x="54" y="148" text-anchor="middle">{positivo}</text><text class="strong" x="160" y="148" text-anchor="middle">{zero}</text><text class="strong" x="266" y="148" text-anchor="middle">{negativo}</text>
+      <text class="small" x="54" y="166" text-anchor="middle">{duas}</text><text class="small" x="160" y="166" text-anchor="middle">{uma}</text><text class="small" x="266" y="166" text-anchor="middle">{nenhuma}</text>
 items:
   - id: receita-maxima
     family: otimizar-receita
@@ -20,7 +46,7 @@ items:
     type: numeric
     minutes: 3
     params: { p: { in: [40, 50, 60], format: brl }, k: { in: [2, 4, 5] }, r: { in: [10, 20, 30] } }
-    let: { q: k * r, soma: p - r }
+    let: { q: k * r, soma: p - r, preco: p }
     answer: (p - r) / 2
     bounds: [5, 25]
     wrong: [{ value: p, misconception: raiz-por-vertice }]
@@ -61,4 +87,5 @@ items:
     let: { c2: c^2, dobro: 6 * c, xv: 3 * c / 25 }
     answer: c^2 / 25
     bounds: [1, 100]
-sources: [inep-matriz]
+    wrong: [{ value: 3 * c / 25, misconception: onde-por-quanto }]
+sources: [inep-matriz, openstax-quadratica]

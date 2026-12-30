@@ -17,12 +17,12 @@ const jobs = (['pt-BR', 'en-US'] as const).flatMap((locale) => Object.entries(si
   const nameOf = (screen: string) => `${style}-${device}-${screen}-${colorScheme === 'light' ? 'day' : 'night'}-${locale}`
   const w = words[locale]
   /** Each group of screens starts from its own place in a session. */
-  const visit = async (names: string[], start: Parameters<typeof sessionAt>[0] | undefined, take: (page: Page, shot: (name: string) => Promise<void>) => Promise<void>) => {
+  const visit = async (names: string[], start: Parameters<typeof sessionAt>[0] | undefined, take: (page: Page, shot: (name: string, whole?: boolean) => Promise<void>) => Promise<void>) => {
     if (!names.some((name) => nameOf(name).includes(only))) return
     const page = await browser.newPage({ baseURL: base, viewport, locale, colorScheme, deviceScaleFactor: device === 'mobile' ? 2 : 1, reducedMotion: 'reduce', serviceWorkers: 'block' })
     await prefer(page, { style })
     if (start) await openWith(page, sessionAt(start)); else await page.goto('./', { waitUntil: 'networkidle' })
-    await take(page, async (name) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150); await page.screenshot({ path: `${out}/${nameOf(name)}.jpg`, quality: 88 }) })
+    await take(page, async (name, whole = false) => { await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(150); await page.screenshot({ fullPage: whole, path: `${out}/${nameOf(name)}.jpg`, quality: 88 }) })
     await page.close()
   }
   await visit(['home', 'settings'], undefined, async (page, shot) => {
@@ -39,6 +39,24 @@ const jobs = (['pt-BR', 'en-US'] as const).flatMap((locale) => Object.entries(si
   })
   await visit(['choice'], { concept: 'his.brasil.vargas', item: 'clt-excluidos', kind: 'probe', why: 'first-check' }, async (page, shot) => { await button(page, w.resume).click(); await enter(page, locale); await shot('choice') })
   await visit(['lesson'], { concept: 'mat.contagem', kind: 'explanation', part: 'preciso', why: 'explain' }, async (page, shot) => { await button(page, w.resume).click(); await page.locator('.katex').first().waitFor(); await shot('lesson') })
+  await visit(['topics', 'lesson-mathematics', 'lesson-physics', 'lesson-history'], undefined, async (page, shot) => {
+    await button(page, w.topics).click()
+    await shot('topics')
+    for (const [name, concept] of [['mathematics', 'mat.funcao.quadratica'], ['physics', 'fis.energia.mecanica'], ['history', 'his.brasil.abolicao']] as const) {
+      await page.locator(`[data-concept="${concept}"]`).click()
+      await page.locator('.figure svg').first().waitFor()
+      while (await button(page, w.allSteps).count()) await button(page, w.allSteps).first().click()
+      await shot(`lesson-${name}`, true)
+      await page.goBack()
+    }
+  })
+  await visit(['wrong-option'], { concept: 'his.brasil.abolicao', item: 'ingles-ver' }, async (page, shot) => {
+    await button(page, w.resume).click()
+    await page.locator('.pick:has(input[value="fim"])').click()
+    await button(page, w.check).click()
+    await page.locator('.feedback summary').click()
+    await shot('wrong-option', true)
+  })
   await visit(['history', 'progress', 'map', 'world', 'region'], undefined, async (page, shot) => {
     const now = Date.now(), { events, topics } = longHistory(await contentIndex(page), now - 3_600_000, -new Date(now).getTimezoneOffset())
     await openWith(page, events)
